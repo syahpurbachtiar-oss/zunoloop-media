@@ -204,7 +204,8 @@ Jangan pernah posting video yang belum dicek visual. Jika langkah apa pun gagal 
 
 ## 10. Video panjang 16:9 (disepakati Ari 29 Nov 2026)
 - Isi = gabungan Short yang sudah tayang & matang (R28–R31), **dirender ulang** 1920×1080 (bukan ditempel/bingkai blur). Tema pertama: "8 Sampah Jadi Berguna".
-- Segmen: `python3 to_land.py SRC DST` (di scratch) → kanvas 16:9, kalimat "Selamat…/Follow…" dibuang, fov ×0,72; cek pratinjau tiap shot (pinggir set tidak boleh tampak).
+- Segmen: `python3 pipeline/to_land.py SRC DST` → kanvas 16:9, kalimat "Selamat…/Follow…" dibuang, fov ×0,72; cek pratinjau tiap shot (pinggir set tidak boleh tampak).
 - Semua gerbang tetap wajib, jalankan dengan `ZL_LAND=1` (render.py / qc.py / zfight.py membaca 1920×1080; qc tanpa sampul & tanpa syarat loop). Lint: R22 tidak berlaku untuk segmen 16:9.
 - Markas: maskot + meja 8 maket; tiap bab = "Nomor k" → tebakan 2 pilihan (chip) → segmen → jawaban (chip ✓/✕) di awal transisi berikutnya. Ajakan subscribe sekali, setelah bab 3. "Selamat!" hanya di penutup.
 - Suara baru (markas) Gemini Puck; narasi segmen memakai mp3 Short yang sudah ada.
+- Rakit: `python3 pipeline/assemble_long.py OUT spec.json` (potongan markas ↔ segmen, fade audio 0,12 s).
