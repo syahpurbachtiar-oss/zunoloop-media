@@ -64,7 +64,7 @@ L = d.get("lines", [])
 if L:
     if re.search(r"#\s*\d|dibongkar\s*#?\d", L[0], re.I): F("R21", "kalimat 1 memuat nomor seri")
     if len(L[0].split()) > 12: C("R21", f"kalimat 1 {len(L[0].split())} kata — inti hook harus terucap ≤2 detik")
-    if not re.search(r"selamat", " ".join(L[-3:]), re.I): F("R22", "tidak ada kalimat 'Selamat…' di penutup")
+    if not re.search(r"selamat", " ".join(L[-3:]), re.I) and "const W=1920,H=1080" not in code: F("R22", "tidak ada kalimat 'Selamat…' di penutup")  # segmen video panjang 16:9: Selamat hanya di penutup video gabungan
     if "tts" in d and len(d["tts"]) != len(L): F("R07", "jumlah tts ≠ jumlah lines")
     if "tts" in d:
         for i, t in enumerate(d["tts"]):

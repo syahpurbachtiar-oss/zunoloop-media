@@ -15,7 +15,8 @@ from PIL import Image
 
 W = os.path.abspath(sys.argv[1]); V = sys.argv[2] if len(sys.argv) > 2 else f"{W}/final.mp4"
 fail = []
-ld = lambda f: np.asarray(Image.open(f).convert("L").resize((135, 240)), dtype=np.float32)
+LAND = os.environ.get("ZL_LAND") == "1"  # video panjang 16:9: segmen tanpa sampul & tanpa syarat loop
+ld = lambda f: np.asarray(Image.open(f).convert("L").resize((240, 135) if LAND else (135, 240)), dtype=np.float32)
 
 # 1. kedap-kedip (dari frame PNG hasil render.py)
 fs = sorted(glob.glob(f"{W}/frames/[0-9]*.png"))
@@ -37,13 +38,14 @@ if not det["ok"]: fail.append(f"render tidak deterministik (R30): {det['beda']}"
 
 # 1c. R30 kedap-kedip lokal: ubin 8×16 px (di 360×640) yang berosilasi A-B-A-B dan kembali ke nilai semula ≥6 frame berturut
 #     = tekstur beda antar-frame, z-fighting, atau efek strobo (rotor terlalu cepat). Partikel bergerak tidak kembali ke nilai semula → tidak terhitung.
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", V, "-vf", "scale=360:640,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
-G = np.frombuffer(raw, np.uint8).reshape(-1, 640, 360).astype(np.float32); run = np.zeros((39, 45), int); kedip = {}
+GH, GW = (360, 640) if LAND else (640, 360); TR, TC = GH // 16, GW // 8
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", V, "-vf", f"scale={GW}:{GH},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+G = np.frombuffer(raw, np.uint8).reshape(-1, GH, GW).astype(np.float32); run = np.zeros((TR, TC), int); kedip = {}
 for i in range(1, len(G) - 2):
     d1, d2, d3 = G[i] - G[i - 1], G[i + 1] - G[i], G[i + 2] - G[i + 1]
     if max(abs(d1).mean(), abs(d2).mean(), abs(d3).mean()) > 12: run[:] = 0; continue
     o = (d1 * d2 < 0) & (d2 * d3 < 0) & (abs(d1) > 10) & (abs(d2) > 10) & (abs(d3) > 10) & (abs(G[i + 1] - G[i - 1]) < 5) & (abs(G[i + 2] - G[i]) < 5)
-    run = np.where(o[:624].reshape(39, 16, 45, 8).mean(axis=(1, 3)) > .08, run + 1, 0)
+    run = np.where(o[:TR * 16, :TC * 8].reshape(TR, 16, TC, 8).mean(axis=(1, 3)) > .08, run + 1, 0)
     if (run >= 6).any(): kedip[int(i / 30)] = max(kedip.get(int(i / 30), 0), int((run >= 6).sum()))
 print("[1c] kedap-kedip lokal (detik: jumlah ubin):", sorted(kedip.items())[:20])
 if kedip: fail.append(f"kedap-kedip lokal di detik {sorted(kedip)[:15]} (R30: tekstur acak/z-fighting/strobo)")
@@ -58,9 +60,10 @@ else: fail.append("qc_fx.json tidak ada — render.py lama?")
 # 3. video
 pr = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,sample_rate:format=duration", "-of", "json", V]))
 vs = [s for s in pr["streams"] if s["codec_type"] == "video"]; au = [s for s in pr["streams"] if s["codec_type"] == "audio"]
-dur = float(pr["format"]["duration"]); want = json.load(open(f"{W}/data.json"))["total"] + 0.4
+dur = float(pr["format"]["duration"]); want = json.load(open(f"{W}/data.json"))["total"] + (0 if LAND else 0.4)
 print(f"[3] video {vs[0]['width']}x{vs[0]['height']} audio={bool(au)} durasi {dur:.2f}/{want:.2f}")
-if (vs[0]["width"], vs[0]["height"]) != (1080, 1920): fail.append("resolusi bukan 1080x1920")
+EXP = (1920, 1080) if os.environ.get("ZL_LAND") == "1" else (1080, 1920)  # ZL_LAND=1: video panjang 16:9
+if (vs[0]["width"], vs[0]["height"]) != EXP: fail.append(f"resolusi bukan {EXP[0]}x{EXP[1]}")
 if not au: fail.append("tanpa audio")
 if au and int(au[0].get("sample_rate", 0)) > 48000: fail.append(f"audio {au[0]['sample_rate']} Hz — Instagram menolak (>48 kHz); encode ulang -ar 48000")
 if abs(dur - want) > 0.15: fail.append(f"durasi {dur:.2f} != {want:.2f}")
@@ -69,17 +72,17 @@ if abs(dur - want) > 0.15: fail.append(f"durasi {dur:.2f} != {want:.2f}")
 os.makedirs(f"{W}/qc", exist_ok=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.4", "-i", V, "-frames:v", "1", f"{W}/qc/first.png"], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.05", "-i", V, "-frames:v", "1", f"{W}/qc/last.png"], check=True)
-lp = dd(ld(f"{W}/qc/first.png"), ld(f"{W}/qc/last.png")); print(f"[4] loop selisih {lp:.2f}")
-if lp > 6: fail.append(f"frame akhir tidak sama dengan frame awal (selisih {lp:.1f})")
+lp = dd(ld(f"{W}/qc/first.png"), ld(f"{W}/qc/last.png")); print(f"[4] loop selisih {lp:.2f}" + (" (tidak dicek: video panjang)" if LAND else ""))
+if lp > 6 and not LAND: fail.append(f"frame akhir tidak sama dengan frame awal (selisih {lp:.1f})")
 
 # lembar kontak 1 frame/detik untuk cek mata
 for f in glob.glob(f"{W}/qc/sheet_*.png"): os.remove(f)
 secs = list(range(0, int(dur)))
 for k in range(0, len(secs), 10):
-    grp = secs[k:k + 10]; sheet = Image.new("RGB", (216 * 5, 384 * 2), "white")
+    TW, TH = (384, 216) if LAND else (216, 384); grp = secs[k:k + 10]; sheet = Image.new("RGB", (TW * 5, TH * 2), "white")
     for j, s in enumerate(grp):
         p = f"{W}/qc/t.png"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s + .5), "-i", V, "-frames:v", "1", p], check=True)
-        sheet.paste(Image.open(p).resize((216, 384)), ((j % 5) * 216, (j // 5) * 384))
+        sheet.paste(Image.open(p).resize((TW, TH)), ((j % 5) * TW, (j // 5) * TH))
     sheet.save(f"{W}/qc/sheet_{k // 10:02d}.png")
 print(f"lembar kontak: {W}/qc/sheet_*.png ({(len(secs) + 9) // 10} lembar) — WAJIB dibuka semua")
 

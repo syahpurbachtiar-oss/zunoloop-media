@@ -7,6 +7,7 @@ Pakai:
 WORKDIR harus berisi scene.html, data.json, mix.wav, dan symlink node_modules (three@0.170.0).
 """
 import asyncio, json, os, subprocess, sys, http.server, threading, functools, glob
+VIEW = {"width": 1920, "height": 1080} if os.environ.get("ZL_LAND") == "1" else {"width": 1080, "height": 1920}  # ZL_LAND=1: video panjang 16:9
 
 W = os.path.abspath(sys.argv[1]); MODE = sys.argv[2]
 FPS = 30; TOTAL = json.load(open(f"{W}/data.json"))["total"]; NF = int(TOTAL * FPS)
@@ -24,7 +25,7 @@ def serve():
 async def vworker(port, frames):  # cek overlay saja (tanpa screenshot) — dipakai bila render terputus
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1); await pg.add_init_script(SEED_JS)
+        b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport=VIEW, device_scale_factor=1); await pg.add_init_script(SEED_JS)
         await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=90000)
         for name, t in frames:
             v = await pg.evaluate("t=>{window.__render(t);return window.__fxViol||[]}", t)
@@ -35,7 +36,7 @@ async def worker(port, frames, outdir):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b = await p.chromium.launch(args=ARGS)
-        pg = await b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1); await pg.add_init_script(SEED_JS)
+        pg = await b.new_page(viewport=VIEW, device_scale_factor=1); await pg.add_init_script(SEED_JS)
         pg.on("pageerror", lambda e: print("PAGEERROR", e, flush=True))
         await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1")
         await pg.wait_for_function("window.__ready===1", timeout=90000)
@@ -54,7 +55,7 @@ async def detshots(port, ts):  # satu browser baru, render daftar waktu (urutan 
     from playwright.async_api import async_playwright
     from PIL import Image
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1); await pg.add_init_script(SEED_JS)
+        b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport=VIEW, device_scale_factor=1); await pg.add_init_script(SEED_JS)
         await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=120000)
         out = {}
         for t in ts:

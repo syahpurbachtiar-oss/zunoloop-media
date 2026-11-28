@@ -10,7 +10,8 @@
 // penghindaran tabrakan otomatis (tidak menimpa stage, karaoke, atau label lain) dan dijepit di dalam safe zone.
 
 export function makeFX(THREE, host, cam, glCanvas) {
-  const W = 1080, H = 1920;
+  const W = glCanvas.width || 1080, H = glCanvas.height || 1920, LAND = W > H; /* LAND: video panjang 16:9 (1920x1080); potret tetap persis seperti sebelumnya */
+  const PM = (a, b) => LAND ? [a / 1080 * W, b / 1920 * H] : [a, b];
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   Object.assign(cv.style, { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px', zIndex: 8, pointerEvents: 'none' });
   host.appendChild(cv); const x = cv.getContext('2d');
@@ -30,7 +31,7 @@ export function makeFX(THREE, host, cam, glCanvas) {
     x.font = `${italic} ${weight} ${size}px ${FONT}`; x.textAlign = align; x.textBaseline = 'middle';
     x.lineJoin = 'round'; x.strokeStyle = stroke; x.lineWidth = size * sw; x.strokeText(s, X, Y); x.fillStyle = fill; x.fillText(s, X, Y); }
 
-  const SAFE = { x0: 40, x1: 950, y0: 300, y1: 1490 };
+  const SAFE = LAND ? { x0: 70, x1: 1760, y0: 50, y1: 1030 } : { x0: 40, x1: 950, y0: 300, y1: 1490 };
   let occ = [], queue = [], segs = [], kR = null; // kR = kotak subtitle frame ini
   const hit = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   // segmen panah (tebal) juga dianggap terisi: label/chip/teks tidak boleh menimpa panah
@@ -62,7 +63,7 @@ export function makeFX(THREE, host, cam, glCanvas) {
     stage(problem, title, key, u, dur = 99) {
       if (!title && !problem) return; // label kosong tidak memesan ruang
       const o = fadeIO(u, dur, .2, .2); if (!o) return; x.save(); x.globalAlpha = o;
-      const X = 46, Y = 318; occ.push({ x: 30, y: Y - 26, w: 900, h: 130 });
+      const X = LAND ? 60 : 46, Y = LAND ? 70 : 318; occ.push({ x: 30, y: Y - 26, w: 900, h: 130 });
       if (key === '*') key = title;
       // teks putih + garis tepi gelap + bayangan → terbaca di langit terang, laut, maupun luar angkasa hitam (revisi Ari 11 Nov)
       const shadowOn = () => { x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 10; x.shadowOffsetY = 4; }, shadowOff = () => { x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; };
@@ -83,16 +84,17 @@ export function makeFX(THREE, host, cam, glCanvas) {
     /* Caption karaoke ala @kalbotau: kalimat dipecah per kelompok 2–4 kata (maks 2 baris); HANYA kata yang sudah
        diucapkan yang tampil (tanpa kata abu-abu), kata aktif pop. key = kata/frasa/array yang dikotak biru (boleh beda dari stage).
        p = 0..1 progres kalimat. Posisi di atas zona caption aplikasi. */
-    karaoke(text, key, p, y = 1340) {
+    karaoke(text, key, p, y) {
+      if (y === undefined) y = LAND ? 955 : 1340;
       const words = text.split(/\s+/).filter(Boolean); if (!words.length) return;
-      const n = Math.min(words.length, Math.max(1, Math.ceil(cl(p, 0, 1) * words.length + .001))); const sz = 82; x.font = `900 ${sz}px ${FONT}`;
+      const n = Math.min(words.length, Math.max(1, Math.ceil(cl(p, 0, 1) * words.length + .001))); const sz = LAND ? 74 : 82; x.font = `900 ${sz}px ${FONT}`;
       // kelompok 2–4 kata, putus di tanda baca; kelompok berganti saat kata pertamanya diucapkan
       const groups = []; let g = [];
       words.forEach((w, i) => { g.push(i); const tw = x.measureText(g.map(j => words[j]).join(' ')).width;
         if (g.length >= 4 || tw > 1500 || (/[,.?!:…]$/.test(w) && g.length >= 2)) { groups.push(g); g = []; } });
       if (g.length) { if (g.length === 1 && groups.length) groups[groups.length - 1].push(...g); else groups.push(g); }
       const gi = groups.findIndex(G => G.includes(n - 1)), G = groups[Math.max(0, gi)];
-      const lines = []; let cur = [], lw = 0; const maxW = 860;
+      const lines = []; let cur = [], lw = 0; const maxW = LAND ? 1400 : 860;
       G.forEach(i => { const ww = x.measureText(words[i] + ' ').width; if (lw + ww > maxW && cur.length) { lines.push(cur); cur = []; lw = 0; } cur.push(i); lw += ww; });
       if (cur.length) lines.push(cur);
       const ks = keySet(key);
@@ -190,7 +192,7 @@ export function makeFX(THREE, host, cam, glCanvas) {
       const o = fadeIO(u, dur, .05, .25); if (!o) return; const p0 = scr(at);
       Q(1, () => {
       // cari tempat yang tidak menutupi wajah/HP/label/panah: titik pilihan dulu, lalu atas, bawah, tengah; kecilkan bila perlu
-      const cands = [[p0.x, p0.y], [300, 560], [780, 560], [540, 500], [300, 1060], [780, 1060], [540, 1120], [300, 800], [780, 800], [540, 640], [540, 1000], [540, 760], [540, 880], [190, 520], [890, 520], [190, 1100], [890, 1100]];
+      const cands = [[p0.x, p0.y], ...[[300, 560], [780, 560], [540, 500], [300, 1060], [780, 1060], [540, 1120], [300, 800], [780, 800], [540, 640], [540, 1000], [540, 760], [540, 880], [190, 520], [890, 520], [190, 1100], [890, 1100]].map(q => PM(...q))];
       let pick = null, sz = size;
       for (let shrink = 0; shrink < 5 && !pick; shrink++, sz *= .84) {
         x.font = `italic 900 ${sz}px ${FONT}`; const tw = x.measureText(text).width * 1.05 + sz * .3, th = sz * 1.25;
@@ -209,7 +211,7 @@ export function makeFX(THREE, host, cam, glCanvas) {
       glCanvas.style.filter = `grayscale(${(k * .85).toFixed(2)}) contrast(${(1 + k * .15).toFixed(2)})`;
       x.save(); x.globalAlpha = k * .25; x.fillStyle = '#fff'; for (let yy = (u * 900) % 24; yy < H; yy += 24) x.fillRect(0, yy, W, 3); x.restore();
       Q(1, () => { x.font = `italic 900 120px ${FONT}`; const tw = x.measureText('◀◀ ULANG').width + 40; let py = null;
-        for (const cy of [1100, 560, 980, 680, 820]) { const r = { x: 540 - tw / 2, y: cy - 75, w: tw, h: 150 }; if (free(r)) { py = cy; occ.push(r); break; } }
+        for (const cy0 of [1100, 560, 980, 680, 820]) { const cy = PM(540, cy0)[1]; const r = { x: W / 2 - tw / 2, y: cy - 75, w: tw, h: 150 }; if (free(r)) { py = cy; occ.push(r); break; } }
         if (py === null) return;
         x.save(); x.globalAlpha = Math.min(1, k * 2); x.translate(W / 2, py); x.rotate(-.06); x.scale(.9 + k * .1, .9 + k * .1);
         textStroke('◀◀ ULANG', 0, 0, 120, '#2f6bff', '#fff', .2, 'center', 900, 'italic'); x.restore(); }); },

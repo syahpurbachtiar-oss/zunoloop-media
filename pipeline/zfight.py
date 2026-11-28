@@ -8,6 +8,7 @@ Hasil: WORKDIR/qc/zfight_<detik>.png (gambar + kotak merah) dan exit code 1 bila
 import asyncio, io, json, os, sys, http.server, threading, functools
 import numpy as np
 from PIL import Image, ImageDraw
+VIEW = {"width": 1920, "height": 1080} if os.environ.get("ZL_LAND") == "1" else {"width": 1080, "height": 1920}  # ZL_LAND=1: video panjang 16:9
 W = os.path.abspath(sys.argv[1]); TOTAL = json.load(open(f"{W}/data.json"))["total"]
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--hide-scrollbars"]
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=W); h.log_message = lambda *a, **k: None
@@ -16,7 +17,7 @@ os.makedirs(f"{W}/qc", exist_ok=True); found = []
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport={"width": 1080, "height": 1920}); await pg.add_init_script("(()=>{let a=0x2545F491;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()")  # R30 seed
+        b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport=VIEW); await pg.add_init_script("(()=>{let a=0x2545F491;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()")  # R30 seed
         await pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=90000)
         await pg.evaluate("document.querySelectorAll('canvas').forEach((c,i)=>{if(i>0)c.style.visibility='hidden'})")  # sembunyikan overlay teks 2D
         ts = [float(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [k + .5 for k in range(int(TOTAL))]
