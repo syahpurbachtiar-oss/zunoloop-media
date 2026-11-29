@@ -98,6 +98,7 @@ Salin `pipeline/examples/kit-demo/scene.html` (kerangka cerah + maskot + FX) ke 
 - Adegan K1–K2: versi primitif dikerjakan maskot `ayah` (mis. menimba, menyaring, mengirim surat). Tangan/benda TIDAK boleh menembus objek lain. Semua ukuran pakai `C.M` (lihat 2a).
 - Tiap part muncul di kalimat yang menyebutnya (`part(name, sceneIndex, endIndex, flyOffset)`), modelnya harus menyerupai part asli (bentuk, material logam/plastik/karet, detail).
 - Adegan akhir: lihat aturan Ending; sistem/benda utuh, proporsional, tidak terpotong.
+- R32 burung/hewan bertengger: kaki WAJIB `AS.perchFoot(parent,{r})` (kawat/batang bulat, origin di puncak permukaan) atau `{front,back}` (tepi balok); badan tegak lurus kawat (yaw ≈0/π), tarsus tertanam di perut. Cek crop kaki depan+samping.
 - Tanpa progress bar. Caption & chip dari data.json.
 
 ### 4a. Shot list WAJIB (tulis dulu sebelum coding, simpan di `$W/shots.md`)

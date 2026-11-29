@@ -410,5 +410,32 @@ export function makeAssets(THREE, U, RBG) {
     g.userData.mouth = new THREE.Vector3(m(.13), 0, 0);
     return g;
   }
-  return { MAT, airliner, tankTruck, storageTank, jerrycan, oilBottle, cow, barn, digester, wheelbarrow, attachBarrow, gasBalloon, stove, lpg3kg, lamp, sun, ground, road, paving, sea, house, houseRow, chimney, pipe, garbageTruck, tree, skiSlope, skiGear, climbingWall, placeClimber, pylons, PO };
+  // R32 Kaki burung bertengger — jari BENAR-BENAR menempel & melingkari, tidak melayang.
+  // Origin = titik kontak di puncak permukaan (y=0); burung menghadap +z; tarsus naik dari jari ke y≈tarsus (tanam ujung atasnya di perut).
+  // Mode kawat/batang bulat: r = jari-jari batang (sumbu sepanjang X lokal, pusat di y=-r) → 3 jari depan + 1 jari belakang melingkar.
+  // Mode balok: front/back = jarak kaki ke tepi depan/belakang (atas balok y=0) → jari rebah di atas, yang lebih panjang dari jarak tepi menekuk turun di tepi.
+  // th = tebal jari (jari-jari tabung), toe/hind = panjang jari depan/belakang, talon = warna cakar (null = tanpa cakar).
+  function perchFoot(parent, { x = 0, y = 0, z = 0, ry = 0, r = null, front = .03, back = .03, tarsus = .02, toe = .012, hind = .009, th = .0016, mat, talon = null, fan = .3 } = {}) {
+    const g = new THREE.Group(); g.position.set(m(x), m(y), m(z)); g.rotation.y = ry; if (parent) parent.add(g);
+    const tm = talon ? Ms({ color: talon, roughness: .35 }) : null, up = new THREE.Vector3(0, 1, 0);
+    const claw = (pa, pz, py, dz, dy) => { if (!tm) return; const d = new THREE.Vector3(0, dy, dz).normalize(), L = th * 2.6;
+      const c = mk(new THREE.ConeGeometry(m(th * .85), m(L), 8), tm, pa, [0, py + d.y * L / 2, pz + d.z * L / 2]); c.quaternion.setFromUnitVectors(up, d); };
+    mk(cyl(th * 1.25, th * 1.4, tarsus, 8), mat, g, [0, th + tarsus / 2, 0]); mk(new THREE.SphereGeometry(m(th * 1.6), 10, 8), mat, g, [0, th, 0]);
+    if (r != null) { // melingkari batang bulat: torus berpusat di sumbu batang, jari-jari = r + th (tabung jari menyentuh permukaan)
+      const R = r + th, arc = (L, a0) => { const sw = Math.min(L / R, 3.6); return [new THREE.TorusGeometry(m(R), m(th), 6, 20, sw).rotateZ(a0(sw)).rotateY(-PI / 2), sw]; };
+      [-1, 0, 1].forEach(k => { const t = new THREE.Group(); t.position.set(m(k * th * 2.3), 0, 0); g.add(t); const L = toe * (k ? .85 : 1);
+        const [geo, sw] = arc(L, s => PI / 2 - s); mk(geo, mat, t, [0, -r, 0]); const a = PI / 2 - sw; claw(t, R * Math.cos(a), R * Math.sin(a) - r, Math.sin(a), -Math.cos(a)); });
+      const [geo, sw] = arc(hind, () => PI / 2); mk(geo, mat, g, [0, -r, 0]); const a = PI / 2 + sw; claw(g, R * Math.cos(a), R * Math.sin(a) - r, -Math.sin(a), Math.cos(a));
+    } else { // mencengkeram tepi balok
+      const one = (pa, L, edge, dir) => { const flat = Math.min(L, edge); // dir +1 = depan, -1 = belakang
+        mk(cyl(th, th * .9, flat, 8).rotateX(PI / 2), mat, pa, [0, th, dir * flat / 2]);
+        if (L > edge + th) { const down = L - edge; mk(new THREE.TorusGeometry(m(th), m(th), 6, 8, PI / 2).rotateY(dir > 0 ? -PI / 2 : PI / 2), mat, pa, [0, 0, dir * edge]);
+          mk(cyl(th * .9, th * .8, down, 8), mat, pa, [0, -down / 2, dir * (edge + th)]); claw(pa, dir * (edge + th), -down, -dir * .25, -1); }
+        else claw(pa, dir * flat, th, dir, -.35); };
+      [-1, 0, 1].forEach(k => { const t = new THREE.Group(); t.rotation.y = k * fan; g.add(t); one(t, toe * (k ? .85 : 1), front / Math.cos(k * fan), 1); });
+      one(g, hind, back, -1);
+    }
+    return g;
+  }
+  return { MAT, perchFoot, airliner, tankTruck, storageTank, jerrycan, oilBottle, cow, barn, digester, wheelbarrow, attachBarrow, gasBalloon, stove, lpg3kg, lamp, sun, ground, road, paving, sea, house, houseRow, chimney, pipe, garbageTruck, tree, skiSlope, skiGear, climbingWall, placeClimber, pylons, PO };
 }

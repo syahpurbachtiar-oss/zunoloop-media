@@ -98,6 +98,10 @@ if re.search(r"FX\.label\('(Mesin|Ekstruder|Konveyor)", code) and "COL.intake(" 
 if re.search(r"\.visible\s*=\s*false", re.sub(r"function render[\s\S]*", "", code)) is None and re.search(r"function render[\s\S]*\.visible\s*=\s*false", code) and "COL.intake(" not in code:
     C("R29", "benda disembunyikan di render(t) tanpa COL.intake — pastikan lenyapnya di dalam wadah/mesin, bukan di udara")
 
+# R32 kaki burung/hewan bertengger wajib menempel & mencengkeram (kasus burung-kabel-pln 30 Nov: jari burung & elang melayang di atas kawat/besi)
+if re.search(r"(?<![a-z])(elang|burung|unggas|ayam|merpati)|bird|swallow|eagle|hawk|parrot", code, re.I) and "perchFoot(" not in code and "R32-ok" not in s:
+    F("R32", "scene memodelkan burung tetapi kakinya tidak dari AS.perchFoot(...) — jari wajib melingkari kawat/tepi balok (bukan torus/cincin tangan sendiri). Bukan burung bertengger? tulis komentar 'R32-ok: alasan'")
+
 # R12/R16 riset
 if not rs: F("R12", "research.md tidak ada")
 else:
