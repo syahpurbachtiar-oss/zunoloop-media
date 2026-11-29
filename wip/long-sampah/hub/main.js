@@ -47,10 +47,29 @@ const C_SEA_H=0x14528f;/* laut biru tua (R11) */
  for(const z of[-.025,.025])mk(new THREE.SphereGeometry(m(.035),12,8),gr,el,[.1,.17,z*1.9],null,[.3,1,1]);for(const x of[-.06,.06])for(const z of[-.04,.04])mk(cyl(.018,.018,.08,10),gr,el,[x,.04,z]);
  for(let i=0;i<5;i++)mk(box(.12,.004,.09),Ms({color:0xd8c6a0,roughness:1}),g,[.15,TOP+.002+i*.005,.06],[0,i*.08,0])}
 // maskot di ujung kanan meja (semua maket di sebelah kanannya → tangan kanan menunjuk)
-const aK=()=>{A.root.position.set(m(3.75),0,m(-.75));A.root.rotation.y=.25};
+/* maskot berdiri di ujung meja dekat maket #8, badan serong ke arah meja (revisi Ari 29 Nov: posisi & tunjukan harus mendukung narasi) */
+/* Maskot berpindah ke maket yang sedang dibahas (berjalan di belakang meja), lalu menunjuk. Posisi = fungsi waktu video (deterministik). */
+let curT=0;const SP=1.9/* m/s */;
+const STN=k=>k<0?[3.65,-.55,-.55]:[MX(k)+.42,-1.15,.15];/* [x,z,hadap] ; -1 = ujung meja dekat #8 */
+const MOVES=[];/* {t0,k} berpindah ke stasiun k mulai t0 — diisi setelah naskah dibaca */
+function placeA(t){let k=-1,from=-1,t0=-1e9;for(const mv of MOVES){if(t>=mv.t0){from=k;k=mv.k;t0=mv.t0}}
+ const a=STN(from),b=STN(k),dist=Math.hypot(b[0]-a[0],b[1]-a[1]),dur=Math.max(1.2,dist/SP*(dist>3?1.05:1.5)),u=t-t0;
+ if(u<dur&&dist>.05){const sm=q=>{q=cl(q,0,1);return q*q*(3-2*q)},x=u/dur,f=sm(x),v=Math.max(dist*(f-sm((u-1/15)/dur))*15,dist*(f-sm((u-1/30)/dur))*30);/* kecepatan mundur 2 frame = cara cek render *//* mulai & berhenti pelan; pose jalan hanya saat benar-benar bergerak (R26) */A.root.position.set(m(lerp(a[0],b[0],f)),0,m(lerp(a[1],b[1],f)));A.root.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);return{walk:v>.3?1:0,turn:1}}
+ const yw=Math.atan2(b[0]-a[0],b[1]-a[1]),tu=cl((u-dur)/.35,0,1);A.root.position.set(m(b[0]),0,m(b[1]));A.root.rotation.y=dist>.05?lerp(yw,b[2],e3(tu)):b[2];return{walk:0,turn:dist>.05&&tu<1?1:0,k}}
+const aK=()=>placeA(curT);
+/* tunjuk benda: pilih lengan yang di sisi benda, lengan lurus tepat mengarah ke benda (bukan pose tetap) */
+const _q=V(0,0,0);
+function pointArm(p,u,ex='happy'){const st=aK();if(st.walk){A.gaze=null;A.act('walk',curT,ex);return}if(st.turn){A.gaze=p;A.act('idle',curT,ex);return}A.gaze=p;A.act('idle',u+1,ex);A.root.updateMatrixWorld(true);
+ const lp=A.root.worldToLocal(p.clone());const sd=lp.x>=0?1:-1;const a=A.arms.find(q=>q.sd===sd);
+ A.torso.rotation.y+=cl(Math.atan2(lp.x,lp.z)*.25,-.3,.3);A.torso.updateMatrixWorld(true);
+ const sp=a.sh.getWorldPosition(_q.set(0,0,0)).clone();const tl=A.torso.worldToLocal(p.clone()),sl=A.torso.worldToLocal(sp);const d=tl.sub(sl).normalize();
+ if(d.z<-.15){A.act('idle',u+1,ex);return}/* benda di belakang badan: jangan memaksa sendi */
+ const out=Math.asin(cl(sd*d.x,-.25,1)),fwd=cl(Math.atan2(d.z,-d.y),-.6,2.6);const e=eo(cl((u+1)/.45,0,1));
+ a.sh.rotation.set(-lerp(.06,fwd,e),0,sd*lerp(.12,out,e));a.el.rotation.set(-lerp(.2,.06,e),0,0)}
 const camA=()=>[Cm(.5,1.9,6.2),Cm(.5,1.05,-.3),46];
 const tgtM=i=>gwL(PEDS[i],0,TOP+.1,0);
-const pointAt=(i,u)=>{const p=tgtM(i),dx=p.x/U-3.75,dz=p.z/U+.75;A.root.position.set(m(3.75),0,m(-.75));A.root.rotation.y=Math.atan2(dz,-dx);A.gaze=p;A.act('point',u+1,'happy')};
+const pointAt=(i,u)=>pointArm(tgtM(i),u);
+const sweep=(u,T)=>{const f=cl(u/(T*.85),0,1);const a=tgtM(0),b=tgtM(7);pointArm(a.clone().lerp(b,e3(f)),u)};
 
 /* ================= render ================= */
 const SETS={hub};const GR={hub:()=>m(.02)};
@@ -62,23 +81,24 @@ const SHL=[];const S=(i,f,o)=>SHL.push(Object.assign({i,f},o));
 const QZ=[['4.000 rumah','40.000 rumah',1],['10 kilo','1 ton',1],['30 kilo','1,4 ton',1],['1 pil','1 gelas',0],['1 bus setahun','100 bus sehari',0],['0,8 gram','8 kilo',0],['3 hari','3 tahun',0],['10 lembar','100 lembar',1]];
 /* kamera selalu bergerak (revisi Ari 29 Nov): orbit pelan + dorong masuk */
 const orb=(p,r,h,a)=>p.clone().add(Cm(Math.sin(a)*r,h,Math.cos(a)*r));
-const closeM=(i,u=0)=>{const p=tgtM(i);return[orb(p,1.02-u*.04,.42-u*.015,.35-u*.09),p.clone().add(Cm(0,.0,0)),34]};
+/* dua-subjek: maket di depan, maskot utuh di belakangnya menunjuk */
+const closeM=(i,u=0)=>{const p=tgtM(i);return[orb(p,2.15-u*.07,.62,-.28+u*.06),p.clone().add(Cm(.15,.2,-.35)),40]};
 const medM=(i,u)=>{const p=tgtM(i);const e=e3(cl(u/1.6,0,1));return[p.clone().add(Cm(lerp(1.6,.7,e),lerp(1.3,.8,e),lerp(3.4,2.3,e))),p.clone().add(Cm(lerp(.6,.2,e),.05,0)),40]};
-const quiz=(k,u,ans)=>{const q=QZ[k];FX.chip(q[0],{x:640,y:520},u-.3,ans?(q[2]===0?'good':'bad'):'info');FX.chip(q[1],{x:1280,y:520},u-.6,ans?(q[2]===1?'good':'bad'):'info')};
+const quiz=(k,u,ans)=>{const q=QZ[k];FX.chip(q[0],{x:430,y:250},u-.3,ans?(q[2]===0?'good':'bad'):'info');FX.chip(q[1],{x:1490,y:250},u-.6,ans?(q[2]===1?'good':'bad'):'info')};
 // fraksi kata "Nomor …" dalam kalimat jawaban → pindah ke maket berikutnya
 const fN=i=>{const w=L[i].split(/\s+/);const j=w.findIndex(x=>/^nomor$/i.test(x)||/^Kalau$/.test(x));return j<0?.5:Math.max(.25,j/w.length)};
 // K0 cuplikan (diganti montase saat perakitan) + K1 pembuka markas
 const fW=(i,word)=>{const w=L[i].split(/\s+/);const j=w.findIndex(x=>x.toLowerCase().startsWith(word));return j<0?.5:j/w.length};
-S(0,0,{a:1,cam:(u)=>{aK();A.gaze=tgtM(0);A.act('present',u+1,'happy');const p=tgtM(0);return[orb(p,lerp(1.6,.9,cl(u/2,0,1)),lerp(.25,.5,cl(u/2,0,1)),-.9+u*.45),p,36]}});
-S(0,fW(0,'botol'),{a:1,cam:(u)=>{aK();A.gaze=tgtM(2);A.act('present',u+1,'happy');const p=tgtM(2);return[orb(p,.9+u*.05,.18+u*.06,.9-u*.5),p.clone().add(Cm(0,.04,0)),36]}});
-S(0,fW(0,'sampai'),{a:1,cam:(u)=>{aK();A.gaze=tgtM(7);A.act('present',u+1,'happy');const p=tgtM(7);const e=e3(cl(u/2.2,0,1));return[orb(p,lerp(2.4,1.5,e),lerp(.9,.55,e),lerp(-.15,-.55,e)),p.clone().add(Cm(.15,.32,0)),40]}});
-S(1,0,{a:1,cam:(u,T)=>{aK();A.gaze=null;A.act('present',u+1,'happy');const e=e3(cl(u/(T*.95),0,1));return[Cm(lerp(-2.6,.4,e),lerp(1.05,2.3,e),lerp(1.4,6.4,e)),Cm(lerp(-1.6,.6,e),lerp(.95,1.05,e),lerp(0,-.3,e)),lerp(36,46,e)]}});
-S(1,fW(1,'yang')>.5?fW(1,'yang'):.62,{a:1,cam:(u,T)=>{aK();A.gaze=null;A.act('point',u+1,'happy');const h=headW(),e=e3(cl(u/(T*.9),0,1));return[h.clone().add(Cm(lerp(-1.8,-.9,e),lerp(-.2,-.25,e),lerp(3.6,2.0,e))),h.clone().add(Cm(-.3,-.35,0)),38]}});
+S(0,0,{a:1,cam:(u)=>{pointAt(0,u);const p=tgtM(0);return[orb(p,lerp(1.6,.9,cl(u/2,0,1)),lerp(.25,.5,cl(u/2,0,1)),-.9+u*.45),p,36]}});
+S(0,fW(0,'botol'),{a:1,cam:(u)=>{pointAt(2,u);const p=tgtM(2);return[orb(p,.9+u*.05,.18+u*.06,.9-u*.5),p.clone().add(Cm(0,.04,0)),36]}});
+S(0,fW(0,'sampai'),{a:1,cam:(u)=>{pointAt(7,u);const p=tgtM(7);const e=e3(cl(u/2.2,0,1));return[orb(p,lerp(2.4,1.5,e),lerp(.9,.55,e),lerp(-.15,-.55,e)),p.clone().add(Cm(.15,.32,0)),40]}});
+S(1,0,{a:1,cam:(u,T)=>{sweep(u,T);const e=e3(cl(u/(T*.95),0,1));return[Cm(lerp(-2.6,.4,e),lerp(1.05,2.3,e),lerp(1.4,6.4,e)),Cm(lerp(-1.6,.6,e),lerp(.95,1.05,e),lerp(0,-.3,e)),lerp(36,46,e)]}});
+S(1,fW(1,'yang')>.5?fW(1,'yang'):.62,{a:1,cam:(u,T)=>{pointAt(7,u);A.gaze=null;const h=headW(),e=e3(cl(u/(T*.9),0,1));return[h.clone().add(Cm(lerp(-1.8,-.9,e),lerp(-.2,-.25,e),lerp(3.6,2.0,e))),h.clone().add(Cm(-.3,-.35,0)),38]}});
 // tiap bab: "Nomor k" → tunjuk maket k; tebakan → close-up + 2 pilihan; jawaban di awal kalimat berikutnya
 const BAB=[[2,3],[4,5],[6,7],[9,9],[10,11],[12,13],[14,15],[16,17]];/* [kalimat 'Nomor', kalimat tebakan] */
 BAB.forEach(([ln,lq],k)=>{
  if(k>0&&k!==3){S(ln,0,{a:1,cam:(u)=>{pointAt(k-1,u);return closeM(k-1,u)},fx:(u)=>quiz(k-1,u,true)});S(ln,fN(ln),{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}})}
- else if(k===0)S(ln,0,{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}});
+ else if(k===0)S(ln,0,{a:1,cam:(u,T)=>{pointAt(k,u);A.root.updateMatrixWorld(true);const r=A.root.position.clone(),e=e3(cl(u/T,0,1));return[r.clone().add(Cm(lerp(-2.2,-1.2,e),1.45,lerp(2.9,2.6,e))),r.clone().add(Cm(-.3,1.05,.1)),42]}});
  if(k===3){S(ln,0,{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}});S(ln,.45,{a:1,cam:(u)=>{pointAt(k,u);return closeM(k,u)},fx:(u)=>quiz(k,u,false)})}
  else S(lq,0,{a:1,cam:(u)=>{pointAt(k,u);return closeM(k,u)},fx:(u)=>quiz(k,u,false)})});
 // subscribe di tengah (kalimat 8): jawaban #3 lalu ajakan
@@ -86,9 +106,10 @@ S(8,0,{a:1,cam:(u)=>{pointAt(2,u);return closeM(2,u)},fx:(u)=>quiz(2,u,true)});
 S(8,.42,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('wave',u+1,'happy');return faceCU()},fx:(u)=>FX.boom('SUBSCRIBE!',{x:1380,y:420},u-.3,'#ff3b3b',2.2,110)});
 // penutup: jawaban #8 → rangkuman semua maket → Selamat → ajakan
 S(18,0,{a:1,cam:(u)=>{pointAt(7,u);return closeM(7,u)},fx:(u)=>quiz(7,u,true)});
-S(18,.35,{a:1,cam:(u,T)=>{aK();A.gaze=null;A.act('present',u+1,'happy');const p=e3(cl(u/T,0,1));return[Cm(lerp(-2.6,1.6,p),1.7,3.4),Cm(lerp(-2.4,1.0,p),1.0,0),40]}});
+S(18,.35,{a:1,cam:(u,T)=>{sweep(u,T);const p=e3(cl(u/T,0,1));return[Cm(lerp(-2.6,1.6,p),1.7,3.4),Cm(lerp(-2.4,1.0,p),1.0,0),40]}});
 S(19,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:1300,y:380},nsh(u-.2),'#2f6bff',2.76,130)}});
-S(20,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('point',u+1,'happy');const [p,t,f]=camA();return[p.clone().add(Cm(-.6+u*.18,-.2+u*.04,-.4+u*.12)),t,f]}});
+S(20,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('wave',u+1,'happy');const [p,t,f]=camA();return[p.clone().add(Cm(-.6+u*.18,-.2+u*.04,-.4+u*.12)),t,f]}});
+BAB.forEach(([ln],k)=>MOVES.push({t0:k===0||k===3?ST[ln]:ST[ln]+fN(ln)*DUR[ln],k}));MOVES.push({t0:ST[18]+.35*DUR[18],k:-1});MOVES.sort((a,b)=>a.t0-b.t0);
 SHL.sort((a,b)=>(a.i+a.f)-(b.i+b.f));
 SHL.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SHL.forEach((s,k)=>{s.t1=k<SHL.length-1?SHL[k+1].t0:TOTAL});
 const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
@@ -99,7 +120,7 @@ function render(t){t=cl(t,0,TOTAL-1e-3);
  const sc=useSet('hub',!!sh_.a);A.gaze=null;
  // bakteri berkerumun di sekitar gumpalan minyak (maket 7)
  const c7=gwL(PEDS[6],0,TOP+.03,0);BAC.set(q=>{const a=q*2.399+t*.4*(q%2?1:-1),r=.1+.05*hash(q);const v=c7.clone().add(Cm(Math.cos(a)*r*1.3,.012+.01*hash(q+.5),Math.sin(a)*r));v.r=a;return v});
- let [pos,tg,fov]=sh_.cam(u,T);cam.position.copy(pos);cam.fov=(fov||40)*FOVK;cam.near=m(.02);cam.far=m(60);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
+ curT=t;let [pos,tg,fov]=sh_.cam(u,T);cam.position.copy(pos);cam.fov=(fov||40)*FOVK;cam.near=m(.02);cam.far=m(60);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
  sh_.cam(u,T);
  LQ.update(t);
  R.render(sc,cam);
