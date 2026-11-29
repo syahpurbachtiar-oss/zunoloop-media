@@ -35,6 +35,6 @@ c = len(re.findall(r"cam\.fov=fov\|\|40;", m)); assert c == 1, c
 m = m.replace("cam.fov=fov||40;", "cam.fov=(fov||40)*FOVK;")
 m = m.replace("\nfunction render(", "\nconst FOVK=.72;/* 16:9: fov potret dipersempit supaya subjek tetap besar */\nfunction render(", 1)
 assert "const FOVK" in m
-m, k = re.subn(r"if\(top>680\|\|\(bot>1150&&top<1550\)\)kY=560", "/*16:9: subtitle tetap di bawah*/void top,bot", m)
+m, k = re.subn(r"if\((?:!sh\.noKY&&\()?top>680\|\|\(bot>1150&&top<1550\)\)\)?kY=560", "/*16:9: subtitle tetap di bawah*/void top,bot", m)
 print("drop", drop, "n", n, "kY", k)
 open(f"{D}/main.js", "w").write(m)
