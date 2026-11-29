@@ -1,6 +1,6 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Terakhir diperbarui: 28 Nov 2026 (harian; review mingguan #1 = 16 Nov, #2 = 23 Nov, #3 = 30 Nov)._
+_Terakhir diperbarui: 29 Nov 2026 (harian; review mingguan #1 = 16 Nov, #2 = 23 Nov, #3 = 30 Nov)._
 
 ## Baseline
 - Format lama (tips gaya hidup kota, 24 Okt–6 Nov, 60 s): rata-rata views TT 52 · YT 136 · IG 36; retensi TT ±12% (avg 7 s).
@@ -28,7 +28,8 @@ _Terakhir diperbarui: 28 Nov 2026 (harian; review mingguan #1 = 16 Nov, #2 = 23 
 | 24 Nov | lalat-bsf | 79,6 s; **baris 1 "Judul?!" kembali (uji #1)**, CTA biner | 17 (3,4 jam) → **122 (28,6 jam)** / 18,5%, 0 komen, 2 share | **1.328 (18 jam) = start YT terbaik sejak air-laut** | 70 (0,5 jam) → 218 (23,5 jam) / 24,4% |
 | 25 Nov | kopi-gajah-v2 | 89,3 s; "Judul?!" (uji #2), CTA biner, kotoran gajah | 26 (4,6 jam) → 116 (48 jam) / 14,7%, 0 komen | 1.267 | 144 / **17,5% = ret. IG terendah seri** |
 | 26 Nov | air-ink-v2 | 102,8 s; "Judul?!" (uji #3), CTA biner, polusi (bukan jijik) | 12 (1,4 jam) → 115 (24 jam) / **30,9%**, 0 komen | 1.233 (22 jam) | **1.402 (21,5 jam) / 44,8%** = IG pulih setelah 3 kotoran |
-| 27 Nov | keringat-jadi-air | 83,3 s; "Judul?!", CTA biner, jijik ringan | 5 (0,4 jam), **1 komen ±25 mnt** | belum terupdate | belum terupdate |
+| 27 Nov | keringat-jadi-air | 83,3 s; "Judul?!", CTA biner, cairan tubuh | 133 (23 jam) / 16,4%, **2 komen** | 1.161 (20 jam), **2 komen** (pertama sejak 14 Nov) | **251** (20,5 jam) / **58,4%** → IG mati walau retensi tinggi |
+| 28 Nov | minyak-goreng-sawit | 80,9 s; video jawaban komentar YT | belum terupdate | belum terupdate | belum terupdate |
 
 ## Topik pemenang / kalah
 - **28 Nov: vonis uji "Judul?!" = GAGAL untuk TT** (lalat 122, kopi 116, air-ink 115; rata-rata 118 vs target 500). air-ink ret. TT 30,9% tapi views sama → TT 9 video beruntun 115–237, turun rapi apa pun caption/topik/durasi/retensi = masalah distribusi akun. **IG non-kotoran 1.193 vs kotoran/serangga 174 (6,9×) di 20–26 Nov**; air-ink 1.402 langsung setelah 3 kotoran → aturan maks. 1 topik kotoran/serangga per 3 video.
@@ -80,7 +81,7 @@ _Terakhir diperbarui: 28 Nov 2026 (harian; review mingguan #1 = 16 Nov, #2 = 23 
 | Mulai | Eksperimen | Metrik sukses | Status |
 |---|---|---|---|
 | 24 Nov | Baris 1 "Judul Kapital?!" 3 video (lalat, kopi-gajah, air-ink) | TT ≥ 500 pada ±30 jam (rata-rata 3 video) | **GAGAL (28 Nov): 122 / 116 / 115 = 118** → caption bukan tuas TT |
-| 27 Nov | Uji alami IG kotoran (kentut 28, ulat 30) vs non (kapal 29, ampas 1 Des) | IG non ≥ 3× kotoran pada ±24 jam | berjalan; air-ink (non) 1.402 vs kopi 144 sudah mendukung |
+| 27 Nov | Uji alami IG kotoran (kentut 28, ulat 30) vs non (kapal 29, ampas 1 Des) | IG non ≥ 3× kotoran pada ±24 jam | **terkonfirmasi (29 Nov)**: keringat (cairan tubuh) IG 251 vs air-ink 1.412; sejak 15 Nov kotoran/serangga/tubuh 278 vs non 1.238 (4,5×). Kategori diperluas ke cairan tubuh |
 | 28 Nov | Urut ulang 5 P2: jakarta-pompa → burung-kabel-pln → eskalator → mrt-presisi → kontainer-pelabuhan (dieksekusi) | rata-rata IG ≥ 1.000 & YT ≥ 1.200 pada ±24 jam | tayang setelah 16 Des |
 | 10 Nov | Seri "Dibongkar #N" + maskot keluarga 3D, 85–115 s (keputusan Ari) | retensi TT ≥ 25%, views TT ≥ 190 | berjalan |
 | 10 Nov | Hook pertanyaan di baris 1 caption (usulan) | avg tonton TT ≥ 25 s | usulan |
@@ -145,3 +146,4 @@ Status 25 Nov: (a) ✔ TT 7,8×, YT 9,1×, IG 26,8× · (b) ✘ retensi TT 20,0%
 Status 26 Nov: (a) ✔ TT 7,4×, YT 9,1×, IG 25,4× · (b) ✘ retensi TT 19,8% · (c) ✘ run terjadwal masih tanpa akses push ke repo; air-ink di-commit 01:01–03:02 WIB → tetap 1/hari.
 Status 27 Nov: (a) ✔ TT 7,4×, YT 9,2×, IG 25,4× · (b) ✘ ret. TT 19,6% · (c) ✘ stok dibuat lewat chat Ari → tetap 1/hari.
 Status 28 Nov: (a) ✔ TT 6,8×, YT 9,2×, IG 25,0× · (b) ✘ ret. TT 19,9% · (c) ✘ produksi lewat chat Ari (mode beruntun, stok s.d. 16 Des) → tetap 1/hari. Review resmi Senin 30 Nov.
+Status 29 Nov: (a) ✔ TT 6,6×, YT 9,2×, IG 24,0× · (b) ✘ ret. TT 19,7% · (c) ✘ produksi lewat chat Ari → tetap 1/hari. Review resmi besok (Senin 30 Nov).
