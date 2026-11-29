@@ -60,29 +60,35 @@ const faceCU=()=>{const h=headW(),ry=A.root.rotation.y,f=V(Math.sin(ry),0,Math.c
 const gwL=(g,x,y,z)=>{g.updateMatrixWorld(true);return g.localToWorld(Cm(x,y,z))};
 const SHL=[];const S=(i,f,o)=>SHL.push(Object.assign({i,f},o));
 const QZ=[['4.000 rumah','40.000 rumah',1],['10 kilo','1 ton',1],['30 kilo','1,4 ton',1],['1 pil','1 gelas',0],['1 bus setahun','100 bus sehari',0],['0,8 gram','8 kilo',0],['3 hari','3 tahun',0],['10 lembar','100 lembar',1]];
-const closeM=i=>{const p=tgtM(i);return[p.clone().add(Cm(.2,.42,1.0)),p.clone().add(Cm(0,.0,0)),34]};
-const medM=(i,u)=>{const p=tgtM(i);return[p.clone().add(Cm(.9-u*.05,.9,2.6)),p.clone().add(Cm(.3,.05,0)),40]};
+/* kamera selalu bergerak (revisi Ari 29 Nov): orbit pelan + dorong masuk */
+const orb=(p,r,h,a)=>p.clone().add(Cm(Math.sin(a)*r,h,Math.cos(a)*r));
+const closeM=(i,u=0)=>{const p=tgtM(i);return[orb(p,1.02-u*.04,.42-u*.015,.35-u*.09),p.clone().add(Cm(0,.0,0)),34]};
+const medM=(i,u)=>{const p=tgtM(i);const e=e3(cl(u/1.6,0,1));return[p.clone().add(Cm(lerp(1.6,.7,e),lerp(1.3,.8,e),lerp(3.4,2.3,e))),p.clone().add(Cm(lerp(.6,.2,e),.05,0)),40]};
 const quiz=(k,u,ans)=>{const q=QZ[k];FX.chip(q[0],{x:640,y:520},u-.3,ans?(q[2]===0?'good':'bad'):'info');FX.chip(q[1],{x:1280,y:520},u-.6,ans?(q[2]===1?'good':'bad'):'info')};
 // fraksi kata "Nomor …" dalam kalimat jawaban → pindah ke maket berikutnya
 const fN=i=>{const w=L[i].split(/\s+/);const j=w.findIndex(x=>/^nomor$/i.test(x)||/^Kalau$/.test(x));return j<0?.5:Math.max(.25,j/w.length)};
 // K0 cuplikan (diganti montase saat perakitan) + K1 pembuka markas
-S(0,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('present',u+1,'happy');return[Cm(.6+u*.05,2.0,6.0),Cm(.8,1.0,-.3),40]}});
-S(1,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('present',u+1,'happy');return camA()}});
+const fW=(i,word)=>{const w=L[i].split(/\s+/);const j=w.findIndex(x=>x.toLowerCase().startsWith(word));return j<0?.5:j/w.length};
+S(0,0,{a:1,cam:(u)=>{aK();A.gaze=tgtM(0);A.act('present',u+1,'happy');const p=tgtM(0);return[orb(p,lerp(1.6,.9,cl(u/2,0,1)),lerp(.25,.5,cl(u/2,0,1)),-.9+u*.45),p,36]}});
+S(0,fW(0,'botol'),{a:1,cam:(u)=>{aK();A.gaze=tgtM(2);A.act('present',u+1,'happy');const p=tgtM(2);return[orb(p,.9+u*.05,.18+u*.06,.9-u*.5),p.clone().add(Cm(0,.04,0)),36]}});
+S(0,fW(0,'sampai'),{a:1,cam:(u)=>{aK();A.gaze=tgtM(7);A.act('present',u+1,'happy');const p=tgtM(7);const e=e3(cl(u/2.2,0,1));return[orb(p,lerp(2.4,1.5,e),lerp(.9,.55,e),lerp(-.15,-.55,e)),p.clone().add(Cm(.15,.32,0)),40]}});
+S(1,0,{a:1,cam:(u,T)=>{aK();A.gaze=null;A.act('present',u+1,'happy');const e=e3(cl(u/(T*.95),0,1));return[Cm(lerp(-2.6,.4,e),lerp(1.05,2.3,e),lerp(1.4,6.4,e)),Cm(lerp(-1.6,.6,e),lerp(.95,1.05,e),lerp(0,-.3,e)),lerp(36,46,e)]}});
+S(1,fW(1,'yang')>.5?fW(1,'yang'):.62,{a:1,cam:(u,T)=>{aK();A.gaze=null;A.act('point',u+1,'happy');const h=headW(),e=e3(cl(u/(T*.9),0,1));return[h.clone().add(Cm(lerp(-1.8,-.9,e),lerp(-.2,-.25,e),lerp(3.6,2.0,e))),h.clone().add(Cm(-.3,-.35,0)),38]}});
 // tiap bab: "Nomor k" → tunjuk maket k; tebakan → close-up + 2 pilihan; jawaban di awal kalimat berikutnya
 const BAB=[[2,3],[4,5],[6,7],[9,9],[10,11],[12,13],[14,15],[16,17]];/* [kalimat 'Nomor', kalimat tebakan] */
 BAB.forEach(([ln,lq],k)=>{
- if(k>0&&k!==3){S(ln,0,{a:1,cam:(u)=>{pointAt(k-1,u);return closeM(k-1)},fx:(u)=>quiz(k-1,u,true)});S(ln,fN(ln),{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}})}
+ if(k>0&&k!==3){S(ln,0,{a:1,cam:(u)=>{pointAt(k-1,u);return closeM(k-1,u)},fx:(u)=>quiz(k-1,u,true)});S(ln,fN(ln),{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}})}
  else if(k===0)S(ln,0,{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}});
- if(k===3){S(ln,0,{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}});S(ln,.45,{a:1,cam:(u)=>{pointAt(k,u);return closeM(k)},fx:(u)=>quiz(k,u,false)})}
- else S(lq,0,{a:1,cam:(u)=>{pointAt(k,u);return closeM(k)},fx:(u)=>quiz(k,u,false)})});
+ if(k===3){S(ln,0,{a:1,cam:(u)=>{pointAt(k,u);return medM(k,u)}});S(ln,.45,{a:1,cam:(u)=>{pointAt(k,u);return closeM(k,u)},fx:(u)=>quiz(k,u,false)})}
+ else S(lq,0,{a:1,cam:(u)=>{pointAt(k,u);return closeM(k,u)},fx:(u)=>quiz(k,u,false)})});
 // subscribe di tengah (kalimat 8): jawaban #3 lalu ajakan
-S(8,0,{a:1,cam:(u)=>{pointAt(2,u);return closeM(2)},fx:(u)=>quiz(2,u,true)});
+S(8,0,{a:1,cam:(u)=>{pointAt(2,u);return closeM(2,u)},fx:(u)=>quiz(2,u,true)});
 S(8,.42,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('wave',u+1,'happy');return faceCU()},fx:(u)=>FX.boom('SUBSCRIBE!',{x:1380,y:420},u-.3,'#ff3b3b',2.2,110)});
 // penutup: jawaban #8 → rangkuman semua maket → Selamat → ajakan
-S(18,0,{a:1,cam:(u)=>{pointAt(7,u);return closeM(7)},fx:(u)=>quiz(7,u,true)});
+S(18,0,{a:1,cam:(u)=>{pointAt(7,u);return closeM(7,u)},fx:(u)=>quiz(7,u,true)});
 S(18,.35,{a:1,cam:(u,T)=>{aK();A.gaze=null;A.act('present',u+1,'happy');const p=e3(cl(u/T,0,1));return[Cm(lerp(-2.6,1.6,p),1.7,3.4),Cm(lerp(-2.4,1.0,p),1.0,0),40]}});
 S(19,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:1300,y:380},nsh(u-.2),'#2f6bff',2.76,130)}});
-S(20,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('point',u+1,'happy');return camA()}});
+S(20,0,{a:1,cam:(u)=>{aK();A.gaze=null;A.act('point',u+1,'happy');const [p,t,f]=camA();return[p.clone().add(Cm(-.6+u*.18,-.2+u*.04,-.4+u*.12)),t,f]}});
 SHL.sort((a,b)=>(a.i+a.f)-(b.i+b.f));
 SHL.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SHL.forEach((s,k)=>{s.t1=k<SHL.length-1?SHL[k+1].t0:TOTAL});
 const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
