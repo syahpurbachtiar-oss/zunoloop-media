@@ -45,7 +45,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] youtube-cdn — CDN / cache server dekat pengguna | Video YouTube-mu sebenarnya udah dititip di gedung dekat rumahmu.
 - [x] [P2] jakarta-pompa — Sistem polder & pompa banjir Jakarta | Sebagian Jakarta lebih rendah dari laut… kota ini dipompa tiap hujan.
 - [x] [P2] burung-kabel-pln — Beda potensial: burung di kabel tidak kesetrum | Burung ini nangkring di kabel listrik ribuan volt… kok nggak kesetrum?
-- [ ] [P2] eskalator — Mekanisme anak tangga eskalator | Tangga eskalator ke mana hilangnya di ujung?
+- [x] [P2] eskalator — Mekanisme anak tangga eskalator | Tangga eskalator ke mana hilangnya di ujung?
 - [ ] [P2] mrt-presisi — MRT menyetir otomatis (CBTC/ATO) berhenti presisi | MRT ini berhenti pas di depan pintu… keretanya nyetir sendiri.
 - [ ] [P2] kontainer-pelabuhan — Pelabuhan kontainer: kapal, crane, kontainer standar | Barang di tokomu datang lewat kotak besi yang ukurannya sama di seluruh dunia.
 - [ ] [P2] pdam-lantai-30 — Pompa booster & tangki atap gedung tinggi | Air keran di lantai 30… siapa yang dorong naik setinggi itu?
