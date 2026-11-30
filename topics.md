@@ -48,15 +48,15 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] eskalator — Mekanisme anak tangga eskalator | Tangga eskalator ke mana hilangnya di ujung?
 - [ ] [P2] mrt-presisi — MRT menyetir otomatis (CBTC/ATO) berhenti presisi | MRT ini berhenti pas di depan pintu… keretanya nyetir sendiri.
 - [ ] [P2] kontainer-pelabuhan — Pelabuhan kontainer: kapal, crane, kontainer standar | Barang di tokomu datang lewat kotak besi yang ukurannya sama di seluruh dunia.
+- [ ] [P2] pdam-lantai-30 — Pompa booster & tangki atap gedung tinggi | Air keran di lantai 30… siapa yang dorong naik setinggi itu?
+- [ ] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
 - [ ] [P2] jam-hp-atom — Sinkronisasi waktu HP (NTP/jaringan) ke jam atom | Jam HP-mu diam-diam disamain sama jam atom.
 - [ ] [P2] parabola-satelit — Satelit geostasioner & arah antena parabola | Kenapa parabola harus menghadap satu titik di langit yang nggak kelihatan?
 - [ ] [P2] maps-macet — Google Maps tahu macet dari data lokasi anonim | Google Maps tahu jalan macet… dari HP-mu sendiri.
 - [ ] [P2] transfer-antarbank — Transfer antarbank real-time (BI-FAST) | Transfer antarbank masuk dalam detik… padahal uangnya nggak benar-benar pindah.
 - [ ] [P2] etoll-tanpa-baterai — Kartu e-toll/NFC tanpa baterai | Kartu tanpa baterai ini kok bisa ngobrol sama gerbang tol?
-- [ ] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
 - [ ] [P2] lampu-merah-magnet — Detektor loop induktif di bawah aspal | Ada magnet di bawah aspal yang tahu mobilmu lagi nunggu.
 - [ ] [P2] etle-plat — ETLE: kamera baca plat nomor (ANPR) | Dari foto plat nomor… jadi surat tilang di rumahmu.
-- [ ] [P2] pdam-lantai-30 — Pompa booster & tangki atap gedung tinggi | Air keran di lantai 30… siapa yang dorong naik setinggi itu?
 - [ ] [P2] bensin-ke-spbu — Rantai BBM dari kilang ke SPBU + meter pompa | Bensin di motormu udah jalan ribuan kilometer sebelum masuk tangki.
 - [ ] [P2] bmkg-hujan — Prakiraan cuaca: radar, satelit, superkomputer | BMKG tahu besok hujan… dari superkomputer yang ngitung langit.
 - [ ] [P2] darah-donor — Pemisahan komponen darah donor (sentrifugasi) | Sekantong darah donormu bisa nolong lebih dari satu orang.
