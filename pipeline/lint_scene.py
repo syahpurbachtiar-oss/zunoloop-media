@@ -102,6 +102,10 @@ if re.search(r"\.visible\s*=\s*false", re.sub(r"function render[\s\S]*", "", cod
 if re.search(r"(?<![a-z])(elang|burung|unggas|ayam|merpati)|bird|swallow|eagle|hawk|parrot", code, re.I) and "perchFoot(" not in code and "R32-ok" not in s:
     F("R32", "scene memodelkan burung tetapi kakinya tidak dari AS.perchFoot(...) — jari wajib melingkari kawat/tepi balok (bukan torus/cincin tangan sendiri). Bukan burung bertengger? tulis komentar 'R32-ok: alasan'")
 
+# R33 posisi subtitle konsisten (kasus burung-kabel-pln 1 Des: subtitle pindah ke atas tiap maskot masuk frame — kY)
+if re.search(r"FX\.karaoke\((?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))+\)", code) or re.search(r"\bkY\s*=", code):
+    F("R33", "FX.karaoke dipanggil dengan posisi y / variabel kY — subtitle wajib di posisi tetap sepanjang video. Bentrok wajah → geser kamera/maskot, bukan subtitle")
+
 # R12/R16 riset
 if not rs: F("R12", "research.md tidak ada")
 else:

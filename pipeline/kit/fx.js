@@ -85,7 +85,7 @@ export function makeFX(THREE, host, cam, glCanvas) {
        diucapkan yang tampil (tanpa kata abu-abu), kata aktif pop. key = kata/frasa/array yang dikotak biru (boleh beda dari stage).
        p = 0..1 progres kalimat. Posisi di atas zona caption aplikasi. */
     karaoke(text, key, p, y) {
-      if (y === undefined) y = LAND ? 955 : 1340;
+      y = LAND ? 955 : 1340; // R33: posisi subtitle TERKUNCI sepanjang video (argumen y diabaikan). Bentrok wajah → ubah kamera, bukan pindah subtitle
       const words = text.split(/\s+/).filter(Boolean); if (!words.length) return;
       const n = Math.min(words.length, Math.max(1, Math.ceil(cl(p, 0, 1) * words.length + .001))); const sz = LAND ? 74 : 82; x.font = `900 ${sz}px ${FONT}`;
       // kelompok 2–4 kata, putus di tanda baca; kelompok berganti saat kata pertamanya diucapkan
@@ -98,17 +98,17 @@ export function makeFX(THREE, host, cam, glCanvas) {
       G.forEach(i => { const ww = x.measureText(words[i] + ' ').width; if (lw + ww > maxW && cur.length) { lines.push(cur); cur = []; lw = 0; } cur.push(i); lw += ww; });
       if (cur.length) lines.push(cur);
       const ks = keySet(key);
-      const kr = yy => ({ x: 60, y: yy - sz * .75 - (lines.length - 1) * sz * .57, w: W - 120, h: sz * 1.15 * lines.length + sz * .3 });
-      // posisi bebas pertama; bila semua tertutup objek penting, pilih yang tumpang tindihnya paling kecil
+      const kr = yy => ({ x: 60, y: yy - sz * .75, /* R33: baris pertama selalu di y yang sama; baris ke-2 turun */ w: W - 120, h: sz * 1.15 * lines.length + sz * .3 });
+      // R33: posisi tetap. Bila menimpa wajah/emblem → pelanggaran 'subtitle-wajah' (qc GAGAL) → perbaiki kamera
       const ov = r => occ.filter(o => o.hard).reduce((s_, o) => s_ + Math.max(0, Math.min(r.x + r.w, o.x + o.w) - Math.max(r.x, o.x)) * Math.max(0, Math.min(r.y + r.h, o.y + o.h) - Math.max(r.y, o.y)), 0) + segs.filter(s_ => segHit(r, s_)).length * 1e7;
       let best = null;
-      for (const yy of [y, y + 110, y - 140, y + 60, y - 260, y - 400, y - 540, y - 680]) { const r = kr(yy); if (r.y + r.h > SAFE.y1 + 20 || r.y < SAFE.y0 + 120) continue;
+      for (const yy of [y]) { /* R33: tidak ada posisi alternatif — subtitle tidak pindah-pindah */ const r = kr(yy); if (r.y + r.h > SAFE.y1 + 20 || r.y < SAFE.y0 + 120) continue;
         const v = ov(r); if (!best || v < best[1] - 1) best = [yy, v]; if (v === 0) break; }
       if (best) y = best[0];
       kR = kr(y); if (occ.some(o => o.hard && hit(kR, o))) window.__fxViol.push('subtitle-wajah');
       occ.push(kR);
       lines.forEach((L, r) => { const vis = L.filter(i => i < n); if (!vis.length) return;
-        const tw = x.measureText(L.map(i => words[i]).join(' ')).width; let cx = W / 2 - tw / 2; const cy = y + r * (sz * 1.15) - (lines.length - 1) * sz * .57;
+        const tw = x.measureText(L.map(i => words[i]).join(' ')).width; let cx = W / 2 - tw / 2; const cy = y + r * (sz * 1.15);
         L.forEach(i => { const w = words[i], ww = x.measureText(w).width, act = i === n - 1;
           if (i >= n) { cx += ww + x.measureText(' ').width; return; }
           const sc = act ? .82 + .18 * eo(cl(((p * words.length) % 1) / .35, 0, 1)) : 1;

@@ -61,7 +61,7 @@ function pointArm(p,u,ex='happy',side=0){aK();A.gaze=p;A.act('idle',u+1,ex);A.ro
  const out=Math.asin(cl(sd*d.x,-.25,1)),fwd=cl(Math.atan2(d.z,-d.y),-.6,2.9);const e=eo(cl((u+1)/.45,0,1));
  a.sh.rotation.set(-lerp(.06,fwd,e),0,sd*lerp(.12,out,e));a.el.rotation.set(-lerp(.2,.06,e),0,0)}
 const HW=()=>gwL(HERO,0,.06,0);
-const camA=()=>[Cm(3.9,.55,.6),Cm(1.9,4.0,-4.6),70];
+const camA=()=>[Cm(3.9,.55,.6),Cm(1.9,4.7,-4.6),70];/* R33: kepala maskot di bawah zona subtitle */
 
 /* ================= SAMPUL ================= */
 const cov=new THREE.Scene();cov.add(new THREE.HemisphereLight(0xffffff,0x8a94a0,1.6));{const l=new THREE.DirectionalLight(0xffffff,2.3);l.position.set(m(2),m(4),m(5));cov.add(l)}
@@ -104,7 +104,7 @@ S(10,0,{cam:(u)=>[Cm(-40+u*1.2,24,30),Cm(0,8,-4.6),46]});
 // K12 pelindung isolator
 S(11,0,{cam:(u)=>{const p=gwL(POLES[2],0,ARM_Y+.3,0);return[p.clone().add(Cm(-2.2+u*.08,.9,2.6)),p,38]},fx:(u)=>{FX.label('Pelindung isolator',gwL(POLES[2],.6,ARM_Y+.2,.9),u-.4,150,-110);FX.label('Tempat hinggap',gwL(POLES[2],0,ARM_Y+.62,-.6),u-1.4,-150,-110)}});
 // K13 jangan dekati
-S(12,0,{a:1,cam:(u)=>{pointArm(Cm(.6,wy(.6),PZC),u,'normal',1);return[Cm(4.4,.45,1.8),Cm(1.8,3.8,-4.6),68]},fx:(u)=>{FX.chip('Jangan didekati!',Cm(.6,8.6,PZC),u-.4,'bad')}});
+S(12,0,{a:1,cam:(u)=>{pointArm(Cm(.6,wy(.6),PZC),u,'normal',1);return[Cm(-4.4+u*.06,1.2,-.4),Cm(2.6,5.9,-4.4),68]/* R33: lebar — maskot utuh kecil di bawah subtitle, kabel tinggi di atas */},fx:(u)=>{FX.chip('Jangan didekati!',Cm(.6,8.6,PZC),u-.4,'bad')}});
 // K14 SELAMAT
 S(13,0,{a:1,cam:(u)=>{aKF();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:540,y:620},nsh(u-.2),'#2f6bff',2.76,140)}});
 S(13,.5,{a:1,cam:(u)=>{aKF();A.gaze=null;A.act('celebrate',u+1.4,'happy');return[Cm(4.2,1.4,-.4),Cm(2.6,1.1,-4.4),50]},fx:(u)=>{FX.confetti(u+1.4)}});
@@ -142,9 +142,7 @@ function render(t){t=cl(t,0,TOTAL-1e-3);
  FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(A.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}
  const li=lineAt(t),lu=t-ST[li];
  FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
- let kY;if(A.root.parent===sc){const hc=A.H.head.localToWorld(V(0,0,0)),Rw=A.H.head.localToWorld(V(A.H.R,0,0)).distanceTo(hc),cu=V(0,1,0).applyQuaternion(cam.quaternion);
-  const top=FX.project(hc.clone().addScaledVector(cu,1.6*Rw)).y,bot=FX.project(hc.clone().addScaledVector(cu,-1.4*Rw)).y;if(top>680||(bot>1150&&top<1550))kY=560}
- FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1),kY);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
  if(sh_.fx)sh_.fx(u,T);
  FX.flash(u,k>0?.18:0);FX.end()}
 window.__dbg={A,C,U};window.__COL=COL;window.__C=C;window.__SH=SHL.map(s=>[s.t0,s.t1,s.i,'jl']);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
