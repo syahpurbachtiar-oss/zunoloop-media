@@ -135,27 +135,32 @@ const WY=ARM_Y+.22,SAG=.65,WR=.0065;
 const wireY=x=>{const xs=((x%50)+50)%50,u=xs/50;return WY-SAG*4*u*(1-u)}; /* lendutan parabola per gawang 50 m (tiang di kelipatan 25±50) */
 const wy=x=>{const u=(((x+25)%50)+50)%50/50;return WY-SAG*4*u*(1-u)};
 const ALU=MET({color:0xc5cad0,roughness:.35,metalness:.85});
-PZ_.forEach(z=>{const pts=[];for(let x=-75;x<=75;x+=1)pts.push(Cm(x,wy(x),PZC+z));mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),300,m(WR),8),ALU,jl)});
+PZ_.forEach(z=>{const pts=[];for(let x=-75;x<=75;x+=1)pts.push(Cm(x,wy(x),PZC+z));mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),600,m(WR),16),ALU,jl)});
 // ---- burung kecil (layang-layang ±15 cm): badan, kepala, paruh, ekor bercabang, kaki mencengkeram kawat ----
 const BODY=Ms({color:0x1f2a44,roughness:.6}),BELLY=Ms({color:0xf0e8dc,roughness:.7}),FACE=Ms({color:0xb5462e,roughness:.6}),LEG=Ms({color:0x2a2420,roughness:.6});
-function smallBird(x,zi,ry=0,s=1){const g=new THREE.Group();const z=PZC+PZ_[zi];g.position.set(m(x),m(wy(x)+WR),m(z));g.rotation.y=ry;g.scale.setScalar(s);jl.add(g);
- const b=new THREE.Group();b.position.y=m(.045);g.add(b);
+/* R32: badan tegak lurus kawat (yaw kecil / +PI), kaki AS.perchFoot melingkari kawat — jari menempel, tidak melayang */
+function swallow(par,wr,yaw=0){const g=new THREE.Group();par.add(g);
+ const b=new THREE.Group();b.position.y=m(.036);b.rotation.y=yaw;g.add(b);
  mk(new THREE.SphereGeometry(m(.032),16,12),BODY,b,[0,.012,0],null,[1,.95,1.55]);mk(new THREE.SphereGeometry(m(.027),14,10),BELLY,b,[0,-.002,.012],null,[.95,.9,1.25]);
- mk(new THREE.SphereGeometry(m(.021),14,10),BODY,b,[0,.042,.03]);mk(new THREE.SphereGeometry(m(.012),10,8),FACE,b,[0,.036,.046]);
- mk(new THREE.ConeGeometry(m(.005),m(.014),8).rotateX(PI/2),LEG,b,[0,.04,.057]);
- for(const sx of[-1,1]){mk(new THREE.SphereGeometry(m(.004),8,6),Ms({color:0x0a0a0a}),b,[sx*.014,.048,.042]);
+ const hd=new THREE.Group();hd.position.set(0,m(.03),m(.02));b.add(hd);g.userData.head=hd;
+ mk(new THREE.SphereGeometry(m(.021),14,10),BODY,hd,[0,.012,.01]);mk(new THREE.SphereGeometry(m(.012),10,8),FACE,hd,[0,.006,.026]);
+ mk(new THREE.ConeGeometry(m(.005),m(.014),8).rotateX(PI/2),LEG,hd,[0,.01,.037]);
+ for(const sx of[-1,1]){mk(new THREE.SphereGeometry(m(.004),8,6),Ms({color:0x0a0a0a}),hd,[sx*.014,.018,.022]);
   mk(new THREE.SphereGeometry(m(.03),12,8),BODY,b,[sx*.026,.022,-.014],[.12,0,sx*.1],[.32,.38,1.55]);/* sayap terlipat */
   mk(new THREE.ConeGeometry(m(.006),m(.05),6).rotateX(-PI/2),BODY,b,[sx*.007,.008,-.07],[-.35,sx*.18,0]);/* ekor bercabang */}
- for(const sx of[-1,1]){mk(cyl(.0025,.0025,.03,6),LEG,g,[sx*.012,.022,.004]);mk(new THREE.TorusGeometry(m(WR+.002),m(.0018),6,12,PI).rotateY(PI/2),LEG,g,[sx*.012,-.0,.0])}
+ const fr=Math.cos(yaw)>=0?0:PI;
+ for(const sx of[-1,1])AS.perchFoot(g,{x:sx*.011*Math.cos(yaw),ry:fr,r:wr,th:.0013,tarsus:.014,toe:.013,hind:.009,mat:LEG,talon:0x151210});
  return g}
-const BIRDS=[];[[ -6,0,0],[-5.7,0,.2],[-5.2,0,-.1],[-4.6,1,.1],[-4.1,1,0],[-3.3,0,.15],[ 2,2,-.1],[2.4,2,.1],[3.1,1,0],[9,1,.2],[9.5,1,-.2],[14,0,0]].forEach(([x,zi,r])=>BIRDS.push(smallBird(x,zi,r+PI/2)));
-const HERO=smallBird(.6,1,PI/2,1);
+function smallBird(x,zi,yaw=0){const g=swallow(jl,WR,yaw);g.position.set(m(x),m(wy(x)+WR),m(PZC+PZ_[zi]));return g}
+const BIRDS=[];[[ -6,0,0],[-5.7,0,.06],[-5.2,0,PI-.05],[-4.6,1,.04],[-4.1,1,0],[-3.3,0,PI+.06],[ 2,2,-.05],[2.4,2,.05],[3.1,1,PI],[9,1,.06],[9.5,1,-.06],[14,0,0]].forEach(([x,zi,r])=>BIRDS.push(smallBird(x,zi,r)));
+const HERO=smallBird(.6,1,.04);
 // ---- elang bondol (rentang sayap ±1,2 m) ----
 const EL=new THREE.Group();jl.add(EL);{const br=Ms({color:0x8a3f1e,roughness:.7}),wh=Ms({color:0xf4f1ea,roughness:.7}),yl=Ms({color:0xe8b830,roughness:.5});
  mk(new THREE.SphereGeometry(m(.11),18,14),br,EL,[0,0,0],null,[1,.9,1.8]);mk(new THREE.SphereGeometry(m(.085),16,12),wh,EL,[0,.07,.16]);mk(new THREE.SphereGeometry(m(.06),14,10),wh,EL,[0,.11,.24]);
  mk(new THREE.ConeGeometry(m(.02),m(.05),10).rotateX(PI/2),yl,EL,[0,.1,.3]);mk(box(.12,.02,.16),br,EL,[0,-.01,-.26],[.2,0,0]);
  for(const sx of[-1,1]){const w=new THREE.Group();w.position.set(m(sx*.08),m(.03),0);EL.add(w);mk(box(.55,.02,.24,.01),br,w,[sx*.29,0,0]);for(let f=0;f<5;f++)mk(box(.12,.012,.05),br,w,[sx*(.6+f*.002),0,-.08+f*.04],[0,sx*(f-2)*.12,0]);EL.userData['w'+sx]=w;}
- for(const sx of[-1,1])mk(cyl(.012,.012,.12,6),yl,EL,[sx*.05,-.12,.02]);}
+ /* R32: paha berbulu + tarsus kuning + 3 jari depan menekuk di tepi cross arm, 1 jari belakang rebah; telapak tepat di atas besi (lokal y=-.23 = ARM_Y+.05) */
+ for(const sx of[-1,1]){mk(cyl(.026,.02,.105,10),br,EL,[sx*.05,-.1125,.02]);AS.perchFoot(EL,{x:sx*.05,y:-.23,z:.02,front:.03,back:.07,th:.0055,tarsus:.07,toe:.055,hind:.04,mat:yl,talon:0x1a1a1a,fan:.35})}}
 COL.item(EL,[0,0,-m(.2)],[0,0,m(.25)],m(.09),'elang');
 // pelindung isolator (selubung oranye-abu) di tiang ke-3 untuk adegan pengaman
 const COVERS=new THREE.Group();POLES[2].add(COVERS);PZ_.forEach(z=>{mk(new THREE.SphereGeometry(m(.13),16,10,0,2*PI,0,PI/2),Ms({color:0xe8892a,roughness:.6}),COVERS,[0,ARM_Y+.13,z],null,[1,1.2,1.6]);mk(cyl(.035,.035,1.2,10).rotateX(PI/2),Ms({color:0xe8892a,roughness:.6}),COVERS,[.6,ARM_Y+.2,z],[0,0,PI/2])});mk(box(1.9,.06,.07),Ms({color:0x5c6670}),COVERS,[0,ARM_Y+.62,0],[0,PI/2,0]);mk(box(.06,.5,.06),Ms({color:0x5c6670}),COVERS,[0,ARM_Y+.37,0]);
@@ -177,10 +182,7 @@ const camA=()=>[Cm(3.9,.55,.6),Cm(1.9,4.0,-4.6),70];
 /* ================= SAMPUL ================= */
 const cov=new THREE.Scene();cov.add(new THREE.HemisphereLight(0xffffff,0x8a94a0,1.6));{const l=new THREE.DirectionalLight(0xffffff,2.3);l.position.set(m(2),m(4),m(5));cov.add(l)}
 {const g=new THREE.Group();cov.add(g);mk(new THREE.CylinderGeometry(m(.02),m(.02),m(3.2),16).rotateZ(PI/2),ALU,g,[0,0,0]);
- const bb=new THREE.Group();g.add(bb);bb.scale.setScalar(8);bb.position.set(0,m(-.036),0);/* kaki tepat di atas kawat */
- mk(new THREE.SphereGeometry(m(.032),16,12),BODY,bb,[0,.057,0],null,[1,.95,1.55]);mk(new THREE.SphereGeometry(m(.027),14,10),BELLY,bb,[0,.043,.012],null,[.95,.9,1.25]);mk(new THREE.SphereGeometry(m(.021),14,10),BODY,bb,[0,.087,.03]);mk(new THREE.SphereGeometry(m(.012),10,8),FACE,bb,[0,.081,.046]);mk(new THREE.ConeGeometry(m(.005),m(.014),8).rotateX(PI/2),LEG,bb,[0,.085,.057]);
- for(const sx of[-1,1]){mk(new THREE.SphereGeometry(m(.004),8,6),Ms({color:0x0a0a0a}),bb,[sx*.014,.093,.042]);mk(new THREE.SphereGeometry(m(.03),12,8),BODY,bb,[sx*.026,.067,-.014],[.12,0,sx*.1],[.32,.38,1.55]);mk(new THREE.ConeGeometry(m(.006),m(.05),6).rotateX(-PI/2),BODY,bb,[sx*.007,.053,-.07],[-.35,sx*.18,0]);mk(cyl(.0025,.0025,.03,6),LEG,bb,[sx*.012,.022,.004]);mk(new THREE.TorusGeometry(m(.0045),m(.0018),6,12,PI).rotateY(PI/2),LEG,bb,[sx*.012,.0065,0])}
- bb.rotation.y=.5;
+ const bb=swallow(g,.0025,-.12);bb.scale.setScalar(8);bb.position.set(0,m(.02),0);/* R32: jari melingkari kawat sampul (r 2 cm = .0025 lokal ×8) */
  for(const x of[-1.05,1.05]){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex(1,.4),color:0x9fe0ff,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending}));s.position.set(m(x),0,0);s.scale.setScalar(m(.22));g.add(s)}}
 function coverPose(){cam.position.copy(Cm(0,.55,3.6));cam.fov=34;cam.near=m(.05);cam.far=m(30);cam.updateProjectionMatrix();cam.lookAt(Cm(0,.42,0))}
 
@@ -202,7 +204,7 @@ S(2,0,{cam:(u)=>{const p=gwL(POLES[2],0,ARM_Y+.1,0);return[p.clone().add(Cm(1.6-
 // K4 beda tegangan
 S(3,0,{flow:1,cam:(u)=>{const h=HW();return[h.clone().add(Cm(-1.1+u*.03,-.45,1.2)),h.clone().add(Cm(-.3,0,0)),38]}});
 // K5 dua kaki satu kawat
-S(4,0,{flow:1,cam:(u)=>birdCU(u,.38),fx:(u)=>{FX.chip('Tegangan sama',gwL(HERO,0,-.02,0),u-.6,'info')}});
+S(4,0,{flow:1,cam:(u)=>birdCU(u,.38),fx:(u)=>{FX.chip('Tegangan sama',gwL(HERO,.1,.05,0)/* samping: kaki di kawat tetap terlihat */,u-.6,'info')}});
 // K6 ±0,01 V
 S(5,0,{flow:1,cam:(u)=>{const h=HW();return[h.clone().add(Cm(.32,-.02,.22)),h.clone().add(Cm(0,-.05,0)),34]},fx:(u)=>{FX.chip('±0,01 volt',gwL(HERO,0,-.05,0),u-.5,'good')}});
 // K7 arus tetap di kawat
@@ -233,7 +235,7 @@ function render(t){t=cl(t,0,TOTAL-1e-3);
  let k=SHL.findIndex(s=>t>=s.t0&&t<s.t1);if(k<0)k=SHL.length-1;const sh_=SHL[k],T=sh_.t1-sh_.t0;let u=t-sh_.t0;if(sh_.loop)u=.4-(T-u);
  const sc=useSet('jl',!!sh_.a);A.gaze=null;
  // burung kecil bergoyang kepala pelan (sudut terkuantisasi)
- BIRDS.concat([HERO]).forEach((b,i)=>{b.children[0].rotation.y=Math.round(Math.sin(t*1.3+i*1.7)*.35*20)/20});
+ BIRDS.concat([HERO]).forEach((b,i)=>{b.userData.head.rotation.y=Math.round(Math.sin(t*1.3+i*1.7)*.35*20)/20});
  // arus: titik mengalir di dalam kawat tengah (melewati kaki burung, tidak masuk tubuh)
  EV.im.visible=!!sh_.flow;EV.set(q=>{const x=-3+((q/80*6+t*.6)%6);const v=Cm(x,wy(x),PZC+.9);v.s=sh_.flow?1:1e-4;return v});
  // elang: 1 = turun ke cross arm dgn sayap terbentang, 2/3 = bertengger, sayap menyentuh kawat & besi
