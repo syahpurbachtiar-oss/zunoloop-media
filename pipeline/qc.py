@@ -75,6 +75,13 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.05", "-i", V, "-fra
 lp = dd(ld(f"{W}/qc/first.png"), ld(f"{W}/qc/last.png")); print(f"[4] loop selisih {lp:.2f}" + (" (tidak dicek: video panjang)" if LAND else ""))
 if lp > 6 and not LAND: fail.append(f"frame akhir tidak sama dengan frame awal (selisih {lp:.1f})")
 
+# 5. R34 suara narator sama (Puck, nada & warna) + volume tiap kalimat rata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import voice_gate
+vb = voice_gate.gate([W], quiet=True)
+print(f"[5] suara: {'OK' if not vb else vb[:4]}")
+if vb: fail.append(f"R34 suara/volume narasi tidak seragam: {vb[:3]}")
+
 # lembar kontak 1 frame/detik untuk cek mata
 for f in glob.glob(f"{W}/qc/sheet_*.png"): os.remove(f)
 secs = list(range(0, int(dur)))

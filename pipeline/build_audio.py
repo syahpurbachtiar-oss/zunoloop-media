@@ -5,6 +5,7 @@ Input : WORKDIR/mp3/01.mp3 .. NN.mp3 (urut sesuai kalimat), WORKDIR/data.json (p
 Output: WORKDIR/vo.wav, WORKDIR/music.wav, WORKDIR/mix.wav, dan data.json diisi starts/durs/total
 """
 import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vo_norm
 
 W = sys.argv[1]
 TARGET = float(sys.argv[2]) if len(sys.argv) > 2 else 90.0
@@ -28,7 +29,7 @@ print(f"speech {speech:.2f}s -> tempo {tempo:.3f}")
 starts, durs, t, files = [], [], LEAD, []
 for i in range(1, n + 1):
     o = f"{W}/sp/{i:02d}.wav"
-    run("ffmpeg", "-v", "error", "-y", "-i", f"{W}/trim/{i:02d}.wav", "-af", f"atempo={tempo:.4f}", "-ar", "44100", "-ac", "1", o)
+    vo_norm.norm(f"{W}/trim/{i:02d}.wav", o, f"atempo={tempo:.4f}")  # R34: volume tiap kalimat rata
     dd = dur(o); starts.append(round(t, 3)); durs.append(round(dd, 3)); files.append(o); t += dd + GAP
 total = round(t - GAP + TAIL, 3)
 if total > TARGET + 0.5:
