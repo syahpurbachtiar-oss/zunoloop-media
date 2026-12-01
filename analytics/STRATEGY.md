@@ -1,6 +1,6 @@
 # Strategi pertumbuhan ZunoLoop (dokumen hidup)
 
-_Dibuat 26 Nov 2026. Diperbarui oleh run analitik harian (07:05 WIB)._
+_Dibuat 26 Nov 2026. Diperbarui oleh run analitik harian (07:05 WIB). Terakhir: 1 Des 2026._
 
 ## Wewenang (keputusan Ari, 26 Nov 2026)
 Ari menyerahkan keputusan strategi untuk menaikkan followers, komentar, like/love ke Claude: **langsung dieksekusi**, dicatat di sini dan di laporan harian.
@@ -16,7 +16,9 @@ Ari menyerahkan keputusan strategi untuk menaikkan followers, komentar, like/lov
 - YouTube: https://www.youtube.com/@zuno-loop (channel ID UC1e3a5QkjTFIEiN0x1FyrgA)
 - Instagram: https://www.instagram.com/zunoloop
 - TikTok: https://www.tiktok.com/@zunoloop
-- Akses otomatis (cek 26 Nov): IG & TikTok menolak pengambilan otomatis (robots.txt); halaman YouTube hanya memberi nama, deskripsi, kata kunci (tanpa angka subscriber/views); RSS YouTube juga ditolak. Angka subscriber/followers harus dari konektor (vidIQ/Supermetrics, disambungkan Ari 26 Nov — belum aktif di sesi ini, aktif di chat/task baru) atau screenshot.
+- Akses otomatis (cek 26 Nov): IG & TikTok menolak pengambilan otomatis (robots.txt); halaman YouTube hanya memberi nama, deskripsi, kata kunci (tanpa angka subscriber/views); RSS YouTube juga ditolak. Angka subscriber/followers harus dari konektor (vidIQ/Supermetrics, disambungkan Ari 26 Nov) atau screenshot.
+- **1 Des: vidIQ aktif di run terjadwal** → followers dicatat harian di `analytics/followers.csv` (TT 664, IG 6, YT 36). vidIQ belum terhubung ke channel YouTube (daftar channel kosong untuk akun syahpurbachtiar@gmail.com) → retensi/sumber trafik YT belum ada. Paket vidIQ 150 kredit/bulan: profil TT+IG = 10 kredit/hari; outlier search hanya Senin.
+- **1 Des: channel YouTube tercatat negara "US", topik "Film/Entertainment"** (vidIQ channel_stats) → ganti negara ke Indonesia di Studio (aksi manual).
 
 ## Temuan profil 26 Nov: identitas channel YouTube tidak cocok dengan isi
 Deskripsi YouTube saat ini: "Fun ideas & useful discoveries every day" (bahasa Inggris). Kata kunci channel: "object talk, funny animation, grumpy objects, animated shorts, AI comedy, everyday items talking, 3D animation shorts, relatable comedy, speak up stuff" = sisa konsep lama (benda bicara/komedi), bukan konten sekarang (animasi 3D bahasa Indonesia: hal jijik/sampah jadi berguna). Penonton Short yang membuka channel tidak melihat janji yang jelas → alasan kuat views ribuan tapi subscriber tidak naik. Caption/hashtag hampir tidak berperan di feed Shorts.
@@ -36,14 +38,18 @@ Metrik sukses: subscriber YouTube per 1.000 views naik (diukur lewat vidIQ/Studi
 | 24 Nov | Uji baris 1 "Judul?!" 3 video (lalat, kopi-gajah, air-ink) — sudah sesuai PLAYBOOK | TT turun −76% sejak 18 Nov | rata-rata TT ≥ 500 pada ±30 jam | **dihentikan — GAGAL (28 Nov): 122/116/115**. Caption bukan tuas TT; fokus diagnosa distribusi (TikTok Studio) |
 | 27 Nov | **Uji alami IG kotoran vs non-kotoran** di stok terjadwal (tanpa ubah post); aturan antrean: **maks. 1 topik kotoran/serangga per 3 video** | IG 20–26 Nov: kotoran/serangga 174 vs non 1.193 (6,9×); air-ink 1.402 langsung setelah 3 kotoran | IG non ≥ 3× kotoran (kentut 28, ulat 30 vs kapal 29, ampas 1 Des) pada ±24 jam | **terkonfirmasi 29 Nov** (keringat 251 vs air-ink 1.412; 278 vs 1.238 sejak 15 Nov) → aturan diperluas: **kotoran/cairan tubuh/serangga maks. 1 per 3 video** |
 | 29 Nov | **Pecah 6 topik tubuh/kotoran beruntun 5–10 Des** (rambut, kertas-gajah, kentut, gas-tpa, popok, belatung): Buffer tukar kertas-gajah 6 Des ↔ bakteri-minyak 4 Des; antre-buffer jadi qris 9 → popok 10 → pesawat-kabut 11 → belatung 12 → lift 13 → sisanya | IG kotoran/tubuh 4,5× lebih rendah; 6 beruntun ≈ −6.000 views IG | IG rata-rata 4–13 Des ≥ 800 | **diusulkan ke Ari/produksi** (post Buffer & antre-buffer di luar wewenang analitik) |
-| 29 Nov | Uji video jawaban komentar: minyak-goreng-sawit (tayang 28 Nov) | YT mulai memberi komentar (keringat 2) | ≥ 2 komentar YT & ≥ 4 total dalam 48 jam | berjalan, vonis 1 Des |
+| 29 Nov | Uji video jawaban komentar: minyak-goreng-sawit (tayang 28 Nov) | YT mulai memberi komentar (keringat 2) | ≥ 2 komentar YT & ≥ 4 total dalam 48 jam | **dihentikan — GAGAL (1 Des): 0/0/0 pada ±43 jam** |
+| 30 Nov | Urut ulang 5 topik: eskalator → mrt-presisi → kontainer-pelabuhan → pdam-lantai-30 → jalan-tol-udara | IG biner: tempat/proyek mustahil ±1.300 vs proses industri biasa/gas tak terlihat ±200–470 | 5 video rata-rata IG ≥ 1.000 & YT ≥ 1.200 pada ±24 jam | dieksekusi; diperbarui 1 Des |
+| 30 Nov | Diagnosa distribusi TikTok (Studio + 1 unggahan manual dari aplikasi) | TT 113–154 di 13 video walau ret. s.d. 44%; pesaing format sama (3D + VO Indonesia) dapat 100K–16M (vidIQ 1 Des) | penyebab teridentifikasi; unggahan manual TT ≥ 400 pada ±24 jam | menunggu Ari (prioritas #1) |
+| 1 Des | **Antrean P2 ke topik Indonesia sehari-hari yang terbukti meledak di niche** (vidIQ outlier): mrt-presisi → flush-gedung-50 → kontainer-pelabuhan → pdam-lantai-30 → bensin-ke-spbu → jalan-tol-udara | outlier 30 hari: toilet kereta "ke mana?" 4,5M IG (49,9×), kereta belok 1,6M TT, eskalator 115K TT (4,9×), minyak/rig 239K TT | 6 video rata-rata IG ≥ 1.000 & YT ≥ 1.300 pada ±24 jam; flush IG ≥ 800 (uji kotoran versi Indonesia) | **dieksekusi** (topics.md 1 Des) |
+| 1 Des | Lacak followers per platform harian + followers per 1.000 views | TT ±9, YT ±0,7, IG ±0,3 per 1.000 views (perkiraan 10 Nov–1 Des) | followers.csv terisi tiap run; TT +336 menuju 1.000 | **berjalan** |
 | 28 Nov | **Urut ulang 5 topik P2 berikutnya:** jakarta-pompa → burung-kabel-pln → eskalator → mrt-presisi → kontainer-pelabuhan; topik sinyal/konsep tak terlihat (jam-hp-atom, parabola, maps-macet, transfer, etoll) ke belakang | konsep tak terlihat kalah (co2 IG 470, gps TT 43); pemenang = tempat nyata/benda kelihatan + "kok bisa?"; antre 7–16 Des sudah berisi 4 topik sinyal/jaringan | rata-rata IG ≥ 1.000 & YT ≥ 1.200 pada ±24 jam | **dieksekusi** (topics.md 28 Nov) |
 | 28 Nov | Video jawaban komentar (minyak-goreng-sawit dari komentator YT) — dijalankan produksi | satu-satunya umpan balik langsung ke penonton; komentar masih langka (TT 3, YT/IG 0 per 7 hari) | video balasan ≥ 2 komentar di platform asal dalam 48 jam | **tayang 28 Nov 19:31**; data 30 Nov |
 
 ## Aksi manual Ari (paling berdampak, tidak bisa diotomatiskan)
 1. ±5 menit setelah tayang 19:30: tulis komentar tebakan sendiri di TikTok & IG, lalu **pin**; balas setiap komentar dalam 1 jam pertama.
 2. Ganti deskripsi/kata kunci YouTube + bio TikTok/IG + buat playlist (teks di bagian "Temuan profil").
-3. **Prioritas:** selesaikan sambungan vidIQ & Supermetrics (status 28 Nov: "connect_incomplete") dan kirim screenshot TikTok Studio "Sumber lalu lintas" (air-ink & copenhill) + status akun.
+3. **Prioritas:** uji 1 unggahan langsung dari aplikasi TikTok (bukan Buffer) + screenshot TikTok Studio "Sumber lalu lintas" + status akun. vidIQ sudah aktif (1 Des) untuk TT/IG publik; hubungkan channel YouTube ZunoLoop di vidIQ dan set negara channel = Indonesia.
 4. Sesekali kirim screenshot TikTok Studio "Sumber lalu lintas" + kurva retensi, dan jumlah followers 3 platform (sampai konektor aktif di task).
 
 ## Log eksekusi
@@ -53,3 +59,5 @@ Metrik sukses: subscriber YouTube per 1.000 views naik (diukur lewat vidIQ/Studi
 - 27 Nov: tidak ada perubahan topics.md/Buffer; strategi baru = uji alami IG kotoran vs non; vidIQ/Supermetrics tidak termuat di run terjadwal; push ditolak (laporan diunggah lewat konektor).
 - 28 Nov: vonis "Judul?!" = gagal untuk TT → strategi dihentikan. `topics.md` — 5 topik P2 berikutnya diurut ulang (jakarta-pompa, burung-kabel-pln, eskalator, mrt-presisi, kontainer-pelabuhan); tidak ada topik dihapus, baris `[-]` tidak disentuh. Buffer tidak diubah. Konektor vidIQ/Supermetrics berstatus connect_incomplete. Catatan: Buffer 28 Nov masih kentut-sapi walau log produksi menyebut minyak-goreng-sawit.
 - 29 Nov: tidak ada perubahan topics.md (5 [ ] teratas sudah non-jijik) / Buffer. Aturan IG diperluas ke cairan tubuh (keringat IG 251, ret. 58%). Usulan ke Ari/produksi: pecah 6 topik tubuh/kotoran beruntun 5–10 Des (tukar kertas↔bakteri di Buffer; antre-buffer qris→popok→pesawat→belatung→lift). Profil: TT/IG gagal diakses (robots.txt); deskripsi YT masih lama. Konektor vidIQ/Supermetrics tidak termuat.
+- 30 Nov (review #3, digabung 1 Des): topics.md — pdam-lantai-30 & jalan-tol-udara ke posisi 4–5; Buffer tidak diubah; frekuensi tetap 1/hari; usulan pecah 5–10 Des belum dijalankan; deskripsi YT masih lama.
+- 1 Des: vidIQ aktif (25 kredit: profil TT/IG, video TT, channel_stats YT, outlier search). followers.csv dibuat. topics.md diurut ulang: flush-gedung-50 (posisi 2) & bensin-ke-spbu (posisi 5) naik berdasarkan outlier niche; tidak ada topik dihapus/dicentang, baris `[-]` tidak disentuh. Uji jawaban komentar dihentikan (gagal). Buffer tidak diubah. Bio TT/IG masih lama; YouTube negara US.
