@@ -12,9 +12,9 @@ Bau sampah jadi listrik, botol bekas jadi pasir pantai, sampai kotoran gajah jad
 3:56 #4 Ulat yang makan styrofoam (Stanford)
 5:29 #5 Bus London pakai ampas kopi
 6:52 #6 Rambut salon penahan tumpahan minyak (Mauritius)
-7:53 #7 Bakteri pemakan minyak (Deepwater Horizon)
-9:11 #8 Kertas dari kotoran gajah (Sri Lanka)
-10:18 Rangkuman & penutup
+8:04 #7 Bakteri pemakan minyak (Deepwater Horizon)
+9:22 #8 Kertas dari kotoran gajah (Sri Lanka)
+10:29 Rangkuman & penutup
 
 Semua angka dari sumber resmi & riset (daftar sumber per bab ada di repo ZunoLoop).
 #carakerja #animasi3d #daurulang #sampah #sains
