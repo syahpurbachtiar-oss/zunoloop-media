@@ -34,8 +34,9 @@ async def main():
             ys, xs = np.where(d > 12)
             if len(ys) >= 2:
                 im = shots[0].copy(); dr = ImageDraw.Draw(im)
-                for y, x in zip(ys, xs): dr.rectangle([x * 36, y * 36, x * 36 + 36, y * 36 + 36], outline=(255, 0, 0), width=4)
-                im.resize((540, 960)).save(f"{W}/qc/zfight_{t:05.1f}.png"); found.append((round(t, 1), int(len(ys))))
+                kx, ky = im.width / 30, im.height / 53.33  # sel grid → piksel (benar juga untuk 16:9)
+                for y, x in zip(ys, xs): dr.rectangle([x * kx, y * ky, x * kx + kx, y * ky + ky], outline=(255, 0, 0), width=4)
+                im.resize((im.width // 2, im.height // 2)).save(f"{W}/qc/zfight_{t:05.1f}.png"); found.append((round(t, 1), int(len(ys))))
         await b.close()
 asyncio.run(main())
 print("z-fighting:", found if found else "tidak ada")
