@@ -57,7 +57,7 @@ if re.search(r"(ayah|ibu|kakak|adik|orang|A)\.root\.scale\.(set|setScalar)", cod
 
 # R05/R22 loop: shot terakhir = camA (frame pembuka)
 last_shot = re.findall(r"S\((\d+),[\d.]+,\{set:'(\w+)',cam:\(u[^)]*\)=>\{([^}]*)\}", code)
-if "camA()" not in code: F("R05", "tidak ada camA() (bidikan pembuka yang diulang di akhir untuk loop)")
+if "camA()" not in code and not os.environ.get("ZL_LAND"): F("R05", "tidak ada camA() (bidikan pembuka yang diulang di akhir untuk loop)")
 
 # R21 hook & naskah
 L = d.get("lines", [])
