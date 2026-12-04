@@ -1,12 +1,12 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Terakhir diperbarui: 3 Des 2026 (harian; review mingguan #1 = 16 Nov, #2 = 23 Nov, #3 = 30 Nov; berikutnya Senin 7 Des)._
+_Terakhir diperbarui: 4 Des 2026 (harian; review mingguan #1 = 16 Nov, #2 = 23 Nov, #3 = 30 Nov; berikutnya Senin 7 Des)._
 _3 Des: dipadatkan (versi lengkap 8–29 Nov ada di git history file ini, commit 327a682). Detail per hari di `analytics/YYYY-MM-DD.md`; strategi di `STRATEGY.md`._
 
 ## Baseline
 - Format lama (tips gaya hidup kota, 24 Okt–6 Nov, 60 s): rata-rata views TT 52 · YT 136 · IG 36; retensi TT ±12% (avg 7 s).
 - Followers baseline (dari Ari, 10 Nov): TikTok ±600, YouTube 17, IG 0.
-- Followers terkini (vidIQ, 3 Des): TikTok 662 · YouTube 39 · Instagram 7 (riwayat di `followers.csv`).
+- Followers terkini (vidIQ, 4 Des): TikTok 661 · YouTube 39 · Instagram 7 (3 Des) (riwayat di `followers.csv`).
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi / catatan | TT views / ret. | YT views | IG views / ret. |
@@ -34,8 +34,9 @@ _3 Des: dipadatkan (versi lengkap 8–29 Nov ada di git history file ini, commit
 | 28 Nov | minyak-goreng-sawit | 80,9 s, video jawaban komentar (gagal: 0 komen) | 140 / 42% | 1.234 | 211 / 29% |
 | 29 Nov | kapal-terumbu | 90,8 s, tempat luar negeri | 137 / 23% | **2.198** | 339 / 50% |
 | 30 Nov | ulat-styrofoam | ±90 s, serangga akrab | 129 / 24% | **4 ⚠️ tertahan** | 1.423 / 50% |
-| 1 Des | ampas-kopi-bus | 76,8 s, limbah akrab (post TT error di Buffer, tapi tayang lewat post lain) | **160** / 24% | 959 | 1.324 / 44% |
-| 2 Des | kaca-jadi-pasir | 66,8 s, benda sehari-hari | 62 (7 jam) / 28,5% | **1.098 (11,5 jam, VPH 100 = start YT tercepat)** | belum terupdate |
+| 1 Des | ampas-kopi-bus | 76,8 s, limbah akrab (post TT error di Buffer, tapi tayang lewat post lain) | **162** / 24% | 1.149 | 1.327 / 44% |
+| 2 Des | kaca-jadi-pasir | 66,8 s, benda sehari-hari | 115 / 29% | 1.111 | 1.254 / **76% (rekor ret. IG)** |
+| 3 Des | jalan-plastik | 73,5 s | belum terupdate | belum terupdate | belum terupdate |
 
 Catatan: angka 8–18 Nov & beberapa ret. TT berupa rentang (awal → matang) dari laporan harian; YT 19–27 Nov dari vidIQ 3 Des.
 
@@ -47,6 +48,7 @@ Catatan: angka 8–18 Nov & beberapa ret. TT berupa rentang (awal → matang) da
 - **Komentar:** CTA biner memancing komentar TT hanya di 11–21 Nov; 0 komentar TT/IG sejak 22 Nov. First comment Buffer = fitur berbayar → pin komentar hanya manual.
 
 ## Platform (rata-rata terkini)
+- 4 Des: 7 video 26 Nov–2 Des rata-rata TT 134 (2,6×) · YT 1.385 tanpa ulat (10,2×) · IG 900 (25,0×); ret. TT 27,0%, IG 48,7%. YT +1.186 views/24 jam, 0 subscriber baru.
 - 3 Des: 6 video matang (air-ink 26 Nov → ampas 1 Des) rata-rata TT 137 (2,6×) · YT 1.399 tanpa ulat / 1.167 dengan ulat (8,6–10,3×) · IG 839 (23,3×); ret. TT 26,7%, IG 45,2%.
 - 28 Nov: rata-rata maskot (17 video wa → air-ink) TT 355 (6,8×) · YT 1.249 (9,2×) · IG 899 (25,0×); ret. TT 19,9%, IG 37,9%.
 - 16 Nov: minggu 9–15 vs 2–8 Nov total views 5,1× (TT 4,4× · YT 3,1× · IG 17,1×).
@@ -65,9 +67,12 @@ Catatan: angka 8–18 Nov & beberapa ret. TT berupa rentang (awal → matang) da
 | 28 Nov–3 Des | Urut ulang antrean P2 ke tempat/benda kelihatan & topik Indonesia sehari-hari (vidIQ outlier) | rata-rata IG ≥ 1.000 & YT ≥ 1.200–1.300 | dieksekusi; tayang setelah stok Buffer (s.d. 12 Des) |
 | 30 Nov | Diagnosa TikTok: Studio + 1 unggahan manual | unggahan manual ≥ 400 views | menunggu Ari |
 | 2 Des | Detektor distribusi macet tiap run | tiap kegagalan terdeteksi ≤ 24 jam | berjalan (ulat YT, ampas TT terdeteksi) |
+| 4 Des | jalan-tol-udara ke belakang etle-plat (paket-besok-sampai naik ke posisi 4) | paket IG ≥ 1.000 & YT ≥ 1.300 | dieksekusi |
+| 4 Des | Jatah kredit vidIQ ±10/hari (TT harian, IG/YT selang-seling) | kredit cukup s.d. reset 26 Des untuk TT harian | berjalan |
 | 26 Nov | Perbaiki identitas channel (deskripsi/negara YT, bio TT/IG, playlist) | subscriber YT/1.000 views > 0,7 | menunggu Ari (3 Des: belum) |
 
 ## Syarat naik ke 2 video/hari (dicek tiap Senin)
 (a) views format baru ≥ 2× baseline di ≥ 2 platform · (b) retensi TT rata-rata ≥ 30% · (c) tidak ada run produksi gagal/QC dilewati/post error minggu itu.
 - Review 16 Nov, 23 Nov, 30 Nov (digabung 1 Des) → **TETAP 1 video/hari** (a ✔ sejak 13 Nov; b ✘ 19–23%; c ✘ produksi lewat chat Ari, run otomatis tertahan 10/13/15 Nov, IG error 14–15 Nov).
+- Status 4 Des: tidak berubah (b ✘ 27,0%; c ✘ post error lama masih di Buffer). Review: Senin 7 Des.
 - Status 3 Des: (a) ✔ TT 2,6×, YT 8,6×, IG 23,3× (6 video matang) · (b) ✘ ret. TT 26,7% · (c) ✘ post TT 1 Des error di Buffer → tetap 1/hari. Review berikutnya: Senin 7 Des.
