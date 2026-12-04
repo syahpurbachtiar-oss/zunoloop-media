@@ -71,7 +71,10 @@ if abs(dur - want) > 0.15: fail.append(f"durasi {dur:.2f} != {want:.2f}")
 # 4. loop
 os.makedirs(f"{W}/qc", exist_ok=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "0.4", "-i", V, "-frames:v", "1", f"{W}/qc/first.png"], check=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.05", "-i", V, "-frames:v", "1", f"{W}/qc/last.png"], check=True)
+for _o in ("-0.05", "-0.12", "-0.25"):  # -sseof terlalu dekat ujung kadang tak menghasilkan frame
+    if os.path.exists(f"{W}/qc/last.png"): os.remove(f"{W}/qc/last.png")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", _o, "-i", V, "-frames:v", "1", f"{W}/qc/last.png"], check=True)
+    if os.path.exists(f"{W}/qc/last.png"): break
 lp = dd(ld(f"{W}/qc/first.png"), ld(f"{W}/qc/last.png")); print(f"[4] loop selisih {lp:.2f}" + (" (tidak dicek: video panjang)" if LAND else ""))
 if lp > 6 and not LAND: fail.append(f"frame akhir tidak sama dengan frame awal (selisih {lp:.1f})")
 
