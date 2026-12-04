@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>parabola-satelit</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="st"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry as RBG} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {makeCast} from './kit/mascot.js';
+import {makeFX} from './kit/fx.js';
+import {makeLiquid,autoNear} from './kit/water.js';
+import {makeAssets} from './kit/assets.js';
+import {checkCast} from './kit/physics.js';
+import {makeCollide} from './kit/collide.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const D=await (await fetch("data.json?"+Date.now())).json();
+const L=D.lines,N=L.length;
+const ST=D.starts,DUR=D.durs,TOTAL=D.total;
+const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,p)=>a+(b-a)*p,e3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const hash=q=>{const x=Math.sin(q*127.1)*43758.5453;return x-Math.floor(x)};
+
+/* ================= renderer ================= */
+const W=1080,H=1920,canvas=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const cam=new THREE.PerspectiveCamera(40,W/H,.1,1e5);
+const C=makeCast(THREE,RBG,cam);const A=C.ayah;const U=C.M;const m=v=>v*U;
+cam.near=m(.05);cam.far=m(2000);cam.updateProjectionMatrix();
+const FX=makeFX(THREE,document.getElementById('st'),cam,canvas);
+const LQ=makeLiquid(THREE);
+const AS=makeAssets(THREE,U,RBG);
+const Cm=(x,y,z)=>V(m(x),m(y),m(z));
+const COL=makeCollide(THREE,U);/* R28: benda tidak boleh tembus benda */
+
+/* ================= helper ================= */
+const ctex=(w,h,draw,rep=[1,1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=R.capabilities.getMaxAnisotropy();return t};/* anisotropi: tekstur di sudut miring tidak berkilau */
+const Ms=o=>new THREE.MeshStandardMaterial(o);
+const PO={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4};
+const mk=(g,mat,p,pos,rot,sc)=>{const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;if(pos)o.position.set(...pos.map(m));if(rot)o.rotation.set(...rot);if(sc)o.scale.set(...sc);if(p)p.add(o);return o};
+const box=(w,h,d,r=0)=>r?new RBG(m(w),m(h),m(d),3,m(r)):new THREE.BoxGeometry(m(w),m(h),m(d));
+const cyl=(rt,rb,h,s=24,open=false)=>new THREE.CylinderGeometry(m(rt),m(rb),m(h),s,1,open);
+function sky(top,bot){return ctex(4,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(.62,bot);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,w,h)})}
+function outdoor(top,bot,fn,ff){const s=new THREE.Scene();s.background=sky(top,bot);s.fog=new THREE.Fog(new THREE.Color(bot),m(fn),m(ff));s.add(new THREE.HemisphereLight(0xdff0ff,0x7f8a66,1.35));return s}
+// aula pabrik: dinding BackSide + lantai beton polygonOffset (tidak sebidang), lampu atap
+function hall(w,d,h,wallCol,line=true){const s=new THREE.Scene();s.background=new THREE.Color(0xdfe4e8);s.add(new THREE.HemisphereLight(0xffffff,0x9aa3ab,1.25));
+ mk(box(w,h,d),Ms({color:wallCol,roughness:.85,side:THREE.BackSide}),s,[0,h/2,0]).castShadow=false;
+ mk(new THREE.PlaneGeometry(m(w-.2),m(d-.2)).rotateX(-PI/2),Ms({...PO,color:0xffffff,roughness:.9,map:ctex(256,256,(c,W_,H_)=>{c.fillStyle='#a9aaa6';c.fillRect(0,0,W_,H_);for(let i=0;i<5000;i++){c.fillStyle=['#9c9d99','#b4b5b1','#a2a39f'][i%3];c.fillRect(hash(i*2+.5)*W_,hash(i*2+1.5)*H_,2,2)}if(line){c.fillStyle='rgba(242,194,48,.9)';c.fillRect(0,120,W_,6)}},[w/8,d/8])}),s,[0,.02,0]);
+ for(let x=-w/2+6;x<w/2;x+=10)for(let z=-d/2+6;z<d/2;z+=10){mk(box(1.6,.12,.5),Ms({color:0xffffff,emissive:0xffffff,emissiveIntensity:.9}),s,[x,h-.3,z])}
+ AS.sun(s,[-10,h-1,8],Math.max(w,d)*.6,1.7);return s}
+// dots = HANYA butiran padat (serpihan plastik, tutup botol, butiran chip, molekul) — BUKAN cairan
+function dots(sc,n,geo,mat){const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;im.castShadow=true;sc.add(im);const o=new THREE.Object3D();
+ return {im,set(fn){for(let k=0;k<n;k++){const p=fn(k);o.position.copy(p);const s_=p.s===undefined?1:p.s;o.scale.setScalar(Math.max(1e-4,s_));o.rotation.set(k*1.3+(p.r||0),k*2.1,k*.7);o.updateMatrix();im.setMatrixAt(k,o.matrix);if(p.c)im.setColorAt(k,p.c)}im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}}}
+const _unusedVT=col=>ctex(256,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.08)';c.fillRect(0,236,w,20);
+ for(const x0 of[26,170]){c.fillStyle='#f4f4f0';c.fillRect(x0-5,85,70,82);c.fillStyle='#41556b';c.fillRect(x0,90,60,72);c.fillStyle='#f4f4f0';c.fillRect(x0+28,90,4,72);c.fillRect(x0,124,60,4)}
+ c.fillStyle='#7a2f2a';c.fillRect(104,110,48,146);c.fillStyle='#d9b26a';c.fillRect(142,180,5,5)});
+function frustum(x0,z0,x1,z1,y0,y1){/* corong persegi terbuka 4 sisi miring (meter) */const P=[[-x0,y0,-z0],[x0,y0,-z0],[x0,y0,z0],[-x0,y0,z0],[-x1,y1,-z1],[x1,y1,-z1],[x1,y1,z1],[-x1,y1,z1]].map(q=>q.map(m));
+ const pos=[];for(const [a,b,c,d] of[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])pos.push(...P[a],...P[b],...P[c],...P[a],...P[c],...P[d]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g}
+
+
+const eio=e3;
+
+/* ================= parabola-satelit: parabola C-band → Telkom-4 (Merah Putih) 108° BT ================= */
+const gw=(g,x,y,z)=>{g.updateMatrixWorld(true);return g.localToWorld(Cm(x,y,z))};
+const lineTube=(a,b,r,mat,par)=>{const d=V(b[0]-a[0],b[1]-a[1],b[2]-a[2]),L=d.length();const o=mk(cyl(r,r,L,8),mat,par,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
+const STEEL=Ms({color:0xc9ced3,metalness:.6,roughness:.35}),DSTEEL=Ms({color:0x4d545b,metalness:.6,roughness:.45}),BLK=Ms({color:0x202326,roughness:.8}),WHT=Ms({color:0xf2f0ea,roughness:.6}),
+ WOOD=Ms({color:0x8d6e4c,roughness:.8}),GOLD=Ms({color:0xd9a93a,metalness:.8,roughness:.3}),PANEL=Ms({color:0x1d2f5c,metalness:.4,roughness:.3});
+/* ---------- parabola jaring C-band (lokal: sumbu +y = arah pandang, mulut di atas) ---------- */
+const DD=2.4,FF=.9,RR=DD/2;
+const MESHT=ctex(256,256,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=3;for(let i=0;i<=w;i+=16){c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke();c.beginPath();c.moveTo(0,i);c.lineTo(w,i);c.stroke()}});MESHT.repeat.set(4,4);MESHT.wrapS=MESHT.wrapT=THREE.RepeatWrapping;
+function dish(par){const g=new THREE.Group();par.add(g);
+ const pts=[];for(let i=0;i<=24;i++){const r=RR*i/24;pts.push(new THREE.Vector2(m(r),m(r*r/(4*FF))))}
+ const geo=new THREE.LatheGeometry(pts,48);
+ mk(geo,Ms({color:0xd8dde2,metalness:.6,roughness:.4,alphaMap:MESHT,transparent:true,alphaTest:.3,side:THREE.DoubleSide}),g);
+ mk(geo,Ms({color:0xbfc5cb,metalness:.5,roughness:.5,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide}),g);
+ const ry=RR*RR/(4*FF);mk(new THREE.TorusGeometry(m(RR),m(.015),8,64).rotateX(PI/2),STEEL,g,[0,ry,0]);
+ for(let k=0;k<12;k++){const a=k/12*PI*2;const P=[];for(let i=0;i<=12;i++){const r=RR*i/12;P.push(V(m(r*Math.cos(a)),m(r*r/(4*FF)+.005),m(r*Math.sin(a))))}mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),24,m(.01),6),STEEL,g)}
+ // lengan penopang LNB (3) + LNB + feed horn di titik fokus
+ for(let k=0;k<3;k++){const a=k/3*PI*2+.5;lineTube([RR*.92*Math.cos(a),ry*.85,RR*.92*Math.sin(a)],[0,FF-.08,0],.012,STEEL,g)}
+ const L=new THREE.Group();g.add(L);L.position.y=m(FF);mk(cyl(.075,.06,.12,20),Ms({color:0xe8e4da,roughness:.6}),L,[0,-.02,0]);mk(cyl(.05,.05,.16,16),Ms({color:0x2b2f33,roughness:.5}),L,[0,.11,0]);mk(cyl(.045,.075,.04,20,true),STEEL,L,[0,-.1,0]);
+ g.userData={L,ry};return g}
+/* ---------- satelit (kotak emas + 2 sayap surya + reflektor) ---------- */
+function sat(par,s=1){const g=new THREE.Group();par.add(g);mk(box(.6*s,.6*s,.6*s,.02*s),GOLD,g);for(const d of[-1,1]){mk(box(1.6*s,.02*s,.5*s),PANEL,g,[d*1.15*s,0,0]);mk(box(.25*s,.02*s,.02*s),DSTEEL,g,[d*.4*s,0,0])}
+ const rf=mk(new THREE.SphereGeometry(m(.32*s),20,10,0,PI*2,0,PI/2.5),Ms({color:0xf0f0f0,roughness:.4,side:THREE.DoubleSide}),g,[0,-.25*s,.32*s]);rf.rotation.x=-PI/2-.3;return g}
+
+/* =================== SET RUMAH (halaman + parabola) =================== */
+const rumah=outdoor('#8cc3ef','#e6f2fb',80,600);AS.sun(rumah,[-30,40,30],40,2.2);AS.ground(rumah,800,'grass');AS.road(rumah,-80,8,80,8,7);
+AS.paving(rumah,0,1.6,30,5,'#cfc8bb');
+AS.houseRow(rumah,{x0:-40,z:-8,n:10,w:8,d:8,palette:['#f1d9a8','#e9c98a','#c9d7a5','#efe2c4','#d98a5f']});
+const POR=new THREE.Group();rumah.add(POR);POR.position.set(0,0,m(-3.4));
+{mk(box(7,.18,3),Ms({color:0xbdb6a8,roughness:.9}),POR,[0,.09,0]);mk(box(7.2,.12,3.4),Ms({color:0x7a3b2e,roughness:.7}),POR,[0,3.0,0],[.1,0,0]);for(const x of[-3.3,3.3])mk(box(.14,2.9,.14),WHT,POR,[x,1.6,1.4]);
+ mk(box(1.6,.06,.55),WOOD,POR,[-.4,.62,.4]);for(const x of[-1.1,.3])mk(box(.06,.5,.5),Ms({color:0x6e5238}),POR,[x,.37,.4])}
+COL.solid(POR.children[0],null,'teras');
+const RCV=new THREE.Group();POR.add(RCV);RCV.position.set(m(-.6),m(.65),m(.4));mk(box(.26,.05,.18,.01),BLK,RCV,[0,.025,0]);mk(box(.03,.008,.002),Ms({color:0x30ff60,emissive:0x30ff60,emissiveIntensity:1}),RCV,[.08,.03,.091]);COL.item(RCV,[-m(.1),m(.025),0],[m(.1),m(.025),0],m(.06),'receiver');
+// tiang + dudukan + parabola (elevasi tinggi, menghadap utara/-z sedikit)
+const MNT=new THREE.Group();rumah.add(MNT);MNT.position.set(m(-3.2),0,m(.6));
+{mk(cyl(.06,.07,1.6,16),DSTEEL,MNT,[0,.8,0]);mk(cyl(.25,.3,.12,16),Ms({color:0x9a958c,roughness:.9}),MNT,[0,.06,0]);mk(box(.22,.12,.22),DSTEEL,MNT,[0,1.62,0])}
+const TILT=new THREE.Group();MNT.add(TILT);TILT.position.y=m(1.7);TILT.rotation.x=-.28;/* elevasi ±74° */
+const DSH=dish(TILT);DSH.position.y=m(.05);COL.solid(MNT.children[0],null,'tiang');
+const BOLT=[];for(const s of[-1,1]){const b=mk(cyl(.03,.03,.06,6),Ms({color:0xb8bcc0,metalness:.9,roughness:.3}),MNT,[s*.13,1.62,0]);b.rotation.z=PI/2;BOLT.push(b)}
+// kabel ke rumah
+{const P=[gw(TILT,0,FF+.05,0),Cm(-3.2,1.5,.6),Cm(-3.0,.2,.2),Cm(-2.5,.25,-1.8),Cm(-2.2,1.2,-1.95)];mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),40,m(.008),6),BLK,rumah)}
+// sinar sinyal (paralel → pantul → fokus)
+const RAYS=[];const RAYM=Ms({...PO,color:0xffe27a,emissive:0xffc840,emissiveIntensity:1.4,transparent:true,opacity:0,depthWrite:false});
+for(let i=0;i<8;i++){const a=i/8*PI*2,r=RR*(.45+.4*((i%2)));const x=r*Math.cos(a),z=r*Math.sin(a),y=r*r/(4*FF);
+ const g=new THREE.Group();DSH.add(g);const t1=lineTube([x,3.2,z],[x,y,z],.008,RAYM,g),t2=lineTube([x,y,z],[0,FF,0],.008,RAYM,g);
+ const dot=mk(new THREE.SphereGeometry(m(.03),10,8),RAYM,g);g.userData={x,y,z,dot};RAYS.push(g)}
+const GLOW=mk(new THREE.SphereGeometry(m(.1),16,10),Ms({...PO,color:0xffe27a,emissive:0xffd040,emissiveIntensity:2,transparent:true,opacity:0,depthWrite:false}),DSH,[0,FF-.12,0]);GLOW.castShadow=false;
+
+/* =================== SET ANTARIKSA =================== */
+const ruang=new THREE.Scene();ruang.background=new THREE.Color(0x02040a);ruang.add(new THREE.AmbientLight(0x8899bb,1.2));{const l=new THREE.DirectionalLight(0xffffff,2.6);l.position.set(m(30),m(10),m(20));ruang.add(l)}
+{const N=900,p=new Float32Array(N*3);for(let i=0;i<N;i++){const v=V(hash(i*1.1)-.5,hash(i*2.3)-.5,hash(i*3.7)-.5).normalize().multiplyScalar(m(400));p.set([v.x,v.y,v.z],i*3)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));ruang.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:m(.9),sizeAttenuation:true})))}
+const RE=2,RG=RE*42164/6371;
+const EARTH=new THREE.Group();ruang.add(EARTH);
+const ETEX=ctex(1024,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#cfe6f5');g.addColorStop(.12,'#1f5f9e');g.addColorStop(.5,'#1a5a99');g.addColorStop(.88,'#1f5f9e');g.addColorStop(1,'#d9ecf7');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='#3f8a4a';for(let i=0;i<40;i++){const x=hash(i*7.7)*w,y=h*(.25+.5*hash(i*3.3));c.beginPath();c.ellipse(x,y,25+hash(i*2.1)*60,12+hash(i*9.1)*30,hash(i*4.4),0,7);c.fill()}c.fillStyle='#4f9a4f';c.beginPath();c.ellipse(w*.5,h*.53,70,12,.1,0,7);c.fill();c.beginPath();c.ellipse(w*.46,h*.5,28,22,0,0,7);c.fill();c.beginPath();c.ellipse(w*.56,h*.51,26,24,0,0,7);c.fill();
+ c.globalAlpha=.45;c.fillStyle='#ffffff';for(let i=0;i<260;i++){const x=hash(i*1.3)*w,y=h*(.15+.7*hash(i*2.9)),rx=20+hash(i*4.1)*70,ry=6+hash(i*5.3)*14;c.beginPath();c.ellipse(x,y,rx,ry,hash(i)*.6,0,7);c.fill()}c.globalAlpha=1});
+mk(new THREE.SphereGeometry(m(RE),64,40),Ms({map:ETEX,roughness:.7}),EARTH);
+mk(new THREE.TorusGeometry(m(RE*1.002),m(.006),6,128).rotateX(PI/2),Ms({...PO,color:0xffd040,emissive:0xffb020,emissiveIntensity:1}),EARTH);/* khatulistiwa */
+const LON0=0;/* sudut lokal 108° BT */
+const PIN=new THREE.Group();EARTH.add(PIN);{const la=-6.2*PI/180,lo=(LON0-1.2)*PI/180;PIN.position.set(m(RE*Math.cos(la)*Math.sin(lo)),m(RE*Math.sin(la)),m(RE*Math.cos(la)*Math.cos(lo)));mk(new THREE.SphereGeometry(m(.035),12,8),Ms({color:0xff3b30,emissive:0xff2010,emissiveIntensity:1.2}),PIN)}
+const ORB=new THREE.Group();ruang.add(ORB);mk(new THREE.TorusGeometry(m(RG),m(.012),6,256).rotateX(PI/2),Ms({...PO,color:0x8fd3ff,emissive:0x4fb8ff,emissiveIntensity:.8,transparent:true,opacity:.5,depthWrite:false}),ORB);
+const SAT=sat(ORB,1.0);SAT.position.set(0,0,m(RG));
+const LEO=new THREE.Group();ruang.add(LEO);LEO.rotation.z=.9;mk(new THREE.TorusGeometry(m(RE*1.25),m(.008),6,128).rotateX(PI/2),Ms({...PO,color:0xff9a6a,emissive:0xff7a40,emissiveIntensity:.8,transparent:true,opacity:.5,depthWrite:false}),LEO);
+const LSAT=sat(LEO,.4);LSAT.position.set(0,0,m(RE*1.25));
+const BEAM=lineTube([0,0,0],[0,0,1],.004,Ms({...PO,color:0xffe27a,emissive:0xffc840,emissiveIntensity:1.3,transparent:true,opacity:0,depthWrite:false}),ruang);
+const GR={rumah:(x,z)=>0,ruang:(x,z)=>-1e9};
+let curSet='rumah';const aY=(x,z,ry,y=.18)=>{A.root.position.set(m(x),m(y),m(z));A.root.rotation.y=ry};
+const aK=()=>aY(-.9,.2,.35,0);
+const headW=()=>{A.root.updateMatrixWorld(true);return A.head.localToWorld(V(0,m(.32),0))};
+const _q=V(0,0,0);
+function pointArm(p,u,ex='happy'){aK();A.gaze=p;A.act('idle',u+1,ex);A.root.updateMatrixWorld(true);
+ const lp=A.root.worldToLocal(p.clone());const sd=lp.x>=0?1:-1;const a=A.arms.find(q=>q.sd===sd);A.torso.updateMatrixWorld(true);
+ const sp=a.sh.getWorldPosition(_q.set(0,0,0)).clone();const d=A.torso.worldToLocal(p.clone()).sub(A.torso.worldToLocal(sp)).normalize();
+ const out=Math.asin(cl(sd*d.x,-.25,1)),fwd=cl(Math.atan2(d.z,-d.y),-.6,2.9);const e=eo(cl((u+1)/.45,0,1));
+ a.sh.rotation.set(-lerp(.06,fwd,e),0,sd*lerp(.12,out,e));a.el.rotation.set(-lerp(.2,.06,e),0,0)}
+const faceCU=()=>{const h=headW(),ry=A.root.rotation.y,f=V(Math.sin(ry),0,Math.cos(ry)),r=V(Math.cos(ry),0,-Math.sin(ry));return[h.clone().addScaledVector(f,m(3.2)).addScaledVector(r,m(.3)).add(V(0,-m(.2),0)),V(h.x,h.y-m(.25),h.z),39]};
+const DSHC=()=>gw(TILT,0,.5,0);
+
+/* =================== SAMPUL =================== */
+const cov=new THREE.Scene();cov.add(new THREE.HemisphereLight(0xffffff,0x8a94a0,1.5));{const l=new THREE.DirectionalLight(0xffffff,2.2);l.position.set(m(3),m(5),m(4));cov.add(l)}
+{const t=new THREE.Group();cov.add(t);t.rotation.x=-.5;t.rotation.y=.3;dish(t)}
+function coverPose(){cam.position.copy(Cm(0,1.2,4.2));cam.fov=40;cam.near=m(.05);cam.far=m(30);cam.updateProjectionMatrix();cam.lookAt(Cm(0,.6,0))}
+
+/* =================== animasi =================== */
+const W_E=2*PI/14;/* rad/detik di video (dipercepat): satu putaran Bumi = 14 detik */
+function space(t,geo=1){EARTH.rotation.y=t*W_E;ORB.rotation.y=t*W_E;LEO.rotation.y=t*W_E*3.2;
+ const sp=SAT.getWorldPosition(V()),pp=PIN.getWorldPosition(V());const d=sp.clone().sub(pp);BEAM.position.copy(pp).add(sp).multiplyScalar(.5);BEAM.scale.set(1,d.length()/U,1);BEAM.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())}
+/* =================== shot =================== */
+const SETS={rumah,ruang};
+function useSet(name,withA){const s=SETS[name];if(withA&&A.root.parent!==s)s.add(A.root);if(!withA&&A.root.parent)A.root.parent.remove(A.root);return s}
+const SHL=[];const S=(i,f,o)=>SHL.push(Object.assign({i,f},o));
+const camA=()=>[Cm(1.8,1.6,4.6),Cm(-1.8,1.3,-.2),50];
+// K1 hook
+S(0,0,{set:'rumah',a:1,cam:(u)=>{pointArm(DSHC(),u,'think');return camA()},fx:(u)=>FX.emote('?',headW().add(Cm(.3,.35,0)),u-.3)});
+S(0,.4,{set:'rumah',cam:(u)=>[Cm(-1.6,.5,2.6),gw(TILT,0,2.5,0),54],fx:(u)=>FX.label('Menghadap ke sini',gw(TILT,0,3.2,0),u-.5,150,-110)});
+// K2 satelit bergerak (orbit rendah)
+S(1,0,{set:'ruang',leo:1,cam:(u)=>[Cm(0,4,16-u*.2),Cm(0,0,0),40],fx:(u,T)=>{FX.chip('SATELIT BERGERAK',LSAT.getWorldPosition(V()).add(Cm(0,.5,0)),u-.4,'bad');FX.rewind(u-(T-1.1))}});
+// K3 orbit khusus
+S(2,0,{set:'ruang',geo:1,cam:(u)=>[Cm(14-u*.6,9,24),Cm(0,0,0),42],fx:(u)=>{FX.label('Merah Putih (Telkom-4)',SAT.getWorldPosition(V()),u-.5,150,-110);FX.label('Orbit khusus',Cm(0,0,-RG),u-1.6,-150,110)}});
+// K4 35.786 km di atas khatulistiwa
+S(3,0,{set:'ruang',geo:1,cam:(u)=>[Cm(30,2,6),Cm(0,0,4),40],fx:(u)=>{FX.label('Khatulistiwa',Cm(0,0,RE),u-.5,-150,110);FX.chip('35.786 KM',Cm(0,1.2,RG*.55),u-1.4,'info')}});
+// K5 satu putaran 23 jam 56 menit (atas)
+S(4,0,{set:'ruang',geo:1,cam:(u)=>[Cm(0,38,.01),Cm(0,0,0),40],fx:(u)=>{FX.chip('23 JAM 56 MENIT',Cm(0,0,0),u-.5,'info');FX.label('Satelit',SAT.getWorldPosition(V()),u-1.4,150,-110)}});
+// K6 ±3 km/detik, seirama
+S(5,0,{set:'ruang',geo:1,cam:(u)=>{const sp=SAT.getWorldPosition(V());return[sp.clone().add(Cm(2.5,1.4,4)),sp,36]},fx:(u)=>FX.chip('±3 KM/DETIK',SAT.getWorldPosition(V()).add(Cm(0,.7,0)),u-.5,'info')});
+// K7 terlihat diam (kamera ikut berputar bersama Bumi)
+S(6,0,{set:'ruang',geo:1,beam:1,rot:1,cam:(u,T,t)=>{const a=t*W_E,ro=(x,y,z)=>V(m(x*Math.cos(a)+z*Math.sin(a)),m(y),m(-x*Math.sin(a)+z*Math.cos(a)));return[ro(3,36,-3),ro(0,0,3.6),52]},fx:(u,T,t)=>{const a=t*W_E;FX.chip('TERLIHAT DIAM',V(m(9*Math.sin(a)),0,m(9*Math.cos(a))),u-.5,'good')}});
+// K8 108° BT di atas Selat Karimata
+S(7,0,{set:'ruang',geo:1,beam:1,cam:(u,T,t)=>{const a=t*W_E,ro=(x,y,z)=>V(m(x*Math.cos(a)+z*Math.sin(a)),m(y),m(-x*Math.sin(a)+z*Math.cos(a)));return[ro(4.2,.8,4.2),PIN.getWorldPosition(V()),36]},fx:(u)=>{FX.label('Indonesia',PIN.getWorldPosition(V()),u-.4,-150,110);FX.chip('108° BT',SAT.getWorldPosition(V()),u-1.2,'info')}});
+// K9 dikunci (baut dudukan)
+S(8,0,{set:'rumah',bolt:1,cam:(u)=>[Cm(-2.1,2.0,1.9),Cm(-3.2,1.62,.6),40],fx:(u)=>{FX.chip('DIKUNCI',Cm(-3.2,1.95,.6),u-.5,'good');FX.label('Baut pengunci',BOLT[1].getWorldPosition(V()),u-1.4,150,110)}});
+// K10 sinyal lemah
+S(9,0,{set:'rumah',rays:.25,cam:(u)=>[Cm(-1.2,2.4,3.6),DSHC(),44],fx:(u)=>FX.chip('SINYAL LEMAH',gw(TILT,0,2.2,0),u-.4,'bad')});
+// K11 pantul ke titik fokus
+S(10,0,{set:'rumah',rays:1,cam:(u)=>[gw(TILT,2.6-u*.1,1.4,1.4),gw(TILT,0,.55,0),44],fx:(u)=>{FX.label('Titik fokus',gw(TILT,0,FF+.05,0),u-1.0,150,-110)}});
+// K12 LNB
+S(11,0,{set:'rumah',rays:1,glow:1,cam:(u)=>[gw(TILT,.55,FF+.35,.6),gw(TILT,0,FF+.05,0),36],fx:(u)=>{FX.label('LNB',gw(TILT,0,FF+.12,0),u-.4,150,-110);FX.label('Kabel ke receiver',gw(TILT,0,FF+.22,0),u-2.2,-150,-110)}});
+// K13 SELAMAT
+S(12,0,{set:'rumah',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:540,y:620},nsh(u-.2),'#2f6bff',2.76,140);FX.emote('love',headW().add(Cm(.35,.3,0)),u-1.2)}});
+S(12,.55,{set:'rumah',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u+1.6,'happy');return[Cm(1.2,1.5,3.6),Cm(-1.5,1.2,-.2),48]},fx:(u)=>FX.confetti(u+1.6)});
+// K14 CTA = pembuka
+S(13,0,{set:'rumah',a:1,loop:1,cam:(u)=>{pointArm(DSHC(),u,'think');return camA()}});
+/* =================== render(t) =================== */
+SHL.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SHL.forEach((s,k)=>{s.t1=k<SHL.length-1?SHL[k+1].t0:TOTAL});
+const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
+const nsh=v=>v<0?v:v+.36;
+function render(t){t=cl(t,0,TOTAL-1e-3);
+ let k=SHL.findIndex(s=>t>=s.t0&&t<s.t1);if(k<0)k=SHL.length-1;const sh_=SHL[k],T=sh_.t1-sh_.t0;let u=t-sh_.t0;if(sh_.loop)u=.4-(T-u);
+ curSet=sh_.set;const sc=useSet(sh_.set,!!sh_.a);A.gaze=null;
+ if(sh_.set==='ruang'){space(t);LEO.visible=!!sh_.leo;ORB.visible=!sh_.leo||true;SAT.visible=!sh_.leo;ORB.children[0].visible=!sh_.leo;BEAM.material.opacity=sh_.beam?.8:0}
+ if(sh_.set==='rumah'){const ra=sh_.rays||0;RAYM.opacity=ra?.25+.55*ra:0;RAYS.forEach((g,i)=>{const f=((t*.6+i/8)%1);const d=g.userData;const P1=V(m(d.x),m(3.2),m(d.z)),P2=V(m(d.x),m(d.y),m(d.z)),P3=V(0,m(FF),0);g.userData.dot.position.copy(f<.6?P1.lerp(P2,f/.6):P2.lerp(P3,(f-.6)/.4));g.visible=ra>0});
+  GLOW.material.opacity=sh_.glow?.6+.3*Math.sin(t*8):0;BOLT.forEach(b=>b.material.emissive&&(b.material.emissiveIntensity=0))}
+ let [pos,tg,fov]=sh_.cam(u,T,t);cam.position.copy(pos);cam.fov=fov||40;cam.near=m(.01);cam.far=m(3000);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
+ sh_.cam(u,T,t);
+ if(window.__cover){coverPose();R.setClearColor(0,0);R.render(cov,cam);FX.begin();FX.end();return}
+ R.render(sc,cam);
+ FX.begin();
+ if(sh_.set==='rumah')checkCast(THREE,C,sc,GR[sh_.set],{U,t,shot:k});
+ COL.check(sc,cam,{t,shot:k,ground:GR[sh_.set]});
+ if(A.root.parent===sc){const tp=[];for(const x_ of[-8,8])for(const y_ of[2,21])for(const z_ of[-5,5])tp.push(A.torso.localToWorld(V(x_,y_,z_)));FX.avoidPts(tp,6);
+ const hc=A.H.head.localToWorld(V(0,0,0)),Rw=A.H.head.localToWorld(V(A.H.R,0,0)).distanceTo(hc),cr=V(1,0,0).applyQuaternion(cam.quaternion),cu=V(0,1,0).applyQuaternion(cam.quaternion);
+ FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(A.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}
+ const li=lineAt(t),lu=t-ST[li];
+ FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
+ if(sh_.fx)sh_.fx(u,T,t);
+ FX.flash(u,k>0?.18:0);FX.end()}
+window.__dbg={A,C,U};window.__COL=COL;window.__C=C;window.__SH=SHL.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
+</script></body></html>
