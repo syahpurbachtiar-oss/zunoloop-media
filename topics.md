@@ -49,7 +49,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] mrt-presisi — MRT menyetir otomatis (CBTC/ATO) berhenti presisi | MRT ini berhenti pas di depan pintu… keretanya nyetir sendiri.
 - [x] [P2] flush-gedung-50 — Sistem pipa air kotor gedung tinggi | Flush toilet di lantai 50… ke mana perginya, kok pipanya nggak meledak?
 - [x] [P2] kontainer-pelabuhan — Pelabuhan kontainer: kapal, crane, kontainer standar | Barang di tokomu datang lewat kotak besi yang ukurannya sama di seluruh dunia.
-- [ ] [P2] pdam-lantai-30 — Pompa booster & tangki atap gedung tinggi | Air keran di lantai 30… siapa yang dorong naik setinggi itu?
+- [x] [P2] pdam-lantai-30 — Pompa booster & tangki atap gedung tinggi | Air keran di lantai 30… siapa yang dorong naik setinggi itu?
 - [ ] [P2] bensin-ke-spbu — Rantai BBM dari kilang ke SPBU + meter pompa | Bensin di motormu udah jalan ribuan kilometer sebelum masuk tangki.
 - [x] [P2] paket-besok-sampai — Gudang sortir otomatis paket e-commerce | Paketmu dipilah mesin bareng ribuan paket lain dalam hitungan detik.
 - [x] [P2] xray-bandara — Pemindai X-ray bagasi bandara (dual-energy) | Mesin bandara ini bisa bedain sabun dan bahan peledak di dalam kopermu.
@@ -61,7 +61,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] maps-macet — Google Maps tahu macet dari data lokasi anonim | Google Maps tahu jalan macet… dari HP-mu sendiri.
 - [ ] [P2] transfer-antarbank — Transfer antarbank real-time (BI-FAST) | Transfer antarbank masuk dalam detik… padahal uangnya nggak benar-benar pindah.
 - [x] [P2] etoll-tanpa-baterai — Kartu e-toll/NFC tanpa baterai | Kartu tanpa baterai ini kok bisa ngobrol sama gerbang tol?
-- [ ] [P2] lampu-merah-magnet — Detektor loop induktif di bawah aspal | Ada magnet di bawah aspal yang tahu mobilmu lagi nunggu.
+- [-] [P2] lampu-merah-magnet — Detektor loop induktif di bawah aspal | Ada magnet di bawah aspal yang tahu mobilmu lagi nunggu.
 - [ ] [P2] bmkg-hujan — Prakiraan cuaca: radar, satelit, superkomputer | BMKG tahu besok hujan… dari superkomputer yang ngitung langit.
 - [ ] [P2] kapsul-usus — Lapisan enterik kapsul obat | Kapsul ini tahu kapan harus pecah… bukan di lambung, tapi di usus.
 - [x] [P2] magiccom-magnet — Magic com tahu nasi matang: saklar termal ferit (titik Curie) | Magic com tahu nasimu sudah matang… pakai magnet!
