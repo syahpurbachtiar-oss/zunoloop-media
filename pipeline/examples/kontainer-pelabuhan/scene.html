@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>kontainer-pelabuhan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="st"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry as RBG} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {makeCast} from './kit/mascot.js';
+import {makeFX} from './kit/fx.js';
+import {makeLiquid,autoNear} from './kit/water.js';
+import {makeAssets} from './kit/assets.js';
+import {checkCast} from './kit/physics.js';
+import {makeCollide} from './kit/collide.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const D=await (await fetch("data.json?"+Date.now())).json();
+const L=D.lines,N=L.length;
+const ST=D.starts,DUR=D.durs,TOTAL=D.total;
+const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,p)=>a+(b-a)*p,e3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const hash=q=>{const x=Math.sin(q*127.1)*43758.5453;return x-Math.floor(x)};
+
+/* ================= renderer ================= */
+const W=1080,H=1920,canvas=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const cam=new THREE.PerspectiveCamera(40,W/H,.1,1e5);
+const C=makeCast(THREE,RBG,cam);const A=C.ayah;const U=C.M;const m=v=>v*U;
+cam.near=m(.05);cam.far=m(2000);cam.updateProjectionMatrix();
+const FX=makeFX(THREE,document.getElementById('st'),cam,canvas);
+const LQ=makeLiquid(THREE);
+const AS=makeAssets(THREE,U,RBG);
+const Cm=(x,y,z)=>V(m(x),m(y),m(z));
+const COL=makeCollide(THREE,U);/* R28: benda tidak boleh tembus benda */
+
+/* ================= helper ================= */
+const ctex=(w,h,draw,rep=[1,1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=R.capabilities.getMaxAnisotropy();return t};/* anisotropi: tekstur di sudut miring tidak berkilau */
+const Ms=o=>new THREE.MeshStandardMaterial(o);
+const PO={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4};
+const mk=(g,mat,p,pos,rot,sc)=>{const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;if(pos)o.position.set(...pos.map(m));if(rot)o.rotation.set(...rot);if(sc)o.scale.set(...sc);if(p)p.add(o);return o};
+const box=(w,h,d,r=0)=>r?new RBG(m(w),m(h),m(d),3,m(r)):new THREE.BoxGeometry(m(w),m(h),m(d));
+const cyl=(rt,rb,h,s=24,open=false)=>new THREE.CylinderGeometry(m(rt),m(rb),m(h),s,1,open);
+function sky(top,bot){return ctex(4,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(.62,bot);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,w,h)})}
+function outdoor(top,bot,fn,ff){const s=new THREE.Scene();s.background=sky(top,bot);s.fog=new THREE.Fog(new THREE.Color(bot),m(fn),m(ff));s.add(new THREE.HemisphereLight(0xdff0ff,0x7f8a66,1.35));return s}
+// aula pabrik: dinding BackSide + lantai beton polygonOffset (tidak sebidang), lampu atap
+function hall(w,d,h,wallCol,line=true){const s=new THREE.Scene();s.background=new THREE.Color(0xdfe4e8);s.add(new THREE.HemisphereLight(0xffffff,0x9aa3ab,1.25));
+ mk(box(w,h,d),Ms({color:wallCol,roughness:.85,side:THREE.BackSide}),s,[0,h/2,0]).castShadow=false;
+ mk(new THREE.PlaneGeometry(m(w-.2),m(d-.2)).rotateX(-PI/2),Ms({...PO,color:0xffffff,roughness:.9,map:ctex(256,256,(c,W_,H_)=>{c.fillStyle='#a9aaa6';c.fillRect(0,0,W_,H_);for(let i=0;i<5000;i++){c.fillStyle=['#9c9d99','#b4b5b1','#a2a39f'][i%3];c.fillRect(hash(i*2+.5)*W_,hash(i*2+1.5)*H_,2,2)}if(line){c.fillStyle='rgba(242,194,48,.9)';c.fillRect(0,120,W_,6)}},[w/8,d/8])}),s,[0,.02,0]);
+ for(let x=-w/2+6;x<w/2;x+=10)for(let z=-d/2+6;z<d/2;z+=10){mk(box(1.6,.12,.5),Ms({color:0xffffff,emissive:0xffffff,emissiveIntensity:.9}),s,[x,h-.3,z])}
+ AS.sun(s,[-10,h-1,8],Math.max(w,d)*.6,1.7);return s}
+// dots = HANYA butiran padat (serpihan plastik, tutup botol, butiran chip, molekul) — BUKAN cairan
+function dots(sc,n,geo,mat){const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;im.castShadow=true;sc.add(im);const o=new THREE.Object3D();
+ return {im,set(fn){for(let k=0;k<n;k++){const p=fn(k);o.position.copy(p);const s_=p.s===undefined?1:p.s;o.scale.setScalar(Math.max(1e-4,s_));o.rotation.set(k*1.3+(p.r||0),k*2.1,k*.7);o.updateMatrix();im.setMatrixAt(k,o.matrix);if(p.c)im.setColorAt(k,p.c)}im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}}}
+const _unusedVT=col=>ctex(256,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.08)';c.fillRect(0,236,w,20);
+ for(const x0 of[26,170]){c.fillStyle='#f4f4f0';c.fillRect(x0-5,85,70,82);c.fillStyle='#41556b';c.fillRect(x0,90,60,72);c.fillStyle='#f4f4f0';c.fillRect(x0+28,90,4,72);c.fillRect(x0,124,60,4)}
+ c.fillStyle='#7a2f2a';c.fillRect(104,110,48,146);c.fillStyle='#d9b26a';c.fillRect(142,180,5,5)});
+function frustum(x0,z0,x1,z1,y0,y1){/* corong persegi terbuka 4 sisi miring (meter) */const P=[[-x0,y0,-z0],[x0,y0,-z0],[x0,y0,z0],[-x0,y0,z0],[-x1,y1,-z1],[x1,y1,-z1],[x1,y1,z1],[-x1,y1,z1]].map(q=>q.map(m));
+ const pos=[];for(const [a,b,c,d] of[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])pos.push(...P[a],...P[b],...P[c],...P[a],...P[c],...P[d]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g}
+
+
+const eio=e3;
+
+/* ================= kontainer-pelabuhan: peti kemas di JICT, Tanjung Priok (skala nyata, meter) ================= */
+const gw=(g,x,y,z)=>{g.updateMatrixWorld(true);return g.localToWorld(Cm(x,y,z))};
+const lineTube=(a,b,r,mat,par)=>{const d=V(b[0]-a[0],b[1]-a[1],b[2]-a[2]),L=d.length();const o=mk(cyl(r,r,L,10),mat,par,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
+const STEEL=Ms({color:0xe6e9ec,metalness:.35,roughness:.5}),DSTEEL=Ms({color:0x5d646b,metalness:.6,roughness:.45}),YEL=Ms({color:0xf2b705,metalness:.3,roughness:.45}),
+ BLK=Ms({color:0x22262b,roughness:.8}),RUB=Ms({color:0x1c1d1f,roughness:.9}),CONC=Ms({color:0xb9b6ae,roughness:.95}),ROPE=Ms({color:0x3c3f44,metalness:.7,roughness:.4}),
+ RED=Ms({color:0xc8332b,roughness:.5}),WHT=Ms({color:0xf4f4f1,roughness:.6}),GLS=Ms({color:0x2c4f6b,roughness:.1,metalness:.5}),KARD=Ms({color:0xb98a55,roughness:.85}),
+ TAPE=Ms({color:0xd9c08a,roughness:.5}),SACK=Ms({color:0xd8cfb4,roughness:.95});
+/* tekstur gelombang baja: pita lembut (R30: tanpa garis tajam) */
+const CORR=ctex(256,64,(c,w,h)=>{for(let x=0;x<w;x++){const s=.5+.5*Math.cos(x/w*PI*2*8);const v=Math.round(196+52*s);c.fillStyle=`rgb(${v},${v},${v})`;c.fillRect(x,0,1,h)}c.filter='blur(1.5px)';c.drawImage(c.canvas,0,0)});
+const corrM=(col,rep)=>{const t=CORR.clone();t.needsUpdate=true;t.repeat.set(rep,1);return Ms({color:col,roughness:.55,metalness:.25,map:t})};
+const PAL=[0xb8322a,0x1f5a96,0x2e7d4f,0xd27a2a,0x7d8790,0xd9cfb6,0x7e2b4f,0x2b8a9a];
+/* dinding bergelombang 3D (kedalaman ±3,6 cm, jarak ±28 cm) */
+const _cg={};function corrG(w,h){const k=w+'_'+h;if(_cg[k])return _cg[k];const nx=Math.round(w/.28)*8;const g=new THREE.PlaneGeometry(m(w),m(h),nx,1);const P=g.attributes.position;
+ for(let i=0;i<P.count;i++){const x=P.getX(i)/U;P.setZ(i,m(.018*Math.sin(x/.28*PI*2)))}g.computeVertexNormals();return _cg[k]=g}
+const _sm={};const SM2=col=>_sm[col]||(_sm[col]=Ms({color:col,roughness:.5,metalness:.3,side:THREE.DoubleSide}));
+/* ---------- peti kemas 20 kaki detail (origin = tengah alas, panjang sepanjang x) ---------- */
+const CL=6.058,CW=2.438,CH=2.591;
+function peti(par,col,{doors=false,cargo=false}={}){const g=new THREE.Group();par.add(g);const SM=corrM(col,3);const FM=Ms({color:col,roughness:.5,metalness:.25});
+ for(const s of[-1,1]){const pn=mk(corrG(CL-.34,CH-.3),SM2(col),g,[0,CH/2,s*(CW/2-.04)]);if(s<0)pn.rotation.y=PI}
+ mk(box(CL-.34,.04,CW-.16),FM,g,[0,CH-.04,0]);mk(box(CL-.34,.06,CW-.16),DSTEEL,g,[0,.13,0]);
+ for(const s of[-1,1]){mk(box(CL-.36,.16,.12),FM,g,[0,.08,s*(CW/2-.06)]);mk(box(CL-.36,.12,.12),FM,g,[0,CH-.06,s*(CW/2-.06)])}
+ for(const sx of[-1,1])for(const sz of[-1,1])mk(box(.16,CH-.24,.16),FM,g,[sx*(CL/2-.09),CH/2,sz*(CW/2-.08)]);
+ const CC=Ms({color:0x3a3e43,metalness:.6,roughness:.5}),HOLE=Ms({...PO,color:0x050505,roughness:1});
+ const casts=[];for(const sx of[-1,1])for(const sz of[-1,1])for(const top of[0,1]){const y=top?CH-.059:.059;const c_=mk(box(.178,.118,.162),CC,g,[sx*(CL/2-.089),y,sz*(CW/2-.081)]);casts.push(c_);
+  if(top){const h=mk(new THREE.CircleGeometry(m(.05),24).rotateX(-PI/2),HOLE,g,[sx*(CL/2-.1035),CH+.002,sz*(CW/2-.081)],null,[1.25,1,.62]);h.castShadow=false}}
+ // ujung depan (dinding) & pintu ganda di +x
+ mk(box(.04,CH-.3,CW-.16),SM,g,[-(CL/2-.03),CH/2,0]);
+ const DM=Ms({color:col,roughness:.5,metalness:.25,map:(()=>{const t=CORR.clone();t.needsUpdate=true;t.repeat.set(1.5,1);t.rotation=0;return t})()});
+ const leaves=[];for(const s of[-1,1]){const p=new THREE.Group();p.position.set(m(CL/2-.02),0,m(s*(CW/2-.1)));g.add(p);
+  const lf=mk(box(.04,CH-.3,CW/2-.12),DM,p,[0,CH/2,-s*(CW/4-.06)]);
+  for(const zz of[.25,.75]){const zb=-s*(CW/2-.12)*zz;mk(cyl(.018,.018,CH-.36,10),DSTEEL,p,[.05,CH/2,zb]);mk(box(.05,.03,.18),DSTEEL,p,[.07,1.1,zb-s*.08])}
+  leaves.push({p,s})}
+ const seal=mk(cyl(.012,.012,.07,8),Ms({color:0xe8d020,roughness:.4}),g,[CL/2+.08,1.1,-.25]);seal.rotation.x=PI/2;seal.visible=false;
+ let cg=null;if(cargo){cg=new THREE.Group();g.add(cg);for(let ix=0;ix<9;ix++)for(let iy=0;iy<5;iy++)for(let iz=0;iz<4;iz++){if(ix>6&&iy>2)continue;const b_=mk(box(.58,.44,.54,.01),KARD,cg,[-CL/2+.45+ix*.6,.18+.22+iy*.46,-.85+iz*.57]);b_.castShadow=false}}
+ g.userData={leaves,seal,casts,cg,setDoor(a){for(const L of leaves)L.p.rotation.y=-L.s*a}};
+ if(!doors)g.userData.setDoor(0);return g}
+/* ---------- tumpukan peti (instanced, jauh) ---------- */
+function stackIM(par,list){const im=new THREE.InstancedMesh(box(CL-.02,CH-.02,CW-.02),corrM(0xffffff,3),list.length);im.castShadow=im.receiveShadow=true;const o=new THREE.Object3D(),c=new THREE.Color();
+ list.forEach((p,i)=>{o.position.set(m(p[0]),m(p[1]+CH/2),m(p[2]));o.rotation.y=p[4]||0;o.updateMatrix();im.setMatrixAt(i,o.matrix);c.setHex(p[3]);im.setColorAt(i,c)});par.add(im);return im}
+/* ---------- truk terminal (head truck + chassis; arah maju +x) ---------- */
+function truck(par,col=0xd9d4c4){const g=new THREE.Group();par.add(g);const CAB=Ms({color:col,roughness:.45,metalness:.2});
+ mk(box(13.2,.3,1.1),DSTEEL,g,[-3.6,1.15,0]);for(const s of[-1,1])mk(box(13.2,.22,.12),DSTEEL,g,[-3.6,1.3,s*1.1]);
+ for(const x of[-9.8,-8.6,-6.8])for(const s of[-1,1]){const w_=mk(cyl(.5,.5,.35,24),RUB,g,[x,.5,s*.95]);w_.rotation.x=PI/2;mk(cyl(.26,.26,.37,16),DSTEEL,g,[x,.5,s*.95]).rotation.x=PI/2}
+ for(const x of[-9.2,-7.2,-3.0])for(const s of[-1,1])mk(box(.22,.16,.22),YEL,g,[x+.0,1.5,s*1.13]);
+ mk(box(3.6,.4,2.3),DSTEEL,g,[1.3,.95,0]);mk(box(2.3,2.0,2.4,.12),CAB,g,[2.35,2.2,0]);mk(box(.06,.9,2.0),GLS,g,[3.51,2.6,0]);for(const s of[-1,1])mk(box(1.1,.75,.05),GLS,g,[2.6,2.65,s*1.21]);
+ mk(box(.2,.5,2.0),BLK,g,[3.46,1.25,0]);for(const x of[2.6,0.2,-.9])for(const s of[-1,1]){const w_=mk(cyl(.5,.5,.35,24),RUB,g,[x,.5,s*.95]);w_.rotation.x=PI/2}
+ mk(cyl(.09,.09,1.6,12),DSTEEL,g,[1.05,3.2,.9]);return g}
+const DECK_T=1.62;/* tinggi alas peti di chassis (twistlock chassis) */
+/* ---------- quay crane STS (origin di dermaga, boom sepanjang z; z<0 = laut) ---------- */
+const ZS=2.5,ZL=32.5,YB=46;
+function quayCrane(par,x){const g=new THREE.Group();g.position.x=m(x);par.add(g);
+ for(const sx of[-8,8]){for(const z of[ZS,ZL]){mk(box(1.4,YB,1.4),STEEL,g,[sx,YB/2,z]);mk(box(2.6,1.2,3.4),DSTEEL,g,[sx,.6,z]);for(const dx of[-.9,.9]){const w_=mk(cyl(.4,.4,.5,16),DSTEEL,g,[sx+dx,.4,z]);w_.rotation.x=PI/2}}
+  mk(box(1.2,1.6,ZL-ZS+1.4),STEEL,g,[sx,13,(ZS+ZL)/2]);lineTube([sx,13.5,ZS+.7],[sx,YB-1.5,ZL-.7],.35,STEEL,g);lineTube([sx,13.5,ZL-.7],[sx,YB-1.5,ZS+.7],.35,STEEL,g)}
+ for(const z of[ZS,ZL])mk(box(17.4,2.4,1.6),STEEL,g,[0,YB-1.2,z]);
+ // boom (sisi laut) + girder (sisi darat)
+ for(const sx of[-3.6,3.6])mk(box(1.0,3.0,114),STEEL,g,[sx,YB+1.5,-6]);
+ for(let z=-62;z<=50;z+=8)mk(box(8.2,.5,.5),STEEL,g,[0,YB+3,z]);
+ mk(box(9,2.4,1),RED,g,[0,YB+1.6,-63.2]);mk(box(9.02,1,1.02),WHT,g,[0,YB+1.6,-63.2]);
+ // A-frame & forestay
+ for(const sx of[-5.5,5.5]){lineTube([sx*1.45,YB,ZL],[sx,78,ZL-2],.55,STEEL,g);lineTube([sx*1.45,YB,ZL+12],[sx,78,ZL-2],.45,STEEL,g);
+  lineTube([sx,78,ZL-2],[sx*.66,YB+3,-24],.16,ROPE,g);lineTube([sx,78,ZL-2],[sx*.66,YB+3,-58],.16,ROPE,g);lineTube([sx,78,ZL-2],[sx*.66,YB+3,46],.16,ROPE,g)}
+ mk(box(13,1.2,1.2),STEEL,g,[0,78,ZL-2]);
+ mk(box(9,5,12,.2),WHT,g,[0,YB+5.5,44]);for(let i=0;i<5;i++)mk(box(.1,.8,1.4),DSTEEL,g,[4.56,YB+5.8,39.5+i*2.2]);
+ // troli + kabin
+ const tr=new THREE.Group();tr.position.y=m(YB);g.add(tr);mk(box(6.0,1.4,5),DSTEEL,tr,[0,.4,0]);const cab=mk(box(2.6,2.4,3.0,.15),WHT,tr,[-3.6,-1.9,0]);mk(box(.05,1.3,2.6),GLS,tr,[-2.27,-1.9,0]);mk(box(2.4,.05,2.6),GLS,tr,[-3.6,-3.12,0]);
+ const sp=spreader(g);const ropes=[];for(let i=0;i<4;i++){const r_=mk(cyl(.035,.035,1,8),ROPE,g);r_.castShadow=false;ropes.push(r_)}
+ g.userData={tr,sp,ropes,set(zT,yS,L=CL){tr.position.z=m(zT);sp.position.set(0,m(yS),m(zT));sp.userData.len(L);
+  const hb=[[-1.0,-.7],[1.0,-.7],[-1.0,.7],[1.0,.7]];hb.forEach((q,i)=>{const a=V(m(q[0]),m(yS+1.25),m(zT+q[1])),b=V(m(q[0]*1.6),m(YB-.4),m(zT+q[1]*1.4));const d=b.clone().sub(a);ropes[i].position.copy(a).add(b).multiplyScalar(.5);ropes[i].scale.set(1,d.length(),1);ropes[i].quaternion.setFromUnitVectors(V(0,1,0),d.normalize())})}};
+ return g}
+const TLM=Ms({color:0xd0d4d8,metalness:.8,roughness:.25});
+/* ---------- spreader teleskopik (origin = bidang bawah twistlock = atas peti; panjang sepanjang x) ---------- */
+function spreader(par){const s=new THREE.Group();par.add(s);
+ const main=mk(box(5.6,.5,.6),YEL,s,[0,.65,0]);mk(box(2.4,.7,1.6),DSTEEL,s,[0,1.25,0]);for(const sx of[-.8,.8])mk(cyl(.32,.32,.3,20),DSTEEL,s,[sx,1.5,0]).rotation.x=PI/2;
+ const arms=[],ends=[],tls=[];for(const sd of[-1,1]){const a=mk(box(4,.38,.42),YEL,s,[0,.65,0]);arms.push(a);
+  const e=new THREE.Group();s.add(e);mk(box(.5,.45,2.6),YEL,e,[0,.62,0]);for(const sz of[-1,1]){mk(box(.42,.5,.42),YEL,e,[0,.25,sz*1.1295]);
+   const tl=new THREE.Group();tl.position.set(0,0,m(sz*1.1295));e.add(tl);mk(cyl(.045,.045,.14,14),DSTEEL,tl,[0,-.02,0]);const hd=mk(new THREE.SphereGeometry(m(.05),18,10),TLM,tl,[0,-.1,0],null,[1.2,.55,.6]);tls.push(tl)}
+  ends.push({e,sd})}
+ s.userData={tls,ends,arms,L:CL,len(L){s.userData.L=L;const hx=L/2-.1035;for(const q of ends)q.e.position.x=m(q.sd*hx);arms.forEach((a,i)=>{const sd=i?1:-1;a.position.x=m(sd*(hx-2.0));a.scale.x=1})},twist(a){for(const t of tls)t.rotation.y=a}};
+ s.userData.len(CL);return s}
+/* ---------- RTG (beroda karet; gantry sepanjang x, mengangkangi z) ---------- */
+const RZ0=69.5,RZ1=92.5,RYB=19.5;
+function rtg(par,x){const g=new THREE.Group();g.position.x=m(x);par.add(g);
+ for(const z of[RZ0,RZ1]){for(const sx of[-3.4,3.4])mk(box(.9,RYB,.9),STEEL,g,[sx,RYB/2,z]);mk(box(8.4,1.2,1.8),STEEL,g,[0,1.6,z]);
+  for(const sx of[-3.4,3.4])for(const dz of[-.5,.5]){const w_=mk(cyl(.65,.65,.5,20),RUB,g,[sx,.65,z+dz]);w_.rotation.z=PI/2}lineTube([-3.4,2.3,z],[3.4,RYB-1,z],.18,STEEL,g)}
+ for(const sx of[-3.4,3.4])mk(box(1.0,1.6,RZ1-RZ0+1),STEEL,g,[sx,RYB+.8,(RZ0+RZ1)/2]);
+ mk(box(4,1.4,3),WHT,g,[0,RYB+.6,RZ1-1.2]);
+ const tr=new THREE.Group();tr.position.y=m(RYB+.3);g.add(tr);mk(box(7.4,1,3.6),DSTEEL,tr,[0,.3,0]);mk(box(2,2,2.2,.1),WHT,tr,[-2.2,-1.4,1.6]);mk(box(.05,1.2,1.9),GLS,tr,[-1.18,-1.4,1.6]);
+ const sp=spreader(g);sp.rotation.y=0;const ropes=[];for(let i=0;i<4;i++){const r_=mk(cyl(.03,.03,1,8),ROPE,g);r_.castShadow=false;ropes.push(r_)}
+ g.userData={tr,sp,set(zT,yS){tr.position.z=m(zT);sp.position.set(0,m(yS),m(zT));const hb=[[-1.0,-.6],[1.0,-.6],[-1.0,.6],[1.0,.6]];hb.forEach((q,i)=>{const a=V(m(q[0]),m(yS+1.25),m(zT+q[1])),b=V(m(q[0]*1.4),m(RYB),m(zT+q[1]));const d=b.clone().sub(a);ropes[i].position.copy(a).add(b).multiplyScalar(.5);ropes[i].scale.set(1,d.length(),1);ropes[i].quaternion.setFromUnitVectors(V(0,1,0),d.normalize())})}};return g}
+
+/* =================== SET PELABUHAN (JICT) =================== */
+const port=outdoor('#7fb6e8','#d9ebf7',260,1400);
+AS.sun(port,[-160,220,140],260,2.4);
+AS.sea(port,0,-900,4000,1800,-2);
+AS.paving(port,0,180,1600,360,'#bdb9b0');
+mk(box(1600,2.2,1.2),CONC,port,[0,-1.1,-.6]).castShadow=false;/* dinding dermaga */
+for(let x=-300;x<=300;x+=14){mk(cyl(.3,.38,.7,14),DSTEEL,port,[x,.35,1.1]);mk(cyl(.42,.42,.12,14),DSTEEL,port,[x,.76,1.1])}
+for(const z of[ZS,ZL]){mk(box(800,.08,.35),Ms({...PO,color:0x6c7177,metalness:.7,roughness:.3}),port,[0,.04,z]).castShadow=false}
+for(const z of[8,15,22]){mk(box(800,.02,.18),Ms({...PO,color:0xf2f2ee,roughness:.6}),port,[0,.05,z]).castShadow=false}
+// kapal peti kemas
+const SHIP=new THREE.Group();port.add(SHIP);
+{const sh=new THREE.Shape();sh.moveTo(-92,4.6);sh.lineTo(70,4.6);sh.quadraticCurveTo(92,6,100,18);sh.quadraticCurveTo(92,30,70,31.4);sh.lineTo(-92,31.4);sh.quadraticCurveTo(-97,18,-92,4.6);
+ const mkH=(y0,y1,mat)=>{const geo=new THREE.ExtrudeGeometry(sh,{depth:y1-y0,bevelEnabled:false,curveSegments:24});geo.rotateX(-PI/2);geo.scale(U,U,U);const o=mk(geo,mat,SHIP,[0,y0,0]);return o};
+ mkH(-10,-1.6,Ms({color:0xa3302a,roughness:.6}));mkH(-1.6,8,Ms({color:0x1b2c45,roughness:.55,metalness:.2}));SHIP.position.z=0;
+ mk(box(150,.6,26),Ms({color:0x4d5a66,roughness:.7}),SHIP,[-12,8.3,-18]);
+ const BR=new THREE.Group();SHIP.add(BR);BR.position.set(m(-80),m(8),m(-18));mk(box(14,22,24),WHT,BR,[0,11,0]);mk(box(16,2.4,34),WHT,BR,[0,23,0]);for(let i=0;i<6;i++)mk(box(14.1,.9,22),GLS,BR,[0,4+i*3.2,0]);mk(box(16.1,1.2,32),GLS,BR,[0,23,0]);
+ mk(box(6,9,6),Ms({color:0x2a2f35}),BR,[-6,26,0]);}
+// tumpukan peti di kapal (hero di bay x=0 baris terdekat dermaga, tingkat ke-4)
+const ROWZ=i=>-6.6-i*2.52,BAYX=j=>-58.5+j*6.5,DECKY=8.6;
+const HERO_SLOT={x:0,z:ROWZ(0),y:DECKY+3*CH};
+{const L=[];for(let j=0;j<19;j++)for(let i=0;i<10;i++){const x=BAYX(j);let nt=3+Math.floor(hash(j*13.1+i*7.7)*3);if(Math.abs(x)<.1&&i===0)nt=3;if(Math.abs(x)<.1&&i===1)nt=4;for(let k=0;k<nt;k++)L.push([x,DECKY+k*CH,ROWZ(i),PAL[Math.floor(hash(j*3.3+i*5.1+k*1.7)*PAL.length)]])}stackIM(port,L)}
+COL.solid(SHIP,{t:'box',min:[m(-62),m(-10),m(-31.5)],max:[m(62),m(HERO_SLOT.y),m(-5.2)]},'tumpukan-kapal');
+// quay crane: QC1 (pahlawan) + 2 lain
+const QC=quayCrane(port,0),QC2=quayCrane(port,-42),QC3=quayCrane(port,42);QC2.userData.set(-14,30);QC3.userData.set(-30,24);
+// peti pahlawan
+const HERO=peti(port,0xb8322a);COL.item(HERO,[-m(2.0),m(1.3),0],[m(2.0),m(1.3),0],m(1.0),'peti');
+// truk terminal di bawah crane (lajur z=15) + truk di lapangan
+const TRK=truck(port);TRK.position.set(0,0,m(15));COL.solid(TRK,{t:'box',min:[m(-10.2),0,m(-1.2)],max:[m(3.0),m(DECK_T),m(1.2)]},'chassis');
+// lapangan penumpukan + RTG
+const YROWZ=i=>75.5+i*2.6,YBAYX=j=>-58.5+j*6.5;
+{const L=[];for(let j=0;j<19;j++)for(let i=0;i<6;i++){const x=YBAYX(j);let nt=1+Math.floor(hash(j*9.1+i*3.7)*5);if(Math.abs(x)<.1)nt=[2,3,2,3,1,2][i];for(let k=0;k<nt;k++)L.push([x,k*CH,YROWZ(i),PAL[Math.floor(hash(j*2.3+i*4.1+k*1.9)*PAL.length)]])}
+ for(const zb of[105,135])for(let j=0;j<19;j++)for(let i=0;i<6;i++){const nt=1+Math.floor(hash(j*4.1+i*6.7+zb)*5);for(let k=0;k<nt;k++)L.push([YBAYX(j),k*CH,zb+i*2.6,PAL[Math.floor(hash(j*5.3+i*1.1+k*2.9+zb)*PAL.length)]])}
+ stackIM(port,L)}
+const YTOP=2*CH;const YCOL=new THREE.Group();port.add(YCOL);COL.solid(YCOL,{t:'box',min:[m(-3.1),0,m(YROWZ(2)-1.25)],max:[m(3.1),m(YTOP),m(YROWZ(2)+1.25)]},'tumpukan-lapangan');
+const RT=rtg(port,0);const RT2=rtg(port,-45);RT2.userData.set(80,10);
+const TRK2=truck(port,0xc9c3b0);TRK2.position.set(m(-30),0,m(72));/* truk antre di lajur lapangan */
+{const p2=peti(TRK2,0x1f5a96);p2.position.set(m(-3.6),m(DECK_T),0)}
+// gerbang otomatis (JAGS) di z≈170
+const GATE=new THREE.Group();port.add(GATE);GATE.position.set(m(90),0,m(170));
+{mk(box(30,1.0,14),WHT,GATE,[0,8.5,0]);for(const x of[-14,-4.5,4.5,14])mk(box(.6,8,.6),STEEL,GATE,[x,4,0]);
+ for(const x of[-9.2,0,9.2]){mk(box(1.6,2.6,2.2,.08),WHT,GATE,[x-2.6,1.3,-2]);mk(box(.04,1,1.8),GLS,GATE,[x-1.78,1.8,-2]);mk(box(1.8,.25,4),CONC,GATE,[x-2.6,.12,-2])}
+ }
+const BAR=new THREE.Group();GATE.add(BAR);BAR.position.set(m(-1.5),m(1.1),m(2.5));mk(box(.3,1.1,.3),YEL,GATE,[-1.5,.55,2.5]);{mk(box(4.2,.12,.12),WHT,BAR,[2.1,0,0]);for(let i=0;i<4;i++)mk(box(.5,.13,.13),RED,BAR,[.4+i*1.05,0,0])}
+mk(cyl(.04,.04,.75,8),DSTEEL,GATE,[1.2,7.62,-1.2]);const GCAM=mk(box(.5,.32,.6),BLK,GATE,[1.2,7.2,-1.2]);mk(box(.06,.06,.04),Ms({color:0x30ff60,emissive:0x30ff60,emissiveIntensity:1}),GATE,[1.2,7.2,-.88]);
+const SCANL=mk(new THREE.PlaneGeometry(m(2.8),m(.25)),Ms({color:0x7dffb0,emissive:0x40ff90,emissiveIntensity:1.2,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),GATE,[1.2,4.6,-1.2],[PI/2,0,0]);SCANL.castShadow=false;
+const TRK3=truck(port,0xe3ddc9);{const p3=peti(TRK3,0x2e7d4f);p3.position.set(m(-3.6),m(DECK_T),0)}TRK3.rotation.y=-PI/2;/* maju ke +z */
+// gudang pengirim (lokasi jauh, x=420): peti dengan pintu terbuka + muatan kardus
+const DEP=new THREE.Group();port.add(DEP);DEP.position.set(m(420),0,m(60));
+{mk(box(40,10,22),Ms({color:0xd7d2c6,roughness:.85}),DEP,[0,5,-14]);mk(box(41,.6,23),Ms({color:0x7f8a93,roughness:.6}),DEP,[0,10.3,-14]);for(const x of[-12,0,12]){mk(box(5,5.2,.15),Ms({color:0x9aa4ad,metalness:.4,roughness:.4}),DEP,[x,2.6,-2.95])}
+ mk(box(40,1.2,3),CONC,DEP,[0,.6,-1.6])}
+const DPT=peti(DEP,0x1f5a96,{doors:true,cargo:true});DPT.position.set(m(6),0,m(6));DPT.rotation.y=-PI/2;/* pintu menghadap kamera (+z), gudang di belakang */
+// peti untuk close-up ukuran/dinding (di lapangan kosong x=300)
+const DIM=peti(port,0xd27a2a);DIM.position.set(m(300),0,m(40));DIM.rotation.y=.0;COL.item(DIM,[-m(2.0),m(1.3),0],[m(2.0),m(1.3),0],m(1.0),'peti-ukur',true);
+// bongkar muat cara lama (x=-260): kapal kargo kecil + derek kapal + jaring karung
+const OLD=new THREE.Group();port.add(OLD);OLD.position.set(m(-260),0,0);
+{const sh=new THREE.Shape();sh.moveTo(-30,3);sh.lineTo(22,3);sh.quadraticCurveTo(32,4,36,9);sh.quadraticCurveTo(32,14,22,15);sh.lineTo(-30,15);sh.lineTo(-30,3);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:7,bevelEnabled:false});geo.rotateX(-PI/2);geo.scale(U,U,U);mk(geo,Ms({color:0x3d5a3c,roughness:.6}),OLD,[0,-3,0]);
+ mk(box(50,.3,10),Ms({color:0x8a6a4a,roughness:.8}),OLD,[-4,4.1,-9]);mk(box(10,1.2,8),DSTEEL,OLD,[2,4.8,-9]);
+ mk(cyl(.35,.4,14,14),WHT,OLD,[-9,11,-10.5]);mk(box(8,7,9),WHT,OLD,[-24,7.5,-9])}
+const DBOOM=new THREE.Group();OLD.add(DBOOM);DBOOM.position.set(m(-8),m(5),m(-9));{mk(cyl(.2,.25,16,12),WHT,DBOOM,[0,8,0])}
+const NET=new THREE.Group();OLD.add(NET);
+{const nm=Ms({color:0x9a7b4a,roughness:.9,wireframe:false});mk(new THREE.SphereGeometry(m(1.1),14,10),Ms({color:0x8b6b3e,roughness:.95,transparent:true,opacity:.45,depthWrite:false}),NET,[0,0,0],null,[1,.8,1]);
+ for(let i=0;i<7;i++){const a=i/7*PI*2;mk(box(.7,.35,.45,.1),SACK,NET,[Math.cos(a)*.5,-.3+(i%2)*.35,Math.sin(a)*.5],[0,a,0])}}
+const NROPE=mk(cyl(.03,.03,1,8),ROPE,OLD);
+{const L=[];for(let i=0;i<60;i++){const x=-12+(i%10)*.75,z=4+Math.floor(i/10)%3*.5,y=.18+Math.floor(i/30)*.36;L.push([x+((i/30|0)?.35:0),y,z+((i/30|0)?.25:0)])}
+ /*butiran: karung muatan satuan (bukan cairan)*/const sk=dots(OLD,L.length,box(.7,.35,.45,.1),SACK);sk.set(k=>{const p=V(m(L[k][0]),m(L[k][1]),m(L[k][2]));p.r=0;return p})}
+
+/* =================== SET TOKO (warung) =================== */
+const toko=outdoor('#8cc3ef','#e6f2fb',80,600);AS.sun(toko,[-30,40,30],40,2.2);AS.ground(toko,800,'grass');AS.road(toko,-80,7,80,7,7);
+AS.paving(toko,0,1.2,30,4.4,'#cfc8bb');
+AS.houseRow(toko,{x0:-40,z:-9,n:10,w:8,d:8,palette:['#efe2c4','#e9c98a','#d98a5f','#f1d9a8','#c9d7a5']});
+const WR=new THREE.Group();toko.add(WR);WR.position.set(0,0,m(-3.6));
+{mk(box(6,3.3,.25),Ms({color:0xe9e1cf,roughness:.85}),WR,[0,1.65,-1.2]);mk(box(6.4,.12,2.6),Ms({color:0x2e7db0,roughness:.6}),WR,[0,3.25,.2],[.18,0,0]);
+ for(const x of[-2.9,2.9])mk(box(.12,3.1,.12),DSTEEL,WR,[x,1.55,1.3]);
+ // rak + kardus
+ for(const y of[.55,1.25,1.95])mk(box(4.6,.05,.6),Ms({color:0x8d6e4c,roughness:.8}),WR,[0,y,-.8]);
+ for(const y of[.55,1.25,1.95])for(let i=0;i<7;i++){const w_=.45+hash(i*3.1+y)*.2,h_=.3+hash(i*1.7+y)*.25;const b_=mk(box(w_,h_,.42,.01),KARD,WR,[-2.0+i*.66,y+.025+h_/2,-.8]);mk(box(w_+.005,.05,.43),TAPE,WR,[-2.0+i*.66,y+.025+h_/2,-.8])}
+ mk(box(3.2,1.0,.7,.03),Ms({color:0xa8794f,roughness:.7}),WR,[0,.5,.55]);for(const q of[[.35,1.15,.55,.5,.3],[.85,1.12,.5,.36,.24],[.55,1.43,.5,.4,.26]]){mk(box(q[3],q[4],.36,.01),KARD,WR,[q[0],q[1],q[2]]);mk(box(q[3]+.005,.05,.365),TAPE,WR,[q[0],q[1],q[2]])}}
+COL.solid(WR.children[0],null,'dinding-warung');
+const GR={port:(x,z)=>0,toko:(x,z)=>0};
+let curSet='toko';const aY=(x,z,ry)=>{A.root.position.set(m(x),0,m(z));A.root.rotation.y=ry};
+const aK=()=>aY(2.0,-2.2,-.6);
+const headW=()=>{A.root.updateMatrixWorld(true);return A.head.localToWorld(V(0,m(.32),0))};
+const _q=V(0,0,0);
+function pointArm(p,u,ex='happy'){aK();A.gaze=p;A.act('idle',u+1,ex);A.root.updateMatrixWorld(true);
+ const lp=A.root.worldToLocal(p.clone());const sd=lp.x>=0?1:-1;const a=A.arms.find(q=>q.sd===sd);A.torso.updateMatrixWorld(true);
+ const sp=a.sh.getWorldPosition(_q.set(0,0,0)).clone();const d=A.torso.worldToLocal(p.clone()).sub(A.torso.worldToLocal(sp)).normalize();
+ const out=Math.asin(cl(sd*d.x,-.25,1)),fwd=cl(Math.atan2(d.z,-d.y),-.6,2.9);const e=eo(cl((u+1)/.45,0,1));
+ a.sh.rotation.set(-lerp(.06,fwd,e),0,sd*lerp(.12,out,e));a.el.rotation.set(-lerp(.2,.06,e),0,0)}
+const faceCU=()=>{const h=headW(),ry=A.root.rotation.y,f=V(Math.sin(ry),0,Math.cos(ry)),r=V(Math.cos(ry),0,-Math.sin(ry));return[h.clone().addScaledVector(f,m(3.2)).addScaledVector(r,m(.3)).add(V(0,-m(.2),0)),V(h.x,h.y-m(.25),h.z),39]};
+const SHELF=()=>Cm(.5,1.25,-3.05);
+
+/* =================== SAMPUL =================== */
+const cov=new THREE.Scene();cov.add(new THREE.HemisphereLight(0xffffff,0x8a94a0,1.6));{const l=new THREE.DirectionalLight(0xffffff,2.2);l.position.set(m(8),m(14),m(12));cov.add(l)}
+const CVP=peti(cov,0xb8322a);const CVS=spreader(cov);CVS.position.y=m(CH+.02);CVS.userData.twist(PI/2);
+function coverPose(){cam.position.copy(Cm(6.2,4.8,8.6));cam.fov=40;cam.near=m(.05);cam.far=m(80);cam.updateProjectionMatrix();cam.lookAt(Cm(0,1.7,0))}
+
+/* =================== animasi crane =================== */
+const ZTRK=15,YLIFT=34;
+// fase angkat dari kapal ke truk: f 0..1
+function qcMove(f){/* 0-.25 naik, .25-.7 troli ke darat, .7-1 turun ke chassis */
+ let z,y;if(f<.25){z=HERO_SLOT.z;y=lerp(HERO_SLOT.y,YLIFT,eio(f/.25))}else if(f<.7){z=lerp(HERO_SLOT.z,ZTRK,eio((f-.25)/.45));y=YLIFT}else{z=ZTRK;y=lerp(YLIFT,DECK_T,eio((f-.7)/.3))}return{z,y}}
+function heroAt(x,y,z,ry=0){HERO.position.set(m(x),m(y),m(z));HERO.rotation.set(0,ry,0)}
+/* =================== shot =================== */
+const SETS={port,toko};
+function useSet(name,withA){const s=SETS[name];if(withA&&A.root.parent!==s)s.add(A.root);if(!withA&&A.root.parent)A.root.parent.remove(A.root);return s}
+const SHL=[];const S=(i,f,o)=>SHL.push(Object.assign({i,f},o));
+const camA=()=>[Cm(2.7,1.55,4.0),Cm(1.35,1.1,-2.5),48];
+// state default tiap shot
+function base(){QC.userData.set(HERO_SLOT.z,HERO_SLOT.y+CH+.02);QC.userData.sp.userData.twist(0);heroAt(0,HERO_SLOT.y,HERO_SLOT.z);RT.userData.set(YROWZ(2),YTOP+CH+6);TRK.position.set(0,0,m(15));
+ NET.visible=false;NROPE.visible=false;DBOOM.rotation.x=.95;DPT.userData.setDoor(PI*.92);DPT.userData.seal.visible=false;BAR.rotation.z=0;SCANL.material.opacity=0;TRK3.position.set(m(91.2),0,m(140))}
+// K1 hook: warung → peti diangkat crane
+S(0,0,{set:'toko',a:1,cam:(u)=>{pointArm(SHELF(),u,'happy');return camA()},fx:(u)=>FX.emote('!',headW().add(Cm(.3,.35,0)),u-.3)});
+S(0,.3,{set:'port',st:(u)=>{const f=.08+u*.06;const q=qcMove(f);QC.userData.set(q.z,q.y+CH+.02);QC.userData.sp.userData.twist(PI/2);heroAt(0,q.y,q.z)},cam:(u)=>[Cm(14-u*2,3,24),Cm(0,22+u*3,-6),58],fx:(u)=>FX.boom('WUSSH!',{x:560,y:760},nsh(u-.3),'#ff9a2a',1.2,120)});
+// K2 cara lama: satu-satu
+S(1,0,{set:'toko',a:1,cam:(u)=>{aK();A.gaze=SHELF();A.act('think',u+1,'think');return[Cm(-1.6,1.45,3.6),Cm(.6,1.2,0),44]},fx:(u)=>FX.emote('?',headW().add(Cm(.3,.35,0)),u-.3)});
+S(1,.4,{set:'port',net:1,cam:(u)=>[Cm(-256-u*.4,4.0,17),Cm(-268,4.2,2),50],fx:(u,T)=>{FX.label('Karung satu-satu',Cm(-257,.6,4.5),u-.4,-150,-110);FX.chip('LAMA!',Cm(-262,9,-8),u-1.4,'bad');FX.rewind(u-(T-1.1))}});
+// K3 disegel dari gudang pengirim
+S(2,0,{set:'port',door:1,cam:(u)=>[Cm(426.6+u*.1,2.0,66+3.03+5.6),Cm(426,1.3,67),46],fx:(u)=>{FX.label('Pintu ganda',gw(DPT,CL/2,1.8,.8),u-.5,150,-110);FX.label('Segel',gw(DPT,CL/2+.08,1.1,-.25),u-2.6,-150,-110)}});
+// K4 ukuran baku
+S(3,0,{set:'port',cam:(u)=>[Cm(300+7.6-u*.15,3.6,40+8.2),Cm(300,1.2,40),44],fx:(u)=>{FX.label('6,06 m',Cm(300,0,40+1.25),u-.4,-150,110);FX.label('2,44 m',Cm(300+3.05,0,40),u-1.4,150,110);FX.label('2,59 m',Cm(300+3.05,1.3,40+1.22),u-2.4,150,-110);FX.chip('UKURAN BEDA → RIBET',Cm(300-1,3.6,40),u-.2,'bad')}});
+// K5 dinding baja bergelombang (makro)
+S(4,0,{set:'port',cam:(u)=>[Cm(300-2.6+u*.25,1.9,40+1.22+1.5),Cm(300+.4+u*.25,1.2,40+1.2),42],fx:(u)=>{FX.label('Baja bergelombang',Cm(300-.6,1.6,40+1.23),u-.4,150,-110);FX.chip('KUAT DITUMPUK',Cm(300-.6,2.3,40+1.2),u-1.6,'good')}});
+// K6 1 TEU
+S(5,0,{set:'port',cam:(u)=>[Cm(300-8,5.5,40-6+u*.4),Cm(300,1,40),46],fx:(u)=>FX.chip('1 PETI 20 KAKI = 1 TEU',Cm(300,3.6,40),u-.5,'info')});
+// K7 JICT dari udara
+S(6,0,{set:'port',st:(u)=>{const q=qcMove(.35);QC.userData.set(q.z,q.y+CH+.02);QC.userData.sp.userData.twist(PI/2);heroAt(0,q.y,q.z)},cam:(u)=>[Cm(-150+u*6,140,190),Cm(0,0,40),50],fx:(u)=>{FX.label('Kapal',Cm(-30,12,-18),u-.6,-150,-110);FX.label('Quay crane',Cm(42,55,10),u-1.2,150,-110);FX.label('Lapangan penumpukan',Cm(20,4,90),u-1.8,150,110);FX.chip('±2 JUTA TEU/TAHUN',Cm(0,30,60),u-2.4,'info')}});
+// K8 quay crane mengangkat (low angle)
+S(7,0,{set:'port',st:(u,T)=>{const f=cl((u-.3)/(T*3.2),0,.12);const q=qcMove(f);QC.userData.set(q.z,q.y+CH+.02);QC.userData.sp.userData.twist(PI/2);heroAt(0,q.y,q.z)},cam:(u)=>[Cm(-5,1.6,22-u*.3),Cm(0,30,-6),62],fx:(u)=>{FX.chip('PULUHAN TON',Cm(0,HERO_SLOT.y+3,HERO_SLOT.z),u-.5,'bad');FX.label('Quay crane',Cm(-8,26,ZS),u-2.0,-150,-110)}});
+// K9 jangkauan lengan 65 m (samping)
+S(8,0,{set:'port',st:(u,T)=>{const f=lerp(.27,.5,cl(u/T,0,1));const q=qcMove(f);QC.userData.set(q.z,q.y+CH+.02);QC.userData.sp.userData.twist(PI/2);heroAt(0,q.y,q.z)},cam:(u)=>[Cm(24-u*.5,58,95),Cm(0,38,-30),52],fx:(u)=>{FX.label('Lengan (boom)',Cm(0,YB+3,-48),u-.4,-150,-110);FX.chip('JANGKAUAN 65 M',Cm(0,YB+8,-30),u-1.2,'info');FX.chip('65 TON',Cm(0,YB-6,ZL-6),u-2.4,'info')}});
+// K10 corner casting (makro): spreader turun ke peti di kapal
+const CX=CL/2-.1035,CZ=CW/2-.081;
+S(9,0,{set:'port',st:(u,T)=>{const y=HERO_SLOT.y+CH+lerp(1.6,.6,cl(u/T,0,1));QC.userData.set(HERO_SLOT.z,y);QC.userData.sp.userData.twist(0)},cam:(u)=>[Cm(CX+1.25,HERO_SLOT.y+CH+.75,HERO_SLOT.z+CZ+1.2),Cm(CX,HERO_SLOT.y+CH-.05,HERO_SLOT.z+CZ),38],fx:(u)=>{FX.label('Corner casting',Cm(CX,HERO_SLOT.y+CH-.06,HERO_SLOT.z+CZ),u-.4,-150,110);FX.chip('BISA LEPAS?',Cm(CX-.6,HERO_SLOT.y+CH+.6,HERO_SLOT.z+CZ),u-1.4,'bad')}});
+// K11 twistlock masuk + diputar (penampang: casting tembus pandang)
+S(10,0,{set:'port',xr:1,st:(u,T)=>{const d=cl((u-.2)/1.3,0,1);QC.userData.set(HERO_SLOT.z,HERO_SLOT.y+CH+lerp(.22,.02,eio(d)));QC.userData.sp.userData.twist(eio(cl((u-T*.55)/.6,0,1))*PI/2)},cam:(u)=>[Cm(CX+.32,HERO_SLOT.y+CH+.04,HERO_SLOT.z+CZ+.62),Cm(CX,HERO_SLOT.y+CH-.03,HERO_SLOT.z+CZ),34],fx:(u,T)=>{FX.label('Twistlock',Cm(CX,HERO_SLOT.y+CH-.06,HERO_SLOT.z+CZ),u-.5,150,-110);FX.boom('KLIK!',{x:540,y:640},nsh(u-T*.55-.6),'#2f6bff',1.2,120);FX.chip('TERKUNCI',Cm(CX-.4,HERO_SLOT.y+CH+.5,HERO_SLOT.z+CZ),u-T*.55-.7,'good')}});
+// K12 spreader memanjang 20 → 40 kaki (peti sudah di chassis)
+S(11,0,{set:'port',st:(u,T)=>{TRK.position.set(m(3.6),0,m(15));heroAt(0,DECK_T,ZTRK);const L=lerp(CL,12.192,eio(cl((u-.6)/(T-1.4),0,1)));QC.userData.set(-4,22,L)},cam:(u)=>[Cm(-3+u*.3,14,13),Cm(0,22,-4),50],fx:(u)=>{FX.label('Spreader',Cm(0,22.7,-4),u-.4,-150,-110);FX.chip('20 KAKI ↔ 40 KAKI',Cm(0,25.5,-4),u-1.4,'info')}});
+// K13 ±30 gerakan per jam (crane menurunkan peti ke chassis)
+S(12,0,{set:'port',st:(u,T)=>{const f=lerp(.9,1,cl(u/(T-.3),0,1));const q=qcMove(f);QC.userData.set(q.z,q.y+CH+.02);QC.userData.sp.userData.twist(PI/2);heroAt(0,q.y,q.z);TRK.position.set(m(3.6),0,m(15))},cam:(u)=>[Cm(-26+u*.8,12,38),Cm(0,14,12),52],fx:(u)=>{FX.chip('±30 GERAKAN/JAM',Cm(0,40,ZTRK),u-.4,'info');FX.label('Truk terminal',Cm(-4,1.6,ZTRK+1.2),u-1.6,-150,110)}});
+// K14 truk membawa ke lapangan (maju +x)
+S(13,0,{set:'port',st:(u,T)=>{const x=lerp(3.6,14.6,eio(cl(u/T,0,1)));TRK.position.set(m(x),0,m(15));heroAt(x-3.6,DECK_T,15)},cam:(u,T)=>{const x=lerp(3.6,14.6,eio(cl(u/T,0,1)));return[Cm(x+7,6.5,23),Cm(x-1.5,1.0,15),50]},fx:(u)=>FX.chip('DERMAGA HARUS KOSONG',Cm(30,5,15),u-.4,'bad')});
+// K15 RTG menumpuk
+const RTGM=f=>{/* 0-.3 turun+kunci, .3-.55 naik, .55-.8 geser, .8-1 turun ke tumpukan */let z,y;const zL=72,zS=YROWZ(2);if(f<.3){z=zL;y=lerp(DECK_T+CH+3,DECK_T+CH+.02,eio(f/.3))}else if(f<.55){z=zL;y=lerp(DECK_T+CH+.02,5*CH+.8+CH,eio((f-.3)/.25))}else if(f<.8){z=lerp(zL,zS,eio((f-.55)/.25));y=5*CH+.8+CH}else{z=zS;y=lerp(5*CH+.8+CH,YTOP+CH+.02,eio((f-.8)/.2))}return{z,y,on:f>=.28}};
+S(14,0,{set:'port',st:(u,T)=>{TRK.position.set(m(3.6),0,m(72));const q=RTGM(lerp(.55,1,cl(u/(T-.2),0,1)));RT.userData.set(q.z,q.y);RT.userData.sp.userData.twist(q.on?PI/2:0);if(q.on)heroAt(0,q.y-CH-.02,q.z);else heroAt(0,DECK_T,72)},cam:(u)=>[Cm(26-u*.6,9,60),Cm(0,8,80),52],fx:(u)=>{FX.label('RTG',Cm(3.4,RYB-2,RZ0),u-.4,150,-110);FX.label('Roda karet',Cm(3.4,.6,RZ0),u-1.4,150,110)}});
+// K16 gerbang otomatis membaca truk
+S(15,0,{set:'port',gate:1,st:(u,T)=>{const z=lerp(140,186,cl(u/T,0,1));TRK3.position.set(m(91.2),0,m(z));SCANL.material.opacity=(z>160&&z<170.5)?.55:0;BAR.rotation.z=eio(cl((z-163)/2.5,0,1))*1.35},cam:(u)=>[Cm(106,7,196-u*.6),Cm(91,2.8,166),48],fx:(u)=>{FX.label('Kamera baca truk',Cm(91.2,7.2,168.8),u-.4,-150,-110);FX.chip('TRUCK ID ✓',Cm(91,10,170),u-1.6,'good')}});
+// K17 SELAMAT
+S(16,0,{set:'toko',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:540,y:620},nsh(u-.2),'#2f6bff',2.76,140);FX.emote('love',headW().add(Cm(.35,.3,0)),u-1.2)}});
+S(16,.55,{set:'toko',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u+1.6,'happy');return[Cm(3.0,1.55,3.4),Cm(1.5,1.1,-2.3),46]},fx:(u)=>FX.confetti(u+1.6)});
+// K18 CTA = pembuka
+S(17,0,{set:'toko',a:1,loop:1,cam:(u)=>{pointArm(SHELF(),u,'happy');return camA()}});
+/* =================== render(t) =================== */
+SHL.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SHL.forEach((s,k)=>{s.t1=k<SHL.length-1?SHL[k+1].t0:TOTAL});
+const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
+const nsh=v=>v<0?v:v+.36;
+const CCM=[];HERO.userData.casts.forEach(c=>CCM.push(c.material));const CCX=Ms({color:0xb8c0c8,metalness:.3,roughness:.4,transparent:true,opacity:.28,depthWrite:false});
+function render(t){t=cl(t,0,TOTAL-1e-3);
+ let k=SHL.findIndex(s=>t>=s.t0&&t<s.t1);if(k<0)k=SHL.length-1;const sh_=SHL[k],T=sh_.t1-sh_.t0;let u=t-sh_.t0;if(sh_.loop)u=.4-(T-u);
+ curSet=sh_.set;const sc=useSet(sh_.set,!!sh_.a);A.gaze=null;
+ base();if(sh_.st)sh_.st(u,T);
+ HERO.userData.casts.forEach(c=>c.material=sh_.xr?CCX:CCM[0]);
+ if(sh_.net){const f=cl(u/(T*1.2),0,1);NET.visible=true;NROPE.visible=true;DBOOM.rotation.x=lerp(.95,.45,eio(cl((f-.35)/.65,0,1)));const tip=OLD.worldToLocal(gw(DBOOM,0,16,0));
+  const y=Math.min(tip.y-m(3),m(lerp(1.8,9,eio(cl(f/.5,0,1)))));NET.position.set(tip.x,y,tip.z);const a=V(tip.x,y+m(.9),tip.z),b=tip.clone();const d=b.clone().sub(a);NROPE.position.copy(a).add(b).multiplyScalar(.5);NROPE.scale.set(1,d.length(),1);NROPE.quaternion.setFromUnitVectors(V(0,1,0),d.normalize())}
+ if(sh_.door){const d=eio(cl((u-.4)/1.6,0,1));DPT.userData.setDoor(PI*.92*(1-d));DPT.userData.seal.visible=u>2.3}
+ let [pos,tg,fov]=sh_.cam(u,T);cam.position.copy(pos);cam.fov=fov||40;cam.near=m(.02);cam.far=m(3000);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
+ sh_.cam(u,T);
+ if(window.__cover){coverPose();R.setClearColor(0,0);R.render(cov,cam);FX.begin();FX.end();return}
+ R.render(sc,cam);
+ FX.begin();
+ checkCast(THREE,C,sc,GR[sh_.set],{U,t,shot:k});
+ COL.check(sc,cam,{t,shot:k,ground:(x,z)=>z>0?0:-m(30)});
+ if(A.root.parent===sc){const tp=[];for(const x_ of[-8,8])for(const y_ of[2,21])for(const z_ of[-5,5])tp.push(A.torso.localToWorld(V(x_,y_,z_)));FX.avoidPts(tp,6);
+ const hc=A.H.head.localToWorld(V(0,0,0)),Rw=A.H.head.localToWorld(V(A.H.R,0,0)).distanceTo(hc),cr=V(1,0,0).applyQuaternion(cam.quaternion),cu=V(0,1,0).applyQuaternion(cam.quaternion);
+ FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(A.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}
+ const li=lineAt(t),lu=t-ST[li];
+ FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
+ if(sh_.fx)sh_.fx(u,T,t);
+ FX.flash(u,k>0?.18:0);FX.end()}
+window.__dbg={A,C,U};window.__COL=COL;window.__C=C;window.__SH=SHL.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
+</script></body></html>
