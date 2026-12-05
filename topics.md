@@ -54,16 +54,16 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] paket-besok-sampai — Gudang sortir otomatis paket e-commerce | Paketmu dipilah mesin bareng ribuan paket lain dalam hitungan detik.
 - [x] [P2] xray-bandara — Pemindai X-ray bagasi bandara (dual-energy) | Mesin bandara ini bisa bedain sabun dan bahan peledak di dalam kopermu.
 - [x] [P2] etle-plat — ETLE: kamera baca plat nomor (ANPR) | Dari foto plat nomor… jadi surat tilang di rumahmu.
-- [ ] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
 - [ ] [P2] darah-donor — Pemisahan komponen darah donor (sentrifugasi) | Sekantong darah donormu bisa nolong lebih dari satu orang.
+- [ ] [P2] kapsul-usus — Lapisan enterik kapsul obat | Kapsul ini tahu kapan harus pecah… bukan di lambung, tapi di usus.
 - [x] [P2] jam-hp-atom — Sinkronisasi waktu HP (NTP/jaringan) ke jam atom | Jam HP-mu diam-diam disamain sama jam atom.
 - [x] [P2] parabola-satelit — Satelit geostasioner & arah antena parabola | Kenapa parabola harus menghadap satu titik di langit yang nggak kelihatan?
 - [x] [P2] maps-macet — Google Maps tahu macet dari data lokasi anonim | Google Maps tahu jalan macet… dari HP-mu sendiri.
-- [ ] [P2] transfer-antarbank — Transfer antarbank real-time (BI-FAST) | Transfer antarbank masuk dalam detik… padahal uangnya nggak benar-benar pindah.
+- [ ] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
 - [x] [P2] etoll-tanpa-baterai — Kartu e-toll/NFC tanpa baterai | Kartu tanpa baterai ini kok bisa ngobrol sama gerbang tol?
 - [-] [P2] lampu-merah-magnet — Detektor loop induktif di bawah aspal | Ada magnet di bawah aspal yang tahu mobilmu lagi nunggu.
 - [ ] [P2] bmkg-hujan — Prakiraan cuaca: radar, satelit, superkomputer | BMKG tahu besok hujan… dari superkomputer yang ngitung langit.
-- [ ] [P2] kapsul-usus — Lapisan enterik kapsul obat | Kapsul ini tahu kapan harus pecah… bukan di lambung, tapi di usus.
+- [ ] [P2] transfer-antarbank — Transfer antarbank real-time (BI-FAST) | Transfer antarbank masuk dalam detik… padahal uangnya nggak benar-benar pindah.
 - [x] [P2] magiccom-magnet — Magic com tahu nasi matang: saklar termal ferit (titik Curie) | Magic com tahu nasimu sudah matang… pakai magnet!
 - [x] [P2] kulkas-pindah-panas — Kulkas memindahkan panas (siklus refrigeran R600a) | Kulkas nggak bikin dingin, dia memindahkan panas.
 - [x] [P2] microwave-luar-dulu — Microwave memanaskan dari luar dulu (kedalaman tembus gelombang) | Microwave nggak masak makananmu dari dalam.
