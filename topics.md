@@ -55,7 +55,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] xray-bandara — Pemindai X-ray bagasi bandara (dual-energy) | Mesin bandara ini bisa bedain sabun dan bahan peledak di dalam kopermu.
 - [x] [P2] etle-plat — ETLE: kamera baca plat nomor (ANPR) | Dari foto plat nomor… jadi surat tilang di rumahmu.
 - [x] [P2] darah-donor — Pemisahan komponen darah donor (sentrifugasi) | Sekantong darah donormu bisa nolong lebih dari satu orang.
-- [ ] [P2] kapsul-usus — Lapisan enterik kapsul obat | Kapsul ini tahu kapan harus pecah… bukan di lambung, tapi di usus.
+- [x] [P2] kapsul-usus — Lapisan enterik kapsul obat | Kapsul ini tahu kapan harus pecah… bukan di lambung, tapi di usus.
 - [x] [P2] jam-hp-atom — Sinkronisasi waktu HP (NTP/jaringan) ke jam atom | Jam HP-mu diam-diam disamain sama jam atom.
 - [x] [P2] parabola-satelit — Satelit geostasioner & arah antena parabola | Kenapa parabola harus menghadap satu titik di langit yang nggak kelihatan?
 - [x] [P2] maps-macet — Google Maps tahu macet dari data lokasi anonim | Google Maps tahu jalan macet… dari HP-mu sendiri.
