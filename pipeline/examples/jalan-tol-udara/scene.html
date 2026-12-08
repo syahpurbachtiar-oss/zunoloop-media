@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>jalan-tol-udara</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="st"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry as RBG} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {makeCast} from './kit/mascot.js';
+import {makeFX} from './kit/fx.js';
+import {makeLiquid,autoNear} from './kit/water.js';
+import {makeAssets} from './kit/assets.js';
+import {checkCast} from './kit/physics.js';
+import {makeCollide} from './kit/collide.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const D=await (await fetch("data.json?"+Date.now())).json();
+const L=D.lines,N=L.length;
+const ST=D.starts,DUR=D.durs,TOTAL=D.total;
+const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,p)=>a+(b-a)*p,e3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const hash=q=>{const x=Math.sin(q*127.1)*43758.5453;return x-Math.floor(x)};
+
+/* ================= renderer ================= */
+const W=1080,H=1920,canvas=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const cam=new THREE.PerspectiveCamera(40,W/H,.1,1e5);
+const C=makeCast(THREE,RBG,cam);const A=C.ayah;const U=C.M;const m=v=>v*U;
+cam.near=m(.05);cam.far=m(2000);cam.updateProjectionMatrix();
+const FX=makeFX(THREE,document.getElementById('st'),cam,canvas);
+const LQ=makeLiquid(THREE);
+const AS=makeAssets(THREE,U,RBG);
+const Cm=(x,y,z)=>V(m(x),m(y),m(z));
+const COL=makeCollide(THREE,U);/* R28: benda tidak boleh tembus benda */
+
+/* ================= helper ================= */
+const ctex=(w,h,draw,rep=[1,1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=R.capabilities.getMaxAnisotropy();return t};/* anisotropi: tekstur di sudut miring tidak berkilau */
+const Ms=o=>new THREE.MeshStandardMaterial(o);
+const PO={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4};
+const mk=(g,mat,p,pos,rot,sc)=>{const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;if(pos)o.position.set(...pos.map(m));if(rot)o.rotation.set(...rot);if(sc)o.scale.set(...sc);if(p)p.add(o);return o};
+const box=(w,h,d,r=0)=>r?new RBG(m(w),m(h),m(d),3,m(r)):new THREE.BoxGeometry(m(w),m(h),m(d));
+const cyl=(rt,rb,h,s=24,open=false)=>new THREE.CylinderGeometry(m(rt),m(rb),m(h),s,1,open);
+function sky(top,bot){return ctex(4,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(.62,bot);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,w,h)})}
+function outdoor(top,bot,fn,ff){const s=new THREE.Scene();s.background=sky(top,bot);s.fog=new THREE.Fog(new THREE.Color(bot),m(fn),m(ff));s.add(new THREE.HemisphereLight(0xdff0ff,0x7f8a66,1.35));return s}
+// aula pabrik: dinding BackSide + lantai beton polygonOffset (tidak sebidang), lampu atap
+function hall(w,d,h,wallCol,line=true){const s=new THREE.Scene();s.background=new THREE.Color(0xdfe4e8);s.add(new THREE.HemisphereLight(0xffffff,0x9aa3ab,1.25));
+ mk(box(w,h,d),Ms({color:wallCol,roughness:.85,side:THREE.BackSide}),s,[0,h/2,0]).castShadow=false;
+ mk(new THREE.PlaneGeometry(m(w-.2),m(d-.2)).rotateX(-PI/2),Ms({...PO,color:0xffffff,roughness:.9,map:ctex(256,256,(c,W_,H_)=>{c.fillStyle='#a9aaa6';c.fillRect(0,0,W_,H_);for(let i=0;i<5000;i++){c.fillStyle=['#9c9d99','#b4b5b1','#a2a39f'][i%3];c.fillRect(hash(i*2+.5)*W_,hash(i*2+1.5)*H_,2,2)}if(line){c.fillStyle='rgba(242,194,48,.9)';c.fillRect(0,120,W_,6)}},[w/8,d/8])}),s,[0,.02,0]);
+ for(let x=-w/2+6;x<w/2;x+=10)for(let z=-d/2+6;z<d/2;z+=10){mk(box(1.6,.12,.5),Ms({color:0xffffff,emissive:0xffffff,emissiveIntensity:.9}),s,[x,h-.3,z])}
+ AS.sun(s,[-10,h-1,8],Math.max(w,d)*.6,1.7);return s}
+// dots = HANYA butiran padat (serpihan plastik, tutup botol, butiran chip, molekul) — BUKAN cairan
+function dots(sc,n,geo,mat){const im=new THREE.InstancedMesh(geo,mat,n);im.frustumCulled=false;im.castShadow=true;sc.add(im);const o=new THREE.Object3D();
+ return {im,set(fn){for(let k=0;k<n;k++){const p=fn(k);o.position.copy(p);const s_=p.s===undefined?1:p.s;o.scale.setScalar(Math.max(1e-4,s_));o.rotation.set(k*1.3+(p.r||0),k*2.1,k*.7);o.updateMatrix();im.setMatrixAt(k,o.matrix);if(p.c)im.setColorAt(k,p.c)}im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true}}}
+const _unusedVT=col=>ctex(256,256,(c,w,h)=>{c.fillStyle=col;c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.08)';c.fillRect(0,236,w,20);
+ for(const x0 of[26,170]){c.fillStyle='#f4f4f0';c.fillRect(x0-5,85,70,82);c.fillStyle='#41556b';c.fillRect(x0,90,60,72);c.fillStyle='#f4f4f0';c.fillRect(x0+28,90,4,72);c.fillRect(x0,124,60,4)}
+ c.fillStyle='#7a2f2a';c.fillRect(104,110,48,146);c.fillStyle='#d9b26a';c.fillRect(142,180,5,5)});
+function frustum(x0,z0,x1,z1,y0,y1){/* corong persegi terbuka 4 sisi miring (meter) */const P=[[-x0,y0,-z0],[x0,y0,-z0],[x0,y0,z0],[-x0,y0,z0],[-x1,y1,-z1],[x1,y1,-z1],[x1,y1,z1],[-x1,y1,z1]].map(q=>q.map(m));
+ const pos=[];for(const [a,b,c,d] of[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])pos.push(...P[a],...P[b],...P[c],...P[a],...P[c],...P[d]);
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g}
+
+
+const eio=e3;
+
+/* ================= jalan-tol-udara: JATSC AirNav Indonesia, Bandara Soekarno-Hatta — jalur udara, radar, jarak aman, TCAS (skala nyata, meter) ================= */
+const gw=(g,x,y,z)=>{let r=g;while(r.parent)r=r.parent;r.updateMatrixWorld(true);return g.localToWorld(Cm(x,y,z))};
+const DSTEEL=Ms({color:0x4d545b,metalness:.5,roughness:.45}),DESK=Ms({color:0x3a4048,roughness:.5}),BEZ=Ms({color:0x15181b,roughness:.4});
+/* ---------- layar radar (kanvas digambar ulang tiap frame) ---------- */
+const RC=document.createElement('canvas');RC.width=RC.height=1024;const RX=RC.getContext('2d');const RT=new THREE.CanvasTexture(RC);RT.colorSpace=THREE.SRGBColorSpace;RT.anisotropy=4;
+const WP=[[170,230],[420,300],[660,240],[880,390],[300,560],[540,520],[770,640],[420,830],[650,890],[190,770]];
+const AW=[[0,1],[1,2],[2,3],[4,5],[5,6],[1,5],[5,7],[7,8],[9,7],[6,3],[4,9],[2,6]];
+const CS=['ZNL201','ZNL318','ZNL455','ZNL127','ZNL560','ZNL233','ZNL742','ZNL089','ZNL614','ZNL371','ZNL502','ZNL926'];
+const TR=[];for(let i=0;i<44;i++)TR.push({a:i%AW.length,d:(i*7)%2,ph:hash(i*3.7),v:.012+.01*hash(i*5.1),fl:[290,310,330,350,370,390,410][i%7],cs:i<12?CS[i]:'ZNL'+(100+((i*137)%899))});
+function rpos(tr,t){const [a,b]=AW[tr.a];const A_=WP[tr.d?b:a],B_=WP[tr.d?a:b];const s=(tr.ph+t*tr.v)%1;return[lerp(A_[0],B_[0],s),lerp(A_[1],B_[1],s),Math.atan2(B_[1]-A_[1],B_[0]-A_[0])]}
+function target(x,y,ang,cs,fl,hi,col='#7dffa0'){const c=RX;c.strokeStyle=col;c.fillStyle=col;c.globalAlpha=hi?1:.85;
+ for(let k=1;k<5;k++){c.globalAlpha=(hi?1:.85)*(.5-k*.09);c.fillRect(x-Math.cos(ang)*k*11-2,y-Math.sin(ang)*k*11-2,4,4)}c.globalAlpha=hi?1:.85;
+ c.lineWidth=hi?3:2;c.strokeRect(x-6,y-6,12,12);c.beginPath();c.moveTo(x+7,y-7);c.lineTo(x+22,y-22);c.stroke();
+ c.font=`bold ${hi?30:19}px monospace`;c.fillText(cs,x+24,y-28);c.fillText(String(fl),x+24,y-28+(hi?32:21));c.globalAlpha=1}
+function drawRadar(t,mode){const c=RX;c.fillStyle='#071116';c.fillRect(0,0,1024,1024);
+ c.strokeStyle='#123038';c.lineWidth=1;for(let r=100;r<800;r+=100){c.beginPath();c.arc(512,512,r,0,7);c.stroke()}
+ if(mode==='fir'){c.setLineDash([16,10]);c.strokeStyle='#38c8ff';c.lineWidth=4;c.beginPath();[[60,70],[960,40],[990,520],[930,980],[70,990],[40,520]].forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.stroke();c.setLineDash([]);
+  c.fillStyle='#38c8ff';c.font='bold 44px sans-serif';c.fillText('FIR JAKARTA',330,500);c.font='bold 30px sans-serif';c.fillText('KEPRI',560,120);c.fillText('NATUNA',760,110);c.fillText('JAKARTA',150,930)}
+ c.strokeStyle='#2c5868';c.lineWidth=mode==='aw'?5:2;AW.forEach(([a,b])=>{c.beginPath();c.moveTo(...WP[a]);c.lineTo(...WP[b]);c.stroke()});
+ c.fillStyle='#5fa3b5';WP.forEach(([x,y])=>{c.beginPath();c.moveTo(x,y-9);c.lineTo(x+8,y+6);c.lineTo(x-8,y+6);c.closePath();c.fill()});
+ const n=mode==='busy'?44:(mode==='sep'||mode==='tag'||mode==='turn')?14:22;
+ for(let i=0;i<n;i++){const tr=TR[i];let [x,y,ang]=rpos(tr,t);let hi=false,cs=tr.cs,fl=tr.fl,col;
+  if(mode==='tag'&&i===0){hi=true;col='#ffffff';x=470;y=420;ang=-.3;fl='350 ↑'}
+  if(mode==='turn'&&i===0){hi=true;col='#ffd23f';x=470;y=420;ang=-.3+Math.min(1,t%6/3)*.9;fl=t%6>1.5?'370 ↑':'350'}
+  if(mode==='sep'&&i<2){hi=true;col='#ffffff';x=300+i*260;y=640-i*120;ang=-.43}
+  target(x,y,ang,cs,fl,hi,col)}
+ if(mode==='sep'){c.setLineDash([10,8]);c.strokeStyle='#ffd23f';c.lineWidth=3;c.beginPath();c.moveTo(300,640);c.lineTo(560,520);c.stroke();c.setLineDash([]);c.fillStyle='#ffd23f';c.font='bold 40px sans-serif';c.fillText('5 NM',380,540);
+  c.strokeStyle='rgba(255,210,63,.6)';c.beginPath();c.arc(300,640,286,0,7);c.stroke()}
+ c.fillStyle='#4f7f8c';c.font='bold 22px monospace';c.fillText('JATSC  '+String(Math.floor(12+t/60)).padStart(2,'0')+':'+String(Math.floor(30+t)%60).padStart(2,'0')+' UTC',24,1004);RT.needsUpdate=true}
+/* ---------- layar TCAS (kanvas) ---------- */
+const TC=document.createElement('canvas');TC.width=512;TC.height=512;const TX=TC.getContext('2d');const TT=new THREE.CanvasTexture(TC);TT.colorSpace=THREE.SRGBColorSpace;
+function drawTCAS(t,st){const c=TX;c.fillStyle='#05080a';c.fillRect(0,0,512,512);
+ c.save();c.translate(220,430);c.strokeStyle='#e6e6e6';c.lineWidth=2;c.setLineDash([6,8]);c.beginPath();c.arc(0,0,190,PI,2*PI);c.stroke();c.beginPath();c.arc(0,0,95,PI,2*PI);c.stroke();c.setLineDash([]);
+ c.fillStyle='#ffffff';c.beginPath();c.moveTo(0,-22);c.lineTo(17,14);c.lineTo(0,5);c.lineTo(-17,14);c.closePath();c.fill();
+ const k=cl(st.ix,0,1);const ix=lerp(-70,-12,k),iy=lerp(-330,-110,k);
+ if(st.lv===0){c.strokeStyle='#ffffff';c.lineWidth=4;c.beginPath();c.moveTo(ix,iy-16);c.lineTo(ix+16,iy);c.lineTo(ix,iy+16);c.lineTo(ix-16,iy);c.closePath();c.stroke()}
+ else if(st.lv===1){c.fillStyle='#ffb000';c.beginPath();c.arc(ix,iy,17,0,7);c.fill()}else{c.fillStyle='#ff2a2a';c.fillRect(ix-17,iy-17,34,34)}
+ c.fillStyle=st.lv===2?'#ff2a2a':st.lv===1?'#ffb000':'#ffffff';c.font='bold 34px monospace';c.fillText('-02',ix-30,iy+52);c.restore();
+ c.fillStyle='#ffffff';c.font='bold 28px sans-serif';c.fillText('TCAS',18,40);
+ c.save();c.translate(470,256);c.fillStyle='#1a2026';c.fillRect(-30,-200,60,400);
+ if(st.lv===2){c.fillStyle='#ff2a2a';c.fillRect(-26,-10,24,206);c.fillStyle='#2bd96b';c.fillRect(-26,-176,24,110)}
+ c.strokeStyle='#e6e6e6';c.lineWidth=3;for(let i=-4;i<=4;i++){c.beginPath();c.moveTo(4,i*44);c.lineTo(20,i*44);c.stroke()}c.restore();
+ if(st.lv===2){c.fillStyle='#ff2a2a';c.font='bold 64px sans-serif';c.textAlign='center';c.fillText('CLIMB',220,110);c.textAlign='left'}
+ TT.needsUpdate=true}
+/* =================== SET RUANG KENDALI (JATSC) =================== */
+const atc=hall(14,10,3.4,0x2c333a);mk(box(14,.02,10),Ms({color:0x2a2f36,roughness:.9}),atc,[0,.01,0]).castShadow=false;
+const SCRM=Ms({map:RT,emissive:0xffffff,emissiveMap:RT,emissiveIntensity:.85,roughness:.35});
+const CON=[];for(const x of[-4.8,-2.4,0,2.4,4.8]){const g=new THREE.Group();atc.add(g);g.position.set(m(x),0,m(-3.2));CON.push(g);
+ mk(box(1.9,.06,.85),DESK,g,[0,.75,0]);mk(box(1.9,.7,.08),DESK,g,[0,.36,-.38]);for(const sx of[-.9,.9])mk(box(.06,.72,.8),DESK,g,[sx,.36,0]);
+ for(const sx of[-.34,.34]){const s=new THREE.Group();g.add(s);s.position.set(m(sx),m(1.12),m(-.22));s.rotation.set(-.12,-sx*.35,0);mk(box(.62,.62,.05),BEZ,s,[0,0,0]);mk(new THREE.PlaneGeometry(m(.56),m(.56)),SCRM,s,[0,0,.029]).castShadow=false;mk(box(.06,.36,.06),BEZ,s,[0,-.42,-.03])}
+ mk(box(.46,.02,.16),Ms({color:0x202326,roughness:.6}),g,[0,.79,.18]);mk(box(.5,.3,.03),BEZ,g,[.7,.96,-.15],[-.4,0,0]);
+ mk(cyl(.012,.012,.28,8),DSTEEL,g,[-.62,.92,.05],[.5,0,0]);mk(cyl(.02,.02,.05,10),BEZ,g,[-.62,1.06,.12],[.5,0,0]);
+ const ch=new THREE.Group();g.add(ch);ch.position.set(m(.1),0,m(.85));ch.rotation.y=.3*(x>0?1:-1);mk(box(.5,.08,.5,.03),Ms({color:0x1d2228,roughness:.7}),ch,[0,.48,0]);mk(box(.5,.55,.07,.03),Ms({color:0x1d2228,roughness:.7}),ch,[0,.82,.24]);mk(cyl(.03,.03,.42,8),DSTEEL,ch,[0,.24,0]);for(let k=0;k<5;k++){const a=k*PI*2/5;mk(box(.3,.03,.04),DSTEEL,ch,[Math.sin(a)*.15,.03,Math.cos(a)*.15],[0,a,0])}
+ COL.solid(g.children[0],null,'konsol')}
+const MUG=new THREE.Group();CON[2].add(MUG);MUG.position.set(m(-.78),m(.78),m(.25));mk(cyl(.04,.035,.1,20),Ms({color:0xf2f3f1,roughness:.4}),MUG,[0,.05,0]);mk(new THREE.TorusGeometry(m(.025),m(.007),8,16),Ms({color:0xf2f3f1,roughness:.4}),MUG,[.045,.055,0],[0,0,PI/2]);COL.item(MUG,[0,m(.045),0],[0,m(.06),0],m(.04),'gelas');
+const WALL=mk(new THREE.PlaneGeometry(m(4.2),m(1.6)),Ms({map:RT,emissive:0xffffff,emissiveMap:RT,emissiveIntensity:.7}),atc,[0,2.35,-4.958]);WALL.castShadow=false;mk(box(4.4,1.8,.05),BEZ,atc,[0,2.35,-4.995]);
+const LOGO=ctex(512,96,(c,w,h)=>{c.fillStyle='#0e2c4a';c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.font='bold 38px sans-serif';c.fillText('JATSC · AirNav Indonesia',16,62)});
+mk(new THREE.PlaneGeometry(m(2.4),m(.45)),Ms({map:LOGO,roughness:.6}),atc,[-4.2,2.6,-4.97]).castShadow=false;
+/* =================== SET LANGIT =================== */
+const sky_=outdoor('#2d6cc4','#cfe2f4',4000,26000);AS.sun(sky_,[-300,500,200],3000,1.5);
+const CLT=ctex(512,512,(c,w,h)=>{c.fillStyle='#e9eef4';c.fillRect(0,0,w,h);for(let i=0;i<500;i++){const r=8+hash(i*2.3)*34;c.fillStyle=`rgba(${200+hash(i)*40|0},${212+hash(i*1.3)*35|0},${228+hash(i*1.7)*27|0},.6)`;c.beginPath();c.arc(hash(i*1.1)*w,hash(i*1.9)*h,r,0,7);c.fill()}},[30,30]);
+mk(new THREE.PlaneGeometry(m(60000),m(60000)).rotateX(-PI/2),Ms({...PO,map:CLT,roughness:1}),sky_,[0,0,0]).castShadow=false;
+const PLN=(sc,b,a)=>{const p=AS.airliner(sc,{body:b,accent:a});p.userData.gear.forEach(q=>q.visible=false);return p};
+const PA=PLN(sky_,0xf4f6f8,0x2f6bd6),PB=PLN(sky_,0xf2f2ee,0xd23a3a),PC=PLN(sky_,0xeef0f2,0x2a9d5a),PD=PLN(sky_,0xf6f6f6,0xe0a020);
+COL.solid(PA.children[0],null,'pesawat-A');COL.solid(PB.children[0],null,'pesawat-B');
+const CY_=3.75;
+// jalur udara: titik bercahaya + penanda titik koordinat
+const AWL=[[Cm(-9000,1000,-12000),Cm(0,1000,0),Cm(7000,1000,9000)],[Cm(-12000,1300,6000),Cm(0,1300,0),Cm(12000,1300,-4000)]];
+const AWD=dots(sky_,900,new THREE.SphereGeometry(m(2.2),8,6),Ms({...PO,color:0x9fe6ff,emissive:0x5ac8ff,emissiveIntensity:1.4,transparent:true,opacity:.9,depthWrite:false}));
+const AWPTS=[];AWL.forEach(L_=>{for(let s=0;s<L_.length-1;s++){const a=L_[s],b=L_[s+1];const n=Math.floor(a.distanceTo(b)/m(60));for(let k=0;k<n;k++)AWPTS.push(a.clone().lerp(b,k/n))}});
+const WPM=[];AWL.forEach(L_=>L_.forEach(p=>{const g=new THREE.Group();sky_.add(g);g.position.copy(p);const c_=mk(new THREE.ConeGeometry(m(40),m(70),3),Ms({color:0x9fe6ff,emissive:0x3aa0ff,emissiveIntensity:1,transparent:true,opacity:.75,depthWrite:false}),g,[0,60,0],[PI,0,0]);c_.castShadow=false;WPM.push(g)}));
+const PK=[];for(let i=0;i<8;i++){const s=mk(new THREE.SphereGeometry(m(5),10,8),Ms({...PO,color:i<4?0x7dffa0:0xffd23f,emissive:i<4?0x30c060:0xd0a020,emissiveIntensity:1.6}),sky_);s.castShadow=false;PK.push(s)}
+const VLINE=mk(new THREE.CylinderGeometry(m(1.2),m(1.2),1,8),Ms({...PO,color:0xffd23f,emissive:0xd0a020,emissiveIntensity:1.2}),sky_);VLINE.castShadow=false;
+function along(L_,d){/* d meter sepanjang polyline */let r=d;for(let s=0;s<L_.length-1;s++){const len=L_[s].distanceTo(L_[s+1])/U;if(r<=len||s===L_.length-2){const p=L_[s].clone().lerp(L_[s+1],r/len);const dir=L_[s+1].clone().sub(L_[s]).normalize();return[p,dir]}r-=len}}
+const putPlane=(P,p,dir,pitch=0)=>{P.userData.dir=dir.clone();P.position.copy(p).add(V(0,-m(CY_),0));P.rotation.set(-pitch,Math.atan2(dir.x,dir.z),0,'YXZ')};
+/* =================== SET DARAT: antena radar sekunder =================== */
+const dar=outdoor('#5fa0e0','#d8e8f4',800,9000);AS.sun(dar,[-200,300,100],300,1.5);AS.ground(dar,12000,'grass');
+const TW=new THREE.Group();dar.add(TW);mk(cyl(2.2,2.6,16,24),Ms({color:0xd9d4c8,roughness:.8}),TW,[0,8,0]);mk(cyl(3.2,3.2,.5,24),Ms({color:0xc9c4b8,roughness:.7}),TW,[0,16.25,0]);
+const ROTG=new THREE.Group();TW.add(ROTG);ROTG.position.y=m(16.5);mk(cyl(.6,.8,1.2,16),DSTEEL,ROTG,[0,.6,0]);mk(box(9,1.6,.35),Ms({color:0xe9ecef,roughness:.5}),ROTG,[0,2.1,.2]);for(let i=0;i<14;i++)mk(box(.08,1.5,.05),Ms({color:0x9aa3ad}),ROTG,[-4.2+i*.65,2.1,.4]);
+mk(box(4,2.4,3),Ms({color:0xeeeeea,roughness:.6}),TW,[5,1.2,0]);COL.solid(TW.children[0],null,'menara-radar');
+const PR=PLN(dar,0xf4f6f8,0x2f6bd6);const PRK=[];for(let i=0;i<6;i++){const s=mk(new THREE.SphereGeometry(m(7),10,8),Ms({...PO,color:i<3?0x7dc8ff:0x7dffa0,emissive:i<3?0x3a90ff:0x30c060,emissiveIntensity:1.6}),dar);s.castShadow=false;PRK.push(s)}
+/* =================== SET KOKPIT (layar TCAS) =================== */
+const kok=new THREE.Scene();kok.background=sky('#3a7ad0','#cfe2f4');kok.add(new THREE.HemisphereLight(0xffffff,0x445566,1.6));{const l=new THREE.DirectionalLight(0xffffff,2);l.position.set(m(1),m(3),m(2));kok.add(l)}
+const PNL=new THREE.Group();kok.add(PNL);mk(box(2.0,.8,.3),Ms({color:0x2c3136,roughness:.7}),PNL,[0,.9,-.15]);mk(box(2.1,.12,.45),Ms({color:0x1b1e22,roughness:.8}),PNL,[0,1.34,-.05]);
+const TSCR=mk(new THREE.PlaneGeometry(m(.3),m(.3)),Ms({map:TT,emissive:0xffffff,emissiveMap:TT,emissiveIntensity:.9}),PNL,[-.22,.98,.0051]);TSCR.castShadow=false;
+const PFD=ctex(512,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a78d8');g.addColorStop(.5,'#2a78d8');g.addColorStop(.5,'#8a5a2a');g.addColorStop(1,'#8a5a2a');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='#ffd23f';c.lineWidth=8;c.beginPath();c.moveTo(150,256);c.lineTo(230,256);c.moveTo(282,256);c.lineTo(362,256);c.stroke()});
+mk(new THREE.PlaneGeometry(m(.25),m(.25)),Ms({map:PFD,emissive:0xffffff,emissiveMap:PFD,emissiveIntensity:.8}),PNL,[.15,.98,.0051]).castShadow=false;
+for(const x of[-.95,.95])mk(box(.08,1.2,.08),Ms({color:0x2c3136}),PNL,[x,1.9,-.3],[0,0,x>0?-.25:.25]);mk(box(2.0,.08,.08),Ms({color:0x2c3136}),PNL,[0,2.45,-.45]);
+/* =================== keadaan =================== */
+const SETS={atc,sky:sky_,dar,kok};const GR={atc:()=>0,sky:()=>-100,dar:()=>0,kok:()=>-10};
+const aY=(x,z,ry,y=0)=>{A.root.position.set(m(x),m(y),m(z));A.root.rotation.y=ry};
+const aK=()=>aY(.95,-2.45,-.35);
+const headW=()=>{A.root.updateMatrixWorld(true);return A.head.localToWorld(V(0,m(.32),0))};
+const _q=V(0,0,0);
+function pointArm(p,u,ex='happy'){aK();A.gaze=p;A.act('idle',u+1,ex);A.root.updateMatrixWorld(true);
+ const lp=A.root.worldToLocal(p.clone());const sd=lp.x>=0?1:-1;const a=A.arms.find(q=>q.sd===sd);A.torso.updateMatrixWorld(true);
+ const sp=a.sh.getWorldPosition(_q.set(0,0,0)).clone();const d=A.torso.worldToLocal(p.clone()).sub(A.torso.worldToLocal(sp)).normalize();
+ const out=Math.asin(cl(sd*d.x,-.25,1)),fwd=cl(Math.atan2(d.z,-d.y),-.6,2.9);const e=eo(cl((u+1)/.45,0,1));
+ a.sh.rotation.set(-lerp(.06,fwd,e),0,sd*lerp(.12,out,e));a.el.rotation.set(-lerp(.2,.06,e),0,0)}
+const faceCU=()=>{const h=headW(),ry=A.root.rotation.y,f=V(Math.sin(ry),0,Math.cos(ry)),r=V(Math.cos(ry),0,-Math.sin(ry));return[h.clone().addScaledVector(f,m(3.2)).addScaledVector(r,m(.3)).add(V(0,-m(.2),0)),V(h.x,h.y-m(.25),h.z),39]};
+const SCW=()=>gw(CON[2].children.find(c=>c.type==='Group'),0,0,.03);
+const camA=()=>[Cm(.3,1.5,.95),Cm(.42,1.12,-2.9),46];
+function state(o){const t=o.t||0;drawRadar(o.rt!=null?o.rt:t,o.rmode||'norm');
+ // langit: posisi pesawat
+ const sp=o.spd||120;
+ const tl=o.tl||0;if(o.sky==='aw'){const [p,d]=along(AWL[0],13500+tl*sp);putPlane(PA,p,d);const [p2,d2]=along(AWL[0],12100+tl*sp);putPlane(PC,p2,d2);const [p3,d3]=along(AWL[1],12300+tl*sp);putPlane(PB,p3,d3);const [p4,d4]=along(AWL[1],14800+tl*sp);putPlane(PD,p4,d4)}
+ if(o.sky==='vs'){putPlane(PA,Cm(0,1000,-300+tl*sp),V(0,0,1));putPlane(PB,Cm(-300+tl*sp,1300,0),V(1,0,0));PC.position.y=PD.position.y=-m(500)}
+ if(o.sky==='tc'){const k=o.ra||0;const d=300-t*35;const dirB=V(Math.sin(2.4),0,Math.cos(2.4));putPlane(PA,Cm(0,1000+70*eio(k),-d),V(0,0,1),.12*Math.sin(PI*k));putPlane(PB,V(0,0,0).addScaledVector(dirB,-m(d)).add(Cm(0,1000-70*eio(k),0)),dirB,-.12*Math.sin(PI*k));PC.position.y=PD.position.y=-m(500)}
+ AWD.im.material.opacity=o.awO==null?.9:o.awO;AWD.im.visible=(o.awO==null?.9:o.awO)>.01;AWD.set(k=>{const p=AWPTS[k%AWPTS.length];return p?p.clone():Cm(0,-500,0)});
+ WPM.forEach(g=>{g.visible=AWD.im.visible;g.rotation.y=t*.5});
+ const pk=o.pk||0;PK.forEach((s,i)=>{s.visible=pk>0;if(!pk)return;const f=((i%4)/4+t*1.2)%1;const a=gw(PA,0,CY_,0),b=gw(PB,0,CY_,0);s.position.copy(i<4?a.lerp(b,f):b.lerp(a,f))});
+ VLINE.visible=!!o.vl;if(o.vl){const a=gw(PA,0,CY_+2,0),b=gw(PB,0,CY_-2,0);const mid=V(a.x,(a.y+b.y)/2,a.z);VLINE.position.copy(mid);VLINE.scale.y=Math.abs(b.y-a.y);}
+ // darat: antena berputar, sinyal ke pesawat & jawaban
+ ROTG.rotation.y=t*1.6;putPlane(PR,Cm(-700+t*25,380,620),V(1,0,0));
+ PRK.forEach((s,i)=>{const f=((i%3)/3+t*.7)%1;const a=gw(TW,0,18.6,0),b=gw(PR,0,CY_,0);s.position.copy(i<3?a.lerp(b,f):b.lerp(a,f));s.visible=!!o.rk});
+ drawTCAS(t,{ix:o.ix||0,lv:o.lv||0})}
+/* =================== SAMPUL =================== */
+const cov=new THREE.Scene();cov.add(new THREE.HemisphereLight(0xffffff,0x8a94a0,1.5));{const l=new THREE.DirectionalLight(0xffffff,2.5);l.position.set(m(40),m(60),m(80));cov.add(l)}
+const CA=PLN(cov,0xf4f6f8,0x2f6bd6),CB=PLN(cov,0xf2f2ee,0xd23a3a);CA.position.set(m(-10),m(8),0);CA.rotation.y=.9;CB.position.set(m(2),m(-22),m(-30));CB.rotation.y=-2.2;
+function coverPose(){cam.near=m(1);cam.position.copy(Cm(30,25,110));cam.fov=40;cam.far=m(2000);cam.updateProjectionMatrix();cam.lookAt(Cm(0,-4,-10))}
+/* =================== shot =================== */
+const SHL=[];const S=(i,f,o)=>SHL.push(Object.assign({i,f},o));
+const scrCam=(d=.75)=>{const p=SCW();const n=V(0,0,1).applyQuaternion(CON[2].children.find(c=>c.type==='Group').getWorldQuaternion(new THREE.Quaternion()));return[p.clone().addScaledVector(n,m(d)),p,40]};
+// K1 hook
+S(0,0,{set:'atc',a:1,st:{rmode:'busy'},cam:(u)=>{pointArm(SCW(),u,'happy');return camA()},fx:(u)=>FX.emote('?',headW().add(Cm(.3,.35,0)),u-.3)});
+// K2 ruang JATSC
+S(1,0,{set:'atc',a:1,st:{rmode:'norm'},cam:(u)=>{aK();A.act('idle',u,'happy');return[Cm(4.6-u*.15,2.3,3.8),Cm(0,1.3,-3.2),48]},fx:(u)=>FX.label('JATSC — AirNav Indonesia',gw(atc,0,2.35,-4.95),u-.4,-140,-120)});
+// K3 FIR Jakarta
+S(2,0,{set:'atc',st:{rmode:'fir'},cam:(u)=>scrCam(.85-u*.03)});
+// K4 jalur udara
+S(3,0,{set:'sky',st:{sky:'aw',awO:1},near:1,far:30000,cam:(u)=>{const p=gw(PA,0,CY_,0),d=PA.userData.dir,sd=V(d.z,0,-d.x);return[p.clone().addScaledVector(d,-m(150)).addScaledVector(sd,m(45)).add(Cm(0,30,0)),p.clone().addScaledVector(d,m(300)),44]},fx:(u)=>FX.label('titik koordinat',WPM[1].position.clone().add(Cm(0,60,0)),u-1,150,-100)});
+// K5 transponder menjawab radar
+S(4,0,{set:'dar',st:{rk:1},near:1,far:12000,cam:(u)=>{const a=gw(TW,0,17,0),b=gw(PR,0,CY_,0);return[Cm(-40,10,-260),a.lerp(b,.3),48]},fx:(u)=>{FX.label('radar',gw(TW,0,18,0),u-.3,-140,-90);FX.label('transponder',gw(PR,0,CY_,0),u-1,140,-90)}});
+// K6 label di layar
+S(5,0,{set:'atc',st:{rmode:'tag'},cam:(u)=>scrCam(.7-u*.03)});
+// K7 jarak mendatar (layar radar)
+S(6,0,{set:'atc',st:{rmode:'sep'},cam:(u)=>scrCam(.72-u*.02)});
+// K8 jarak tegak 300 m
+S(7,0,{set:'sky',st:{sky:'vs',awO:0,vl:1},near:1,far:30000,cam:(u,T,t)=>{return[Cm(-520,1180,420),Cm(-20,1150,0),42]},fx:(u)=>FX.label('300 m',gw(PA,0,CY_+150,0),u-.5,150,0)});
+// K9 perintah radio
+S(8,0,{set:'atc',a:1,st:{rmode:'turn'},cam:(u)=>{aK();A.gaze=SCW();A.act('idle',u,'happy');return[Cm(1.75,1.5,-.7),Cm(.5,1.0,-3.0),40]},fx:(u)=>FX.emote('↑',headW().add(Cm(-.3,.35,0)),u-.3)});
+// K10 sibuk
+S(9,0,{set:'atc',st:{rmode:'busy'},cam:(u)=>[Cm(-1.2+u*.2,1.7,.8),Cm(0,1.9,-4.5),44]});
+// K11 TCAS di kokpit
+S(10,0,{set:'kok',near:.05,far:50,ix:1,cam:(u)=>[Cm(-.12,1.08,.95-u*.03),Cm(-.12,1.0,0),40],fx:(u)=>FX.label('TCAS',gw(PNL,-.22,1.1,0),u-.5,-140,-100)});
+// K12 saling memanggil
+S(11,0,{set:'sky',st:{sky:'tc',awO:0,pk:1},near:1,far:30000,cam:(u,T,t)=>{const a=gw(PA,0,CY_,0),b=gw(PB,0,CY_,0);const d=b.clone().sub(a).normalize();const sd=V(d.z,0,-d.x);return[a.clone().addScaledVector(d,-m(120)).addScaledVector(sd,m(30)).add(Cm(0,28,0)),b,44]}});
+// K13 RA: naik / turun, lalu layar CLIMB
+S(12,0,{set:'sky',st:{sky:'tc',awO:0},ra:1,near:1,far:30000,cam:(u,T,t)=>{const a=gw(PA,0,CY_,0),b=gw(PB,0,CY_,0);const mid=a.clone().lerp(b,.5);const d=b.clone().sub(a);d.y=0;d.normalize();const sd=V(d.z,0,-d.x);return[mid.clone().addScaledVector(sd,m(900)).add(Cm(0,30,0)),mid,40]},fx:(u)=>{FX.label('NAIK',gw(PA,0,CY_+4,0),u-.6,-130,-110);FX.label('TURUN',gw(PB,0,CY_-2,0),u-.9,130,110)}});
+S(12,.62,{set:'kok',near:.05,far:50,st:{ix:1,lv:2},cam:(u)=>[Cm(-.18,1.04,.62),Cm(-.2,.99,0),40]});
+// K14 SELAMAT
+S(13,0,{set:'atc',a:1,st:{rmode:'norm'},cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:540,y:620},nsh(u-.2),'#2f6bff',2.76,140);FX.emote('love',headW().add(Cm(.35,.3,0)),u-1.2)}});
+S(13,.55,{set:'atc',a:1,st:{rmode:'norm'},cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u+1.6,'happy');return[Cm(1.8,1.5,.9),Cm(.6,1.1,-2.6),46]},fx:(u)=>FX.confetti(u+1.6)});
+// K15 CTA = pembuka
+S(14,0,{set:'atc',a:1,loop:1,st:{rmode:'busy'},cam:(u)=>{pointArm(SCW(),u,'happy');return camA()}});
+/* =================== render(t) =================== */
+SHL.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SHL.forEach((s,k)=>{s.t1=k<SHL.length-1?SHL[k+1].t0:TOTAL});
+const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
+const nsh=v=>v<0?v:v+.36;
+function render(t){t=cl(t,0,TOTAL-1e-3);
+ let k=SHL.findIndex(s=>t>=s.t0&&t<s.t1);if(k<0)k=SHL.length-1;const sh_=SHL[k],T=sh_.t1-sh_.t0;let u=t-sh_.t0;if(sh_.loop)u=.4-(T-u);
+ const sc=SETS[sh_.set];if(sh_.a&&A.root.parent!==sc)sc.add(A.root);if(!sh_.a&&A.root.parent)A.root.parent.remove(A.root);A.gaze=null;
+ const fr=cl(u/(T||1),0,1);const o=Object.assign({t},sh_.st||{});
+ if(sh_.ix)o.ix=cl(u/T,0,1);
+ if(sh_.ra){o.ra=cl((u-.3)/(T*.8),0,1);o.pk=0}
+ o.tl=u;if(o.sky==='tc')o.t=t-ST[11];if(sh_.i===0||sh_.loop)o.rt=u;
+ state(o);
+ let [pos,tg,fov]=sh_.cam(u,T,t);cam.position.copy(pos);cam.fov=fov||40;cam.near=m(.002);cam.far=m(400);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
+ if(sh_.near){cam.near=m(sh_.near);cam.far=m(sh_.far||400);cam.updateProjectionMatrix()}
+ sh_.cam(u,T,t);
+ if(window.__cover){coverPose();R.setClearColor(0,0);R.render(cov,cam);FX.begin();FX.end();return}
+ R.render(sc,cam);
+ FX.begin();
+ checkCast(THREE,C,sc,GR[sh_.set],{U,t,shot:k});
+ COL.check(sc,cam,{t,shot:k,ground:GR[sh_.set]});
+ if(A.root.parent===sc){const tp=[];for(const x_ of[-8,8])for(const y_ of[2,21])for(const z_ of[-5,5])tp.push(A.torso.localToWorld(V(x_,y_,z_)));FX.avoidPts(tp,6);
+ const hc=A.H.head.localToWorld(V(0,0,0)),Rw=A.H.head.localToWorld(V(A.H.R,0,0)).distanceTo(hc),cr=V(1,0,0).applyQuaternion(cam.quaternion),cu=V(0,1,0).applyQuaternion(cam.quaternion);
+ FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(A.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}
+ const li=lineAt(t),lu=t-ST[li];
+ FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
+ if(sh_.fx)sh_.fx(u,T,t);
+ FX.flash(u,k>0?.18:0);FX.end()}
+window.__dbg={A,C,U,cam,PA,PB};window.__COL=COL;window.__C=C;window.__SH=SHL.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
+</script></body></html>
