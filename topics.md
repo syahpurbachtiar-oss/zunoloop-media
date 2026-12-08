@@ -59,7 +59,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] jam-hp-atom — Sinkronisasi waktu HP (NTP/jaringan) ke jam atom | Jam HP-mu diam-diam disamain sama jam atom.
 - [x] [P2] parabola-satelit — Satelit geostasioner & arah antena parabola | Kenapa parabola harus menghadap satu titik di langit yang nggak kelihatan?
 - [x] [P2] maps-macet — Google Maps tahu macet dari data lokasi anonim | Google Maps tahu jalan macet… dari HP-mu sendiri.
-- [ ] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
+- [x] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
 - [x] [P2] etoll-tanpa-baterai — Kartu e-toll/NFC tanpa baterai | Kartu tanpa baterai ini kok bisa ngobrol sama gerbang tol?
 - [-] [P2] lampu-merah-magnet — Detektor loop induktif di bawah aspal | Ada magnet di bawah aspal yang tahu mobilmu lagi nunggu.
 - [ ] [P2] bmkg-hujan — Prakiraan cuaca: radar, satelit, superkomputer | BMKG tahu besok hujan… dari superkomputer yang ngitung langit.
