@@ -152,8 +152,10 @@ for(let i=-20;i<=20;i+=2)mk(box(.03,.02,40),Ms({color:0x24406a}),net,[i,.04,0]);
 const NODES=[[-6,0,0],[-2,0,-1.5],[2,0,-1.5],[6,0,0]];const RACK=[];const LEDM=[];
 NODES.forEach(([x,y,z],i)=>{const g=new THREE.Group();g.position.set(m(x),0,m(z));net.add(g);mk(box(1.4,2.6,1.0,.06),Ms({color:[0x2f6bb0,0x5a4ab0,0x7a4ab0,0x2fa070][i],roughness:.4,metalness:.3}),g,[0,1.3,0]);for(let r=0;r<6;r++){mk(box(1.2,.28,.02),Ms({color:0x1a1e24,roughness:.5}),g,[0,.5+r*.36,.51]);const l=mk(box(.08,.05,.02),Ms({color:0x40ff90,emissive:0x40ff90,emissiveIntensity:1}),g,[.45,.5+r*.36,.53]);LEDM.push(l)}RACK.push(g)});
 // kabel antar server + ujung HP pembeli & speaker penjual
-const PATH=[[-9,1.2,1.5],[-6,1.2,.55],[-2,1.2,-.95],[2,1.2,-.95],[6,1.2,.55],[9,1.2,1.5]].map(p=>Cm(...p));
-const pc=new THREE.CatmullRomCurve3(PATH);mk(new THREE.TubeGeometry(pc,120,m(.04),8),Ms({color:0x4a8aff,emissive:0x1a4aaa,emissiveIntensity:.6,roughness:.4}),net);
+// R35: kabel lewat baki kabel DI ATAS rak (tidak menembus rak); tiap rak disambung kabel turun ke lubang kabel di atap rak
+const PATH=[[-9,1.25,1.5],[-8.2,2.3,1.0],[-6,2.95,0],[-4,2.95,-.9],[-2,2.95,-1.5],[0,2.95,-1.6],[2,2.95,-1.5],[4,2.95,-.9],[6,2.95,0],[8.2,2.3,1.0],[9,1.0,1.5]].map(p=>Cm(...p));
+const pc=new THREE.CatmullRomCurve3(PATH);mk(new THREE.TubeGeometry(pc,200,m(.04),8),Ms({color:0x4a8aff,emissive:0x1a4aaa,emissiveIntensity:.6,roughness:.4}),net);
+NODES.forEach(([x,y,z])=>{mk(cyl(.04,.04,.36,10),Ms({color:0x4a8aff,emissive:0x1a4aaa,emissiveIntensity:.6,roughness:.4}),net,[x,2.78,z]);mk(box(.24,.04,.24),Ms({color:0x2a2e34,roughness:.5}),net,[x,2.625,z])});
 const NPH=mkPhone(true);net.add(NPH);NPH.scale.setScalar(4);NPH.position.copy(Cm(-9,1.2,1.6));NPH.rotation.set(0,.4,0);
 const NSP=new THREE.Group();net.add(NSP);NSP.position.copy(Cm(9,.8,1.6));NSP.scale.setScalar(4);mk(box(.14,.16,.1,.03),Ms({color:0x2a2e34,roughness:.4}),NSP,[0,.08,0]);mk(new THREE.PlaneGeometry(m(.11),m(.055)),new THREE.MeshBasicMaterial({map:spkTex,toneMapped:false}),NSP,[0,.11,.051]);NSP.rotation.y=-.4;
 const PKT=new THREE.Group();net.add(PKT);mk(box(.36,.24,.04,.03),Ms({color:0xffe070,emissive:0xffc020,emissiveIntensity:.8,roughness:.3}),PKT);mk(box(.36,.02,.045),Ms({color:0xffffff}),PKT,[0,0,0],[0,0,.6]);mk(box(.36,.02,.05),Ms({color:0xffffff}),PKT,[0,0,0],[0,0,-.6]);
@@ -183,7 +185,7 @@ const faceCU=()=>{const h=headW(),ry=A.root.rotation.y,f=V(Math.sin(ry),0,Math.c
 const SH=[];const S=(i,f,o)=>SH.push(Object.assign({i,f},o));
 const pktAt=s=>{const p=pc.getPointAt(cl(s,0,1));PKT.position.copy(p);PKT.lookAt(pc.getPointAt(cl(s+.01,0,1)));return p};
 // K1 hook: ayah scan QR di warung → paket pesan berlari di jaringan
-S(0,0,{set:'town',who:['ayah','orang'],scr:'scan',cam:(u)=>{aK();A.gaze=gw(QRS,0,.12,0);A.act('show',u+1,'happy');return[Cm(2.4,1.5,-.2),Cm(.3,1.2,-1.25),50]}});
+S(0,0,{set:'town',who:['ayah','orang'],scr:'scan',cam:(u)=>{aK();A.gaze=gw(QRS,0,.12,0);A.act('show',u+1,'happy');return[Cm(2.9,1.5,.2),Cm(.3,.95,-1.25),50]/* R33: wajah+HP di atas pita subtitle */}});
 S(0,.55,{set:'net',scr:'amt',pkt:[0,.5],cam:(u)=>[Cm(0,7,10),Cm(0,1,0),46]});
 // K2 standar BI, wajib 2020
 S(1,0,{set:'town',who:['orang'],cam:(u)=>[gw(QRS,.25,.25,.55-u*.03),gw(QRS,0,.12,0),36],fx:(u)=>{FX.label('QRIS',gw(QRS,0,.2,0),u-.4,150,-110)}});
@@ -192,10 +194,10 @@ S(2,0,{set:'town',who:['orang'],phones:1,cam:(u)=>[gw(QRS,-.1,.55,.7),gw(QRS,-.2
 // K4 QR statis: ketik nominal
 S(3,0,{set:'town',who:['ayah','orang'],scr:'amt',cam:(u)=>{aK();A.act('show',u+3,'normal');const p=PHONE.getWorldPosition(V(0,0,0));return[p.clone().add(Cm(.1,-.05,.42)),p,34]}});
 // K5–K8 jaringan
-S(4,0,{set:'net',pkt:[0,.24],cam:(u)=>[Cm(-5.5,3.2,6.5),Cm(-6,1.4,0),44],fx:(u)=>{FX.label('Penerbit',gw(RACK[0],0,2.7,0),u-.3,150,-110)}});
-S(5,0,{set:'net',pkt:[.24,.42],cam:(u)=>[Cm(-2.5,3.2,5.5),Cm(-2,1.4,-1.5),44],fx:(u)=>{FX.label('Switching',gw(RACK[1],0,2.7,0),u-.3,150,-110)}});
-S(6,0,{set:'net',pkt:[.42,.62],cam:(u)=>[Cm(1.5,3.2,5.5),Cm(2,1.4,-1.5),44],fx:(u)=>{FX.label('Switching penjual',gw(RACK[2],0,2.7,0),u-.3,150,-110)}});
-S(7,0,{set:'net',pkt:[.62,.82],cam:(u)=>[Cm(5.5,3.2,6.5),Cm(6,1.4,0),44],fx:(u)=>{FX.label('Acquirer',gw(RACK[3],0,2.7,0),u-.3,150,-110)}});
+S(4,0,{set:'net',pkt:[0,.24],cam:(u)=>[Cm(-5.5,3.7,6.8),Cm(-6,1.9,0),44],fx:(u)=>{FX.label('Penerbit',gw(RACK[0],0,2.7,0),u-.3,150,-110)}});
+S(5,0,{set:'net',pkt:[.24,.42],cam:(u)=>[Cm(-2.5,3.7,5.8),Cm(-2,1.9,-1.5),44],fx:(u)=>{FX.label('Switching',gw(RACK[1],0,2.7,0),u-.3,150,-110)}});
+S(6,0,{set:'net',pkt:[.42,.62],cam:(u)=>[Cm(1.5,3.7,5.8),Cm(2,1.9,-1.5),44],fx:(u)=>{FX.label('Switching penjual',gw(RACK[2],0,2.7,0),u-.3,150,-110)}});
+S(7,0,{set:'net',pkt:[.62,.82],cam:(u)=>[Cm(5.5,3.7,6.8),Cm(6,1.9,0),44],fx:(u)=>{FX.label('Acquirer',gw(RACK[3],0,2.7,0),u-.3,150,-110)}});
 // K9 penjual diberi tahu
 S(8,0,{set:'town',who:['orang'],ok:1,cam:(u)=>[gw(SPK,.15,.25,.55),gw(SPK,0,.1,0),34]});
 // K10 uang belum pindah
@@ -214,7 +216,7 @@ S(14,.5,{set:'town',who:['ayah','orang'],ok:1,cam:(u)=>{aK();A.root.rotation.y=P
 // K16 CTA
 S(15,0,{set:'town',who:['ayah','orang'],ok:1,cam:(u)=>{aK();A.root.rotation.y=PI*.2;A.gaze=null;A.act('point',u+1,u<.8?'happy':'normal');return camA()}});
 // penutup loop: kembali ke komposisi pembuka (detik 0,4)
-S(15,.55,{set:'town',who:['ayah','orang'],scr:'scan',loop:1,cam:(u)=>{aK();A.gaze=gw(QRS,0,.12,0);A.act('show',u+1,'happy');return[Cm(2.4,1.5,-.2),Cm(.3,1.2,-1.25),50]}});
+S(15,.55,{set:'town',who:['ayah','orang'],scr:'scan',loop:1,cam:(u)=>{aK();A.gaze=gw(QRS,0,.12,0);A.act('show',u+1,'happy');return[Cm(2.9,1.5,.2),Cm(.3,.95,-1.25),50]/* R33: wajah+HP di atas pita subtitle */}});
 
 /* ================= render(t) ================= */
 SH.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SH.forEach((s,k)=>{s.t1=k<SH.length-1?SH[k+1].t0:TOTAL});
@@ -245,9 +247,7 @@ function render(t){t=cl(t,0,TOTAL-1e-3);
  FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(A.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}
  const li=lineAt(t),lu=t-ST[li];
  FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
- let kY;if(A.root.parent===sc){const hc=A.H.head.localToWorld(V(0,0,0)),Rw=A.H.head.localToWorld(V(A.H.R,0,0)).distanceTo(hc),cu=V(0,1,0).applyQuaternion(cam.quaternion);
-  const top=FX.project(hc.clone().addScaledVector(cu,1.6*Rw)).y,bot=FX.project(hc.clone().addScaledVector(cu,-1.4*Rw)).y;if(top>680||(bot>1150&&top<1550))kY=560}
- FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1),kY);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
  if(sh.fx)sh.fx(u,T);
  FX.flash(u,k>0?.18:0);FX.end()}
 window.__dbg={A,C,U};window.__COL=COL;window.__C=C;window.__SH=SH.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
