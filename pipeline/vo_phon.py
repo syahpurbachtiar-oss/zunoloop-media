@@ -88,7 +88,8 @@ def compare(ids,heard,tag):
             h_=dobel(m.group(0),heard)
             if h_: iss.append((i,'cek',f'singkatan {m.group(0)} terdengar ganda ("{h_}…")'))
     syl=[x for x in re.split(r'[-\s.,!?…:;]+',heard) if x]
-    for a_,b_ in zip(syl,syl[1:]):
+    for k_,(a_,b_) in enumerate(zip(syl,syl[1:])):
+        if k_<2 or k_>len(syl)-4: continue   # tepi potongan = sisa kalimat tetangga
         if a_==b_ and len(a_)>1 and (a_+a_) not in E:
             p=E.find(a_); iss.append((owner[p] if p>=0 else ids[0],'cek',f'suku kata kembar {a_}-{b_}'))
     return sm.ratio(),iss
