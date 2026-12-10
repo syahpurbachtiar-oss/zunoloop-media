@@ -17,3 +17,14 @@ Vonis: **aman** / **direvisi** (aset Buffer diganti ?v=N+1) / **ditarik**.
 | jakarta-pompa | 18 Des | 0 CEK | kepala maskot terpotong di tepi bawah (pembuka & penutup) → kamera dibenahi, maskot utuh | **direvisi** (render) | |
 | burung-kabel-pln | 19 Des | 0 CEK | burung, kaki, tiang beton, isolator sesuai; CATATAN: deretan rumah bergaya Eropa (bukan rumah Indonesia) — dipakai di banyak video | aman (catatan rumah → tanya Ari) | |
 | eskalator | 20 Des | 0 CEK | sesuai | **aman** | |
+| mrt-presisi | 21 Des | 0 CEK | sesuai (1 jalur Lebak Bulus–Bundaran HI, 6 gerbong, PSD) | **aman** | |
+| flush-gedung-50 | 22 Des | CEK palsu (salah geser waktu sampul) → dicek ulang manual: benar | sesuai | **aman** | |
+| kontainer-pelabuhan | 23 Des | "quay crane" (TTS "kuey kren") terdengar "kren-kren" → diambil ulang "kii-kreyn" (= /kiː kreɪn/) | sesuai | **direvisi** (render) | ikut diganti di segmen long-belanja |
+| paket-besok-sampai | 24 Des | 0 CEK | sesuai | **aman** | |
+| etoll-tanpa-baterai | 25 Des | CEK palsu (geser waktu) → benar | sesuai | **aman** | |
+| etle-plat | 26 Des | 0 CEK | sesuai; catatan kecil: kotak surat merah gaya Amerika | aman (catatan) | |
+| xray-bandara | 27 Des | 0 CEK | sesuai | **aman** | |
+| parabola-satelit | 28 Des | 0 CEK | bola Bumi = bercak acak → peta bumi asli, 108° BT tepat menghadap slot satelit | **direvisi** (render) | ikut diganti di segmen long-sinyal |
+| maps-macet / jam-hp-atom / magiccom-magnet / kulkas-pindah-panas / microwave-luar-dulu / pdam-lantai-30 / bensin-ke-spbu / darah-donor / kapsul-usus | 29 Des–6 Jan | ucapan: dicek ulang setelah kuota Gemini pulih | sesuai | aman (visual) | |
+| jalan-tol-udara | 7 Jan | dicek ulang | sesuai | aman (visual) | |
+| bmkg-hujan | 8 Jan | kalimat 1 & 2 "BMKKG" (tertangkap vo_phon) → diambil ulang, 3 kali dengar = "be-em-ka-ge" | Bumi karangan → peta asli + awan fbm, Bumi diam (geostasioner) di 140,7° BT; awan badai tumpukan bola → cumulonimbus dari puff lembut (dasar datar, landasan di puncak); layar IR & radar & peta prakiraan diberi garis pantai asli; awan sampul diganti | **direvisi** (render) | |
