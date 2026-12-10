@@ -62,7 +62,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] jalan-tol-udara — ATC & jalur udara: ribuan pesawat tidak tabrakan | Ribuan pesawat di langit nggak tabrakan… ada jalan tol nggak kelihatan di udara.
 - [x] [P2] etoll-tanpa-baterai — Kartu e-toll/NFC tanpa baterai | Kartu tanpa baterai ini kok bisa ngobrol sama gerbang tol?
 - [-] [P2] lampu-merah-magnet — Detektor loop induktif di bawah aspal | Ada magnet di bawah aspal yang tahu mobilmu lagi nunggu.
-- [ ] [P2] bmkg-hujan — Prakiraan cuaca: radar, satelit, superkomputer | BMKG tahu besok hujan… dari superkomputer yang ngitung langit.
+- [x] [P2] bmkg-hujan — Prakiraan cuaca: radar, satelit, superkomputer | BMKG tahu besok hujan… dari superkomputer yang ngitung langit.
 - [ ] [P2] transfer-antarbank — Transfer antarbank real-time (BI-FAST) | Transfer antarbank masuk dalam detik… padahal uangnya nggak benar-benar pindah.
 - [x] [P2] magiccom-magnet — Magic com tahu nasi matang: saklar termal ferit (titik Curie) | Magic com tahu nasimu sudah matang… pakai magnet!
 - [x] [P2] kulkas-pindah-panas — Kulkas memindahkan panas (siklus refrigeran R600a) | Kulkas nggak bikin dingin, dia memindahkan panas.
