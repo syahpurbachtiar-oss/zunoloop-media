@@ -16,6 +16,9 @@ if os.path.exists(_k2):
         if _l.strip().startswith('GEMINI_API_KEY='): KEYS.append(_l.split('=',1)[1].strip().strip('"\''))
 KI=[0]; M=os.environ.get('VO_MODEL','gemini-3.5-flash-lite')
 d=json.load(open(f'{W}/data.json')); T=d['tts']; S=d['starts']; D=d['durs']
+# final.mp4 diawali sampul 0,4 dtk → geser waktu kalimat
+OFF=float(os.environ.get('VO_OFF', '0.4' if SRC.endswith('final.mp4') else '0'))
+S=[x+OFF for x in S]
 TMP=f'/tmp/vophon_{os.path.basename(W)}'; os.makedirs(TMP,exist_ok=True)
 Q=("Transkripsikan audio ini secara FONETIK, persis bunyi yang diucapkan, suku kata per suku kata, dipisah tanda hubung. "
    "Jangan membetulkan ejaan, jangan menormalkan singkatan. Kalau ada suku kata yang diulang (misal 'ka-ka'), tulis dua kali. "
@@ -63,8 +66,24 @@ def acr_check(i):
     return i,out,wins
 # 1) narasi dipotong per kelompok kalimat (<=18 dtk); kelompok yang hasilnya bolong dicek ulang per kalimat
 res=[{'no':i+1,'tts':T[i],'masalah':[]} for i in range(len(T))]
+SAT=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas']
+def terbilang(n):
+    n=int(n)
+    if n<12: return SAT[n] if n else 'nol'
+    if n<20: return SAT[n-10]+'belas'
+    if n<100: return SAT[n//10]+'puluh'+(SAT[n%10] if n%10 else '')
+    if n<200: return 'seratus'+(terbilang(n-100) if n>100 else '')
+    if n<1000: return SAT[n//100]+'ratus'+(terbilang(n%100) if n%100 else '')
+    if n<2000: return 'seribu'+(terbilang(n-1000) if n>1000 else '')
+    if n<1000000: return terbilang(n//1000)+'ribu'+(terbilang(n%1000) if n%1000 else '')
+    return terbilang(n//1000000)+'juta'+(terbilang(n%1000000) if n%1000000 else '')
+def angka_kata(g):
+    g=re.sub(r'(\d+)[.,](\d+)',lambda m:m.group(1)+' koma '+' '.join(SAT[int(c)] if c!='0' else 'nol' for c in m.group(2)),g)
+    g=re.sub(r'\d+',lambda m:' '+(' '.join(terbilang(c) for c in m.group(0)) if len(m.group(0))>7 else terbilang(m.group(0)))+' ',g)
+    g=re.sub(r'\bkm\b','kilometer',g); g=re.sub(r'\bcm\b','sentimeter',g); g=re.sub(r'\bmm\b','milimeter',g); g=g.replace('%',' persen')
+    return g
 def norm_heard(g):
-    g=let(g).replace('q','kyu')
+    g=let(angka_kata(g.lower())).replace('q','kyu')
     for a_,b_ in (('palo','folo'),('falo','folo'),('follow','folo'),('kalau','kalo')): g=g.replace(a_,b_)
     return g
 def compare(ids,heard,tag):
