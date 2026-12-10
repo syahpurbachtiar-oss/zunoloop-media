@@ -1,0 +1,96 @@
+[
+ {
+  "no": 1,
+  "tts": "Jam tujuh malam, jutaan AC nyala barengan… kok listriknya nggak langsung padam?",
+  "masalah": []
+ },
+ {
+  "no": 2,
+  "tts": "Jawabannya ada di ruang kendali PLN di Gandul, Depok.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Dari sini, semua pembangkit besar se-Jawa, Madura, dan Bali diatur.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Kuncinya satu angka: frekuensi listrik, lima puluh hertz.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Artinya arus bolak-balik bergetar lima puluh gelombang tiap detik.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Kalau pemakaian lebih besar dari pasokan, frekuensinya turun.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Jam lima sore sampai sepuluh malam itu waktu beban puncak.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Di jam itu, PLTA Cirata dijalankan buat menopang beban puncak.",
+  "masalah": []
+ },
+ {
+  "no": 9,
+  "tts": "Air waduk tinggal dialirkan ke turbin, jadi bisa masuk jaringan dalam hitungan menit.",
+  "masalah": []
+ },
+ {
+  "no": 10,
+  "tts": "Komputer pengatur otomatis menaikkan daya pembangkit, sampai frekuensi balik ke lima puluh.",
+  "masalah": [],
+  "fonetik": "kom-pu-ter pe-nga-tur o-to-ma-tis me-nai-kan da-ya pem-bang-kit sam-pai fre-kwen-si ba-lik ke li-ma-puluh"
+ },
+ {
+  "no": 11,
+  "tts": "Batas normalnya, frekuensi nggak boleh di bawah empat puluh sembilan koma delapan hertz.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Tapi kalau satu pembangkit besar tiba-tiba mati, frekuensi bisa anjlok.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Saat itu, relai otomatis memutus listrik sebagian wilayah.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Kedengarannya jahat, tapi itu menyelamatkan seluruh jaringan dari padam total.",
+  "masalah": []
+ },
+ {
+  "no": 15,
+  "tts": "Makanya pemadaman bergilir kadang terjadi saat pasokan kurang.",
+  "masalah": []
+ },
+ {
+  "no": 16,
+  "tts": "Jadi tiap kamu nyalain AC, ada pembangkit yang ikut nambah daya.",
+  "masalah": []
+ },
+ {
+  "no": 17,
+  "tts": "Selamat, kamu udah tahu kenapa listrik nggak padam jam tujuh malam!",
+  "masalah": [
+   "suku kata kembar ya-ya"
+  ],
+  "fonetik": "ya - ya - sa - la - ma - t - ka - mu - u - dah - ta - u - ke - na - pa - lis - trik - ngga - pa - dam - jam - tu - juh - ma - lam"
+ },
+ {
+  "no": 18,
+  "tts": "Follow, besok kita bongkar yang lain…",
+  "masalah": []
+ }
+]
