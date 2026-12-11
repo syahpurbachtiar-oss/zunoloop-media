@@ -1,0 +1,102 @@
+[
+ {
+  "no": 1,
+  "tts": "Be-Em-Ka-Ge tahu besok bakal hujan… dari mana? Dari superkomputer yang ngitung langit!",
+  "masalah": [
+   "singkatan Be-Em-Ka-Ge: terdengar ganda (\"bmkk…\", jendela -0.35: b-m-k-k)"
+  ],
+  "jendela": [
+   "b-m-k-k",
+   "p-m-k-k-k-t-a",
+   "p-m-k-k-g-t-a-h-u"
+  ]
+ },
+ {
+  "no": 2,
+  "tts": "Ini gedung peringatan dini Be-Em-Ka-Ge di Kemayoran, Jakarta.",
+  "masalah": [
+   "singkatan Be-Em-Ka-Ge: terdengar ganda (\"bmkk…\", jendela -0.35: ni-ni-ka tu-ng pe-ri-nga-ta-n di-ni bm-kk)",
+   "singkatan Be-Em-Ka-Ge: terdengar ganda (\"bmkk…\", jendela +0.00: bap-bap-ba-ba-bu-tu-p-ri-nga-tan-di-ni-bm-kk-g-di)"
+  ],
+  "jendela": [
+   "ni-ni-ka tu-ng pe-ri-nga-ta-n di-ni bm-kk",
+   "bap-bap-ba-ba-bu-tu-p-ri-nga-tan-di-ni-bm-kk-g-di",
+   "ngi-an-ta-ni-pe-em-ka-ka-ge-di-ke-ma-yo-ro"
+  ]
+ },
+ {
+  "no": 3,
+  "tts": "Pertama, kumpulkan data. Satelit Himawari sembilan memotret awan dari tiga puluh enam ribu kilometer, tiap sepuluh menit.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Makin dingin puncak awannya, makin besar peluang jadi awan badai.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Di darat, empat puluh empat radar cuaca memancarkan gelombang ke arah awan.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Pantulan dari butir hujan menunjukkan di mana hujan turun, dan seberapa deras.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Tiap pagi dan malam, balon radiosonde diterbangkan, mengukur suhu, lembap, dan angin di udara atas.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Semua data itu masuk ke superkomputer SMONG.",
+  "masalah": []
+ },
+ {
+  "no": 9,
+  "tts": "Langit dibagi jadi kotak-kotak, bertumpuk sampai ke atas.",
+  "masalah": []
+ },
+ {
+  "no": 10,
+  "tts": "Di tiap kotak, rumus fisika menghitung angin, panas, dan uap air, maju sedikit demi sedikit.",
+  "masalah": []
+ },
+ {
+  "no": 11,
+  "tts": "Kecepatannya tiga petaflops: ribuan triliun hitungan tiap detik.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Hasilnya jadi peta prakiraan, sampai tingkat kelurahan.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Prakirawan mengecek ulang, baru prakiraan dan peringatan diumumkan.",
+  "masalah": [
+   "replace: teks \"rakirawanmeng\" ↔ terdengar \"rakiraanperakiraanmeng\""
+  ],
+  "fonetik": "pe-ra-ki-ra-an.-pe-ra-ki-ra-an-me-nge-cek-u-lang-ba-ru-pe-ra-ki-ra-an-dan-pe-ri-nga-tan-di-u-mum-kan."
+ },
+ {
+  "no": 14,
+  "tts": "Selamat, sekarang kamu tahu cara Be-Em-Ka-Ge menebak hujan!",
+  "masalah": [],
+  "fonetik": "ka-n, se-la-mat. se-ka-rang ka-mu ta-u, ca-ra bmkg me-ne-bak hu-jan,",
+  "jendela": [
+   "se-ka-rang ka-mu ta-hu ca-ra bm-",
+   "ka-mu da-hu ca-ra bm-kg",
+   "o-o ca-ra b-m-k-g me-ne-bak"
+  ]
+ },
+ {
+  "no": 15,
+  "tts": "Follow, besok kita bongkar yang lain…",
+  "masalah": [],
+  "fonetik": "i-jan. fo-low, be-sa ki-ta bong-kar yang la-in."
+ }
+]
