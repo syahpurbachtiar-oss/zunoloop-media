@@ -28,3 +28,12 @@ Vonis: **aman** / **direvisi** (aset Buffer diganti ?v=N+1) / **ditarik**.
 | maps-macet / jam-hp-atom / magiccom-magnet / kulkas-pindah-panas / microwave-luar-dulu / pdam-lantai-30 / bensin-ke-spbu / darah-donor / kapsul-usus | 29 Des–6 Jan | ucapan: dicek ulang setelah kuota Gemini pulih | sesuai | aman (visual) | |
 | jalan-tol-udara | 7 Jan | dicek ulang | sesuai | aman (visual) | |
 | bmkg-hujan | 8 Jan | kalimat 1 & 2 "BMKKG" (tertangkap vo_phon) → diambil ulang, 3 kali dengar = "be-em-ka-ge" | Bumi karangan → peta asli + awan fbm, Bumi diam (geostasioner) di 140,7° BT; awan badai tumpukan bola → cumulonimbus dari puff lembut (dasar datar, landasan di puncak); layar IR & radar & peta prakiraan diberi garis pantai asli; awan sampul diganti | **direvisi** (render) | |
+
+## Pembaruan 11 Des sore
+- **Take "Follow, besok…" bersama (rb/fol)** terdengar "Follow, *bisa* kita bongkar" (3× dengar) → diganti take baru (2× dengar: "Follow, besok kita bongkar yang lain") di: burung-kabel-pln, etle-plat, jam-hp-atom, bensin-ke-spbu, bmkg-hujan, kontainer-pelabuhan (juga "pesab"), microwave-luar-dulu. Semua dirender ulang → **direvisi**.
+- microwave-luar-dulu kalimat 2 "Gelombangnya" terdengar "ke-lo-mag-nya" → diambil ulang (juga di segmen long-dapur).
+- long-teknologi: hub kalimat 1, 3, 4 "QRIS" → "Kyu-ris" (diambil ulang, didengar ulang); segmen QRIS & ILS ikut revisi Short-nya.
+- long-kota: segmen listrik (peta asli + lantai generator) & tsunami (peta Pasifik asli) dirender ulang.
+- long-belanja: segmen peti kemas ("kii-kreyn"); long-sinyal: segmen parabola (bumi asli); long-dapur: segmen microwave.
+- Buffer diganti: qris ?v=4, pesawat-kabut ?v=4, listrik-jam-7 ?v=4, tsunami-buoy ?v=4, jakarta-pompa ?v=4, long-tak-kelihatan ?v=2, long-bekas ?v=2. Antre: video revisi memakai `?v=r35`.
+- Catatan alat: transkripsi Gemini tidak stabil untuk vokal halus (falo/folo, besok/besak); yang dipakai sebagai vonis: suku kata ganda, singkatan, dan kata yang berubah arti (besok→bisa) yang muncul konsisten di ≥2 dengar.
