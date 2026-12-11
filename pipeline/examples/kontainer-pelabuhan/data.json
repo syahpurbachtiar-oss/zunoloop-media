@@ -29,7 +29,7 @@
   "Dindingnya baja bergelombang yang tahan cuaca, jadi kuat ditumpuk-tumpuk.",
   "Satu peti dua puluh kaki ini dihitung satu T E U.",
   "Di Tanjung Priok, terminal J I C T ngurus sekitar dua juta T E U setahun.",
-  "Masalahnya, gimana ngangkat kotak puluhan ton dari kapal? Pakai kuey kren di tepi dermaga.",
+  "Masalahnya, gimana ngangkat kotak puluhan ton dari kapal? Pakai kii-kreyn di tepi dermaga.",
   "Lengannya menjangkau enam puluh lima meter ke atas kapal, kuat angkat enam puluh lima ton.",
   "Tapi gimana kotaknya nggak lepas? Tiap sudut peti punya korner kasting berlubang oval.",
   "Spreader memasukkan twistlok ke lubang itu, lalu memutarnya seperempat putaran: terkunci!",
@@ -130,16 +130,16 @@
   24.625,
   28.164,
   32.664,
-  38.503,
-  43.515,
-  48.567,
-  53.593,
-  58.105,
-  61.508,
-  64.241,
-  69.311,
-  74.383,
-  77.203
+  38.967,
+  43.979,
+  49.031,
+  54.058,
+  58.569,
+  61.972,
+  64.705,
+  69.775,
+  74.847,
+  77.667
  ],
  "durs": [
   3.57,
@@ -149,7 +149,7 @@
   3.924,
   3.48,
   4.44,
-  5.779,
+  6.243,
   4.952,
   4.992,
   4.966,
@@ -159,7 +159,7 @@
   5.01,
   5.011,
   2.761,
-  1.975
+  2.081
  ],
- "total": 79.628
+ "total": 80.199
 }
