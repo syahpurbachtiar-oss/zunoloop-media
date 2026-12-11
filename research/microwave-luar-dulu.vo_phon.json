@@ -1,0 +1,88 @@
+[
+ {
+  "no": 1,
+  "tts": "Microwave nggak masak makananmu dari dalam!",
+  "masalah": [],
+  "fonetik": "mi-kro-wav - nggak - ma-sak - ma-ka-nan-mu - da-ri - da-lam"
+ },
+ {
+  "no": 2,
+  "tts": "Gelombangnya dibuat oleh magnetron, di samping ruang masak.",
+  "masalah": [
+   "replace: teks \"gelomban\" ↔ terdengar \"klolomagn\""
+  ],
+  "fonetik": "klo-lo-mag-nya di-buat o-leh mag-ne-tron, di-sam-ping ru-ang ma-sak."
+ },
+ {
+  "no": 3,
+  "tts": "Frekuensinya dua ribu empat ratus lima puluh megahertz, hampir sama dengan WiFi.",
+  "masalah": [],
+  "fonetik": "fre-kuen-si-nya 2450 megahertz, hampir sama dengan wifi."
+ },
+ {
+  "no": 4,
+  "tts": "Gelombang itu dipantulkan dinding logam, bolak-balik di dalam ruang masak.",
+  "masalah": [],
+  "fonetik": "ge-lo-mbang-i-tu-di-pa-ntu-lkan-di-nding-lo-gam-bo-lak-ba-lik-di-da-lam-ru-ang-ma-sak"
+ },
+ {
+  "no": 5,
+  "tts": "Pintu kacanya dilapisi kasa logam berlubang kecil, jadi gelombang nggak bisa keluar.",
+  "masalah": [
+   "insert: teks \"pintukacanyadilapisikasaloga\" ↔ terdengar \"saloga\""
+  ],
+  "fonetik": "-sa-lo-gam-ber-lu-bang-ke-cil-ja-di-ge-lom-bang-ngga-bi-sa-ke-luar"
+ },
+ {
+  "no": 6,
+  "tts": "Saat kena makanan, molekul air di dalamnya ikut bergoyang bolak-balik super cepat.",
+  "masalah": [],
+  "fonetik": "sa-at ke-na ma-ka-nan, mo-le-kul a-ir di da-lam-nya i-kut ber-go-yang bo-lak-ba-lik su-per ce-pat."
+ },
+ {
+  "no": 7,
+  "tts": "Gesekan antarmolekul itulah yang jadi panas.",
+  "masalah": [
+   "insert: teks \"gesekanantarmolekulitu\" ↔ terdengar \"kulitu\""
+  ],
+  "fonetik": "-kul i-tu lah yang ja-di pa-nas."
+ },
+ {
+  "no": 8,
+  "tts": "Masalahnya, gelombang cuma masuk sekitar dua setengah sampai empat senti.",
+  "masalah": [
+   "insert: teks \"masalahnyagelombangcumamasuksekitarduasetengahsampaiempatsenti\" ↔ terdengar \"ti\""
+  ],
+  "fonetik": "-ti."
+ },
+ {
+  "no": 9,
+  "tts": "Jadi yang panas duluan justru bagian luarnya.",
+  "masalah": [],
+  "fonetik": "ja-di-yang-pa-nas-du-lu-an-jus-tru-ba-gi-an-lu-ar-nya"
+ },
+ {
+  "no": 10,
+  "tts": "Bagian tengah baru ikut panas karena rambatan panas dari luar.",
+  "masalah": [],
+  "fonetik": "pa-giya-n te-ngah ba-ru i-kut pa-nas ka-re-na ra-ba-tan pa-nas da-ri lu-ar"
+ },
+ {
+  "no": 11,
+  "tts": "Makanya piringnya diputar, dan makanan perlu didiamkan sebentar setelah bunyi ting.",
+  "masalah": [],
+  "fonetik": "ma-ka-nya-pi-ring-nya-di-pu-tar, dan-ma-ka-nan-per-lu-di-diam-kan-se-ben-tar-se-te-lah-bu-nyi-ting."
+ },
+ {
+  "no": 12,
+  "tts": "Selamat, kamu udah tahu cara microwave memanaskan makanan!",
+  "masalah": [],
+  "fonetik": "se-la-mat ka-mu dah ta-u ca-ra mi-kro-wev me-ma-nas-kan ma-ka-nan"
+ },
+ {
+  "no": 13,
+  "tts": "Follow, besok kita bongkar yang lain…",
+  "masalah": [],
+  "fonetik": "fo-lo, be-sok, ki-ta, bong-kar, yang, la-in."
+ }
+]
