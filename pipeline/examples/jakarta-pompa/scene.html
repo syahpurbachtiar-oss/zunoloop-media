@@ -141,7 +141,7 @@ const HR=new THREE.Group();kota.add(HR);HR.position.set(m(-11),0,0);HR.rotation.
 for(let i=0;i<10;i++)AS.tree(kota,-5.4,-60+i*13,.8);
 const RAIN_K=rainLines(kota,700);
 const aK=()=>{A.root.position.set(m(2.6),m(.05),m(0));A.root.rotation.y=-2.75};
-const camA=()=>[Cm(.6,4.6,-4.8),Cm(4.0,.2,4.6),44];
+const camA=()=>[Cm(1.1,1.9,-3.9),Cm(3.0,1.25,1.0),44];/* R35: maskot utuh terlihat (dulu kepala terpotong di tepi bawah); tanggul+laut di belakang */
 
 /* ================= SET 2: DIORAMA PENAMPANG (maket di meja) ================= */
 const dio=new THREE.Scene();dio.background=new THREE.Color(0x1c2128);dio.add(new THREE.HemisphereLight(0xffffff,0x303840,1.35));{const l=new THREE.DirectionalLight(0xffffff,1.7);l.position.set(m(3),m(10),m(9));l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-m(7),right:m(7),top:m(7),bottom:-m(7)});dio.add(l)}
@@ -302,7 +302,7 @@ S(10,0,{set:'pool',drain:1,cam:(u)=>[Cm(36,24,40),Cm(-4,-1,-2),44]});
 S(11,0,{set:'dio',stop:1,rain:1,cam:(u)=>[Cm(0,1.6,15),Cm(-.2,.4,0),40],fx:(u)=>{FX.label('Pompa berhenti',gwL(PH,0,1.55,0),u-.4,150,-110)}});
 // K13 SELAMAT
 S(12,0,{set:'kota',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u,'happy');return faceCU()},fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',{x:540,y:560},nsh(u-.2),'#2f6bff',2.76,140)}});
-S(12,.5,{set:'kota',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u+1.4,'happy');return[Cm(1.4,3.6,-6.0),Cm(4.6,1.2,2.4),44]},fx:(u)=>{FX.confetti(u+1.4)}});
+S(12,.5,{set:'kota',a:1,cam:(u)=>{aK();A.gaze=null;A.act('celebrate',u+1.4,'happy');return[Cm(1.4,3.6,-6.0),Cm(4.6,-.6,2.4),44]},fx:(u)=>{FX.confetti(u+1.4)}});
 // K14 CTA (komposisi = pembuka)
 S(13,0,{set:'kota',a:1,loop:1,cam:(u)=>{aK();A.gaze=Cm(20,2.2,4);A.act('point',u+1,'happy');return camA()}});
 
@@ -354,9 +354,7 @@ function render(t){t=cl(t,0,TOTAL-1e-3);
  FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(A.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}
  const li=lineAt(t),lu=t-ST[li];
  FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
- let kY;if(A.root.parent===sc){const hc=A.H.head.localToWorld(V(0,0,0)),Rw=A.H.head.localToWorld(V(A.H.R,0,0)).distanceTo(hc),cu=V(0,1,0).applyQuaternion(cam.quaternion);
-  const top=FX.project(hc.clone().addScaledVector(cu,1.6*Rw)).y,bot=FX.project(hc.clone().addScaledVector(cu,-1.4*Rw)).y;if(top>680||(bot>1150&&top<1550))kY=560}
- FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1),kY);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
  if(sh_.fx)sh_.fx(u,T);
  FX.flash(u,k>0?.18:0);FX.end()}
 window.__dbg={A,C,U};window.__COL=COL;window.__C=C;window.__SH=SHL.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
