@@ -17,6 +17,7 @@ import {makeLiquid,autoNear} from './kit/water.js';
 import {makeAssets} from './kit/assets.js';
 import {checkCast} from './kit/physics.js';
 import {makeCollide} from './kit/collide.js';
+import {earthTexture} from './kit/earth.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const D=await (await fetch("data.json?"+Date.now())).json();
@@ -121,10 +122,8 @@ const ruang=new THREE.Scene();ruang.background=new THREE.Color(0x02040a);ruang.a
 {const N=900,p=new Float32Array(N*3);for(let i=0;i<N;i++){const v=V(hash(i*1.1)-.5,hash(i*2.3)-.5,hash(i*3.7)-.5).normalize().multiplyScalar(m(400));p.set([v.x,v.y,v.z],i*3)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));ruang.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:m(.9),sizeAttenuation:true})))}
 const RE=2,RG=RE*42164/6371;
 const EARTH=new THREE.Group();ruang.add(EARTH);
-const ETEX=ctex(1024,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#cfe6f5');g.addColorStop(.12,'#1f5f9e');g.addColorStop(.5,'#1a5a99');g.addColorStop(.88,'#1f5f9e');g.addColorStop(1,'#d9ecf7');c.fillStyle=g;c.fillRect(0,0,w,h);
- c.fillStyle='#3f8a4a';for(let i=0;i<40;i++){const x=hash(i*7.7)*w,y=h*(.25+.5*hash(i*3.3));c.beginPath();c.ellipse(x,y,25+hash(i*2.1)*60,12+hash(i*9.1)*30,hash(i*4.4),0,7);c.fill()}c.fillStyle='#4f9a4f';c.beginPath();c.ellipse(w*.5,h*.53,70,12,.1,0,7);c.fill();c.beginPath();c.ellipse(w*.46,h*.5,28,22,0,0,7);c.fill();c.beginPath();c.ellipse(w*.56,h*.51,26,24,0,0,7);c.fill();
- c.globalAlpha=.45;c.fillStyle='#ffffff';for(let i=0;i<260;i++){const x=hash(i*1.3)*w,y=h*(.15+.7*hash(i*2.9)),rx=20+hash(i*4.1)*70,ry=6+hash(i*5.3)*14;c.beginPath();c.ellipse(x,y,rx,ry,hash(i)*.6,0,7);c.fill()}c.globalAlpha=1});
-mk(new THREE.SphereGeometry(m(RE),64,40),Ms({map:ETEX,roughness:.7}),EARTH);
+const ETEX=earthTexture(THREE,{w:2048}); /* R35: peta bumi asli (Natural Earth), bukan bercak acak */
+mk(new THREE.SphereGeometry(m(RE),64,40),Ms({map:ETEX,roughness:.7}),EARTH).rotation.y=-198*PI/180;/* bujur 108° BT tepat di sudut lokal 0 (arah +z), sama dengan PIN & slot satelit */
 mk(new THREE.TorusGeometry(m(RE*1.002),m(.006),6,128).rotateX(PI/2),Ms({...PO,color:0xffd040,emissive:0xffb020,emissiveIntensity:1}),EARTH);/* khatulistiwa */
 const LON0=0;/* sudut lokal 108° BT */
 const PIN=new THREE.Group();EARTH.add(PIN);{const la=-6.2*PI/180,lo=(LON0-1.2)*PI/180;PIN.position.set(m(RE*Math.cos(la)*Math.sin(lo)),m(RE*Math.sin(la)),m(RE*Math.cos(la)*Math.cos(lo)));mk(new THREE.SphereGeometry(m(.035),12,8),Ms({color:0xff3b30,emissive:0xff2010,emissiveIntensity:1.2}),PIN)}
