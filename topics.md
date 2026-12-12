@@ -67,3 +67,13 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] magiccom-magnet — Magic com tahu nasi matang: saklar termal ferit (titik Curie) | Magic com tahu nasimu sudah matang… pakai magnet!
 - [x] [P2] kulkas-pindah-panas — Kulkas memindahkan panas (siklus refrigeran R600a) | Kulkas nggak bikin dingin, dia memindahkan panas.
 - [x] [P2] microwave-luar-dulu — Microwave memanaskan dari luar dulu (kedalaman tembus gelombang) | Microwave nggak masak makananmu dari dalam.
+- [ ] [P1] lintah-medis — Lintah medis menyedot darah beku setelah operasi sambung jari/telinga | Dokter bedah sengaja menempelkan lintah… biar jari yang disambung nggak mati.
+- [ ] [P2] atm-uang-pas — Cara mesin ATM menghitung uang tanpa kelebihan (sensor ketebalan lembar) | Uang baru suka nempel… tapi ATM nggak pernah kelebihan ngasih.
+- [ ] [P2] es-puter-garam — Kenapa es batu es puter ditaburi garam | Penjual es puter sengaja menggarami es batunya… biar makin dingin.
+- [ ] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
+- [ ] [P2] kunci-pintu — Cara kerja kunci silinder (pin tumbler) | Kunci rumahmu cuma punya 5 pin kecil… yang menahan pintu dari pencuri.
+- [ ] [P2] mesin-cukur — Mesin cukur: ratusan guntingan per detik | Dengung mesin cukur itu… ratusan guntingan setiap detik.
+- [ ] [P1] lendir-siput-skincare — Lendir siput (snail mucin) dipanen jadi skincare | Krim wajah mahal ini isinya… lendir siput.
+- [ ] [P2] bantalan-jembatan — Bantalan karet di bawah flyover | Flyover yang kamu lewati… duduk di atas bantalan karet.
+- [ ] [P1] transplantasi-feses — Transplantasi mikrobiota feses untuk infeksi usus C. difficile | Dokter memasukkan kotoran orang sehat ke usus pasien… dan pasiennya sembuh.
+- [ ] [P2] charger-hp — Isi charger HP: listrik 220 V jadi 5 V | Colokan di rumahmu 220 volt… tapi HP-mu cuma mau 5 volt.
