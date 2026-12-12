@@ -1,0 +1,138 @@
+[
+ {
+  "no": 1,
+  "tts": "Transfer antarbank masuk seketika… padahal uangnya nggak pindah!",
+  "masalah": []
+ },
+ {
+  "no": 2,
+  "tts": "Kalau kamu cuma antar uang tunai ke temanmu, uangnya sampai… tapi kamu harus jalan ke rumahnya.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Jadi kamu transfer lewat HP. Masalahnya, rekening temanmu ada di bank lain.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Bank kamu nggak bisa nulis saldo di bank lain. Makanya ada penengah: Bank Indonesia.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Tiap bank peserta punya rekening di Bank Indonesia, namanya rekening setelmen dana.",
+  "masalah": [],
+  "fonetik": "ti-ap bang pe-ser-ta pu-nya re-ke-ning di bang in-do-ne-si-a na-ma-nya re-ke-ning se-tel-men da-na"
+ },
+ {
+  "no": 6,
+  "tts": "Begitu kamu tekan kirim, yang berangkat bukan uang, tapi pesan perintah transfer.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Pesannya masuk ke Fast Hab, server Be-I Fast di Bank Indonesia.",
+  "masalah": [],
+  "jendela": [
+   "wat-sap-se-re-be-i-pa",
+   "ser-fer-be-i-fas",
+   "trans-fer-bi-fas-di-bang-i-ni"
+  ]
+ },
+ {
+  "no": 8,
+  "tts": "Tapi kamu cuma ketik nomor Ha-Pe temanmu. Jadi sistem proksi adres mencari rekening yang terdaftar di nomor itu.",
+  "masalah": [],
+  "jendela": [
+   "co-ba-ke-tik-no-mor-ha-pe-te-man-mu",
+   "no-mor-ha-pe-te-man-mu",
+   "pe-te-man-mu"
+  ]
+ },
+ {
+  "no": 9,
+  "tts": "Satu nomor Ha-Pe cuma boleh untuk satu rekening, biar uangnya nggak nyasar.",
+  "masalah": [],
+  "jendela": [
+   "sa-tu-no-mor-ha-pe-cu-ma",
+   "sa-tu-no-mor-ha-pe-cu-ma-bo-leh",
+   "nha-pa-ha-pe-cu-ma-bo-leh-un-tuk-sa-tu"
+  ]
+ },
+ {
+  "no": 10,
+  "tts": "Lalu angka di rekening setelmen bank kamu dikurangi, dan rekening bank temanmu ditambah.",
+  "masalah": []
+ },
+ {
+  "no": 11,
+  "tts": "Nggak ada uang kertas yang diangkut. Yang pindah cuma angka catatannya.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Tapi kalau saldo bank kamu di situ habis, apa yang mau dikurangi?",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Makanya tiap bank harus mengisi saldo itu dulu, dipindah dari rekening gironya di Bank Indonesia.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Kliring biasa cuma buka jam setengah tujuh pagi sampai setengah lima sore. Be-I Fast jalan dua puluh empat jam, tiap hari.",
+  "masalah": [],
+  "jendela": [
+   "so-re, be-i-fas ja-lan",
+   "me-i-fas-ja-lan-du-a",
+   "be-i-fas-ja-lan-du-a-pu-luh-em-pat"
+  ]
+ },
+ {
+  "no": 15,
+  "tts": "Begitu angkanya pindah, bank temanmu langsung menambah saldonya, dan notifikasi masuk.",
+  "masalah": []
+ },
+ {
+  "no": 16,
+  "tts": "Karena seketika, transfer salah kirim nggak bisa kamu tarik sendiri. Cek nama penerima dulu!",
+  "masalah": []
+ },
+ {
+  "no": 17,
+  "tts": "Penipu juga ikut ngebut. Makanya Be-I Fast dipasangi pendeteksi penipuan.",
+  "masalah": [],
+  "jendela": [
+   "bu-at ma-ka-nya be-i-fa",
+   "ma-ka-nya-be-i-fas-di",
+   "ka-lo-gak-be-i-fas-di-pa-sa-ngi"
+  ]
+ },
+ {
+  "no": 18,
+  "tts": "Sampai September dua ribu dua puluh lima, sudah sembilan koma enam satu miliar transfer lewat Be-I Fast!",
+  "masalah": [],
+  "jendela": [
+   "trans-fer-le-wat-be-i-fast",
+   "le-wat-be-i-ef-a-es",
+   "be-bas bi-a-sa-nya"
+  ]
+ },
+ {
+  "no": 19,
+  "tts": "Biayanya maksimal dua ribu lima ratus rupiah, dan Bank Indonesia cuma menarik sembilan belas rupiah per transaksi dari bank.",
+  "masalah": []
+ },
+ {
+  "no": 20,
+  "tts": "Selamat, kamu udah tahu kenapa transfer antarbank cuma mindahin angka!",
+  "masalah": []
+ },
+ {
+  "no": 21,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]
