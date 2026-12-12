@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 11 Des 2026 (review mingguan #4 = 7 Des; berikutnya Senin 14 Des)._
+_Diperbarui 12 Des 2026 (review mingguan #4 = 7 Des; berikutnya Senin 14 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 43 (11 Des) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 43 (12 Des) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -16,7 +16,7 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 11 Nov | gps-einstein | 102 s | 37 ⚠️ / 22% | 1.112 | 1.204 / 37% |
 | 12 Nov | newater | 100 s | 784 / 26% | 1.151 | 179 / 28% |
 | 13 Nov | air-laut-tawar | 97 s | 669 / 24% | **2.258** | 1.495 / 39% |
-| 14 Nov | copenhill | 104 s | **987** / 30–33% | 1.392 | **2.181 / 53%** |
+| 14 Nov | copenhill | 104 s | **987** / 30–33% | 1.392 | 2.181 / 53% |
 | 15 Nov | biogas-sapi | 115 s | 513 / 19% | 1.285 | 618 / 55% |
 | 16 Nov | jelantah-pesawat | 105 s | 636 / 16% | 1.704 | 1.399 / 36% |
 | 17 Nov | botol-jadi-kaos | 88,6 s | 712 / 18% | 1.334 | 204 / 24% |
@@ -34,33 +34,34 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 29 Nov | kapal-terumbu | 90,8 s | 137 / 23% | **2.211** | 341 / 50% |
 | 30 Nov | ulat-styrofoam | 90 s | 131 / 24% | 8 ⚠️ tertahan | 1.424 / 50% |
 | 1 Des | ampas-kopi-bus | 76,8 s | 164 / 24% | 1.145 | 1.332 / 44% |
-| 2 Des | kaca-jadi-pasir | 66,8 s | 122 / 17% | 1.121 | 1.263 / **76%** |
-| 3 Des | jalan-plastik | 73,5 s | 127 / 24% | 1.083 | 315 / 36% |
-| 4 Des | bakteri-minyak | 75,2 s | 191 / 24% | 1.179 | 1.255 / 39% |
-| 5 Des | rambut-salon | 66,1 s | 132 / 21% | 1.146 | 1.290 / 41% |
-| 6 Des | kertas-gajah | 66,4 s | **402** / 26% | 1.125 | 1.093 / 36% |
-| 7 Des | kentut-sapi | 89,2 s | 162 / 25% | 1.119 | 1.467 / **70%** |
-| 8 Des | gas-tpa | 64,1 s | 165 / 23% | 1.294 (±34 j) | 180 / 28% |
-| 9 Des | popok-daur-ulang | 63 s | 157 / 16% | 863 (±10 j) | 174 / 25% |
-| 10 Des | belatung-luka (awal) | 62,8 s | 89 (±10 j) | belum ada | **1.817 / 44%** (±7,5 j; 18 share, 12 save) |
-| 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | belum ada | – |
+| 2 Des | kaca-jadi-pasir | 66,8 s | 122 / 17% | 1.121 | 1.264 / **76%** |
+| 3 Des | jalan-plastik | 73,5 s | 127 / 16% | 1.083 | 316 / 36% |
+| 4 Des | bakteri-minyak | 75,2 s | 191 / 24% | 1.179 | 1.256 / 39% |
+| 5 Des | rambut-salon | 66,1 s | 132 / 21% | 1.147 | 1.293 / 41% |
+| 6 Des | kertas-gajah | 66,4 s | **410** / 26% | 1.145 | 1.095 / 36% |
+| 7 Des | kentut-sapi | 89,2 s | 163 / 25% | 1.158 | 1.470 / **70%** |
+| 8 Des | gas-tpa | 64,1 s | 165 / 23% | 1.297 | 181 / 28% |
+| 9 Des | popok-daur-ulang | 63 s | 157 / 16% | 967 | 175 / 25% |
+| 10 Des | belatung-luka | 62,8 s | 158 / 27% | 1.043 (±14 j) | **3.058 / 46%** (±30 j; 20 share, 20 save) — rekor IG |
+| 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | 3 (±17 j) | – |
+| 11 Des | qris-2-detik (P2, awal) | 59,8 s | 55 (±9,7 j) | belum ada | 141 / 25% (±6,6 j) |
 
 ## Pola
-- **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian pertama kertas-gajah 402 (6 Des, naik setelah hari ke-2). Diagnosa manual Ari masih dibutuhkan.
-- **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). 8 Des: gas-tpa 64 s tetap 1.294 → durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia.
-- **Instagram biner:** ±1.100–2.200 bila ada makhluk/benda kelihatan berubah/bertindak (gajah, sapi, belatung, ulat, ampas, kaca, rambut) vs ±140–470 untuk proses pabrik/fasilitas abstrak & proyek jauh (gas-tpa 180, popok 174). "Jijik" bukan penentunya (uji 6–10 Des, aturan kotoran dicabut 11 Des).
-- **Share IG muncul pertama kali di sudut medis** (belatung 18 share vs 0–4 lainnya).
-- **Komentar hampir nol** sejak 22 Nov (11 Des: 1 komentar IG belatung); first comment Buffer berbayar.
+- **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 410 (naik pelan sejak hari ke-2). Belatung (rekor IG) tetap 158 di TT → masalah distribusi akun, bukan topik. Diagnosa manual Ari masih dibutuhkan.
+- **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). Durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia. Video panjang pertama (long-sampah) baru 3 views ±17 j.
+- **Instagram biner:** ±1.100–3.000 bila ada makhluk/benda kelihatan berubah/bertindak vs ±140–470 untuk proses pabrik/fasilitas abstrak. Minggu 4–11 Des: kelihatan rata-rata 1.634 vs abstrak ±165. "Jijik" bukan penentunya. Uji di luar sampel: prediksi P2 12–18 Des (STRATEGY.md).
+- **Sudut medis memicu share/save IG:** belatung 20 share + 20 save vs 0–4 video lain.
+- **Komentar hampir nol** sejak 22 Nov (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
-- 11 Des: 6 video 4–9 Des TT 202 (3,9×) · YT 1.173 (8,6×, tanpa popok) · IG 910 (25,3×); ret. TT 22,2%, IG 41,4%.
-- 8 Des: 7 video 30 Nov–6 Des TT 145 (2,8×) · YT 1.129 tanpa ulat (8,3×) · IG 1.138 (31,6×); ret. TT 24,6%, IG 45,8%.
+- 12 Des: 7 video 4–10 Des TT 197 (3,8×) · YT 1.134 (8,3×) · IG 1.218 (33,8×); ret. TT 23,2%, IG 40,5%.
+- 11 Des: 6 video 4–9 Des TT 202 (3,9×) · YT 1.173 (8,6×) · IG 910 (25,3×); ret. TT 22,2%, IG 41,4%.
 - Review #4 (30 Nov–6 Des vs 23–29 Nov, dihitung 7 Des): per video TT 143 vs 130 · YT 1.122 vs 1.408 · IG 1.095 vs 402.
 - 28 Nov: 17 video maskot TT 355 · YT 1.249 · IG 899.
 
 ## Eksperimen selesai
-Durasi pendek untuk TT: gagal · baris 1 "Judul?!": gagal · video jawaban komentar: gagal (0 komentar) · CTA biner: sebagian 11–21 Nov · IG kotoran vs non: Nov terkonfirmasi, **uji ulang 6–10 Des membantah (IG rata-rata 946, median 1.093) → aturan dicabut 11 Des**.
+Durasi pendek untuk TT: gagal · baris 1 "Judul?!": gagal · video jawaban komentar: gagal (0 komentar) · CTA biner: sebagian 11–21 Nov · IG kotoran vs non: Nov terkonfirmasi, **uji ulang 6–10 Des membantah → aturan dicabut 11 Des**.
 
 ## Syarat naik ke 2 video/hari (dicek Senin)
 (a) views ≥ 2× baseline di ≥ 2 platform · (b) retensi TT ≥ 30% · (c) tak ada produksi gagal/post error minggu itu.
-- Review 16, 23, 30 Nov, 7 Des → **TETAP 1/hari**. Status 11 Des: a ✔ · b ✘ 22,2%. Antrean topik juga hampir habis.
+- Review 16, 23, 30 Nov, 7 Des → **TETAP 1/hari**. Status 12 Des: a ✔ · b ✘ 23,2%. Antrean topik juga hampir habis.
