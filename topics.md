@@ -68,7 +68,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] kulkas-pindah-panas — Kulkas memindahkan panas (siklus refrigeran R600a) | Kulkas nggak bikin dingin, dia memindahkan panas.
 - [x] [P2] microwave-luar-dulu — Microwave memanaskan dari luar dulu (kedalaman tembus gelombang) | Microwave nggak masak makananmu dari dalam.
 - [x] [P1] lintah-medis — Lintah medis menyedot darah beku setelah operasi sambung jari/telinga | Dokter bedah sengaja menempelkan lintah… biar jari yang disambung nggak mati.
-- [ ] [P2] nyamuk-wolbachia — Nyamuk ber-Wolbachia dilepas di Yogyakarta untuk menekan DBD | Di Jogja, nyamuk sengaja dilepas ribuan… dan demam berdarahnya malah turun.
+- [x] [P2] nyamuk-wolbachia — Nyamuk ber-Wolbachia dilepas di Yogyakarta untuk menekan DBD | Di Jogja, nyamuk sengaja dilepas ribuan… dan demam berdarahnya malah turun.
 - [ ] [P1] darah-biru-kepiting — Darah biru kepiting tapal kuda (uji LAL) untuk mengecek obat suntik & vaksin | Darah kepiting ini warnanya biru… dan dipakai buat ngecek obat suntikmu aman.
 - [ ] [P2] tikus-ranjau — Tikus raksasa APOPO mengendus ranjau darat (Tanzania) | Tikus ini dilatih jadi penjinak ranjau… dan dibayar pakai pisang.
 - [ ] [P1] kulit-nila-luka-bakar — Kulit ikan nila jadi perban luka bakar (Fortaleza, Brasil) | Pasien luka bakar ini dibalut… pakai kulit ikan nila.
