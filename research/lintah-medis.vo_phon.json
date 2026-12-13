@@ -42,20 +42,13 @@
  {
   "no": 9,
   "tts": "Mulutnya punya tiga rahang, masing-masing dengan sekitar seratus gigi. Gigitannya berbentuk huruf Y.",
-  "masalah": [
-   "suku kata kembar ki-ki",
-   "suku kata kembar ki-ki",
-   "suku kata kembar ki-ki"
-  ],
-  "fonetik": "mu-lut-nya-pu-nya-ti-ga-ra-hang-mas-ing-mas-ing-den-gan-se-ki-tar-ser-ra-tus-ki-ki-ki-ki-ta-nya-ber-ben-tuk-hu-ruf-ye"
+  "masalah": []
  },
  {
   "no": 10,
   "tts": "Tapi gigitannya nggak sakit, karena air liurnya mengandung obat bius.",
-  "masalah": [
-   "replace: teks \"tannyanggaksaki\" ↔ terdengar \"itanyamasakit\""
-  ],
-  "fonetik": "ta-pi-gi-gi-ta-nya-ma-sa-kit, ka-ren-a-a-ir-li-ur-nya-me-nan-dung-o-bat-bi-us."
+  "masalah": [],
+  "fonetik": "ta-pi gi-gi-tan-nya nggak sa-kit, ka-re-na a-ir li-ur-nya me-ngan-dung o-bat bi-us."
  },
  {
   "no": 11,
@@ -65,7 +58,8 @@
  {
   "no": 12,
   "tts": "Liurnya juga melebarkan pembuluh darah, jadi darah makin lancar keluar.",
-  "masalah": []
+  "masalah": [],
+  "fonetik": "li-or-nya ju-ga me-le-bar-kan pem-bu-luh da-rah. ja-di da-rah ma-kin lan-car ke-lu-ar."
  },
  {
   "no": 13,
