@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 12 Des 2026 (review mingguan #4 = 7 Des; berikutnya Senin 14 Des)._
+_Diperbarui 13 Des 2026 (review mingguan #4 = 7 Des; berikutnya Senin 14 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 43 (12 Des) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 44 (13 Des) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -42,18 +42,20 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 7 Des | kentut-sapi | 89,2 s | 163 / 25% | 1.158 | 1.470 / **70%** |
 | 8 Des | gas-tpa | 64,1 s | 165 / 23% | 1.297 | 181 / 28% |
 | 9 Des | popok-daur-ulang | 63 s | 157 / 16% | 967 | 175 / 25% |
-| 10 Des | belatung-luka | 62,8 s | 158 / 27% | 1.043 (±14 j) | **3.058 / 46%** (±30 j; 20 share, 20 save) — rekor IG |
-| 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | 3 (±17 j) | – |
-| 11 Des | qris-2-detik (P2, awal) | 59,8 s | 55 (±9,7 j) | belum ada | 141 / 25% (±6,6 j) |
+| 10 Des | belatung-luka | 62,8 s | 161 / 27% | 1.072 | **3.164 / 45%** (20 share, 20 save) — rekor IG |
+| 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | 17 (±39 j) | – |
+| 11 Des | qris-2-detik (P2) | 59,8 s | 150 / 18% | 1.044 (±15 j) | 155 / 25% |
+| 12 Des | pesawat-kabut (P2, awal) | 69,3 s | 179 / 18% (±8,6 j) | belum ada | **983** / 36% (±5,6 j) |
 
 ## Pola
 - **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 410 (naik pelan sejak hari ke-2). Belatung (rekor IG) tetap 158 di TT → masalah distribusi akun, bukan topik. Diagnosa manual Ari masih dibutuhkan.
-- **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). Durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia. Video panjang pertama (long-sampah) baru 3 views ±17 j.
+- **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). Durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia. Video panjang pertama (long-sampah) baru 17 views ±39 j.
 - **Instagram biner:** ±1.100–3.000 bila ada makhluk/benda kelihatan berubah/bertindak vs ±140–470 untuk proses pabrik/fasilitas abstrak. Minggu 4–11 Des: kelihatan rata-rata 1.634 vs abstrak ±165. "Jijik" bukan penentunya. Uji di luar sampel: prediksi P2 12–18 Des (STRATEGY.md).
 - **Sudut medis memicu share/save IG:** belatung 20 share + 20 save vs 0–4 video lain.
 - **Komentar hampir nol** sejak 22 Nov (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 13 Des: 6 video 6–11 Des TT 203 (3,9×) · YT 1.127 (8,3×) · IG 1.040 (28,9×); ret. TT 22,7%, IG 38,1%.
 - 12 Des: 7 video 4–10 Des TT 197 (3,8×) · YT 1.134 (8,3×) · IG 1.218 (33,8×); ret. TT 23,2%, IG 40,5%.
 - 11 Des: 6 video 4–9 Des TT 202 (3,9×) · YT 1.173 (8,6×) · IG 910 (25,3×); ret. TT 22,2%, IG 41,4%.
 - Review #4 (30 Nov–6 Des vs 23–29 Nov, dihitung 7 Des): per video TT 143 vs 130 · YT 1.122 vs 1.408 · IG 1.095 vs 402.
