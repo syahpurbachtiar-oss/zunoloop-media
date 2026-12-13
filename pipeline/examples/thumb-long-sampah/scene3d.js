@@ -1,0 +1,17 @@
+const {THREE,yard,A,C,cam,R,E1,E2,E3,Cm,m,mk,V,BALLG,FRESH,DRY,PAPER,PI,trunkPose,autoNear,U,Ms,box}=T;
+for(const c of [A,C.ibu,C.orang]) if(c.root.parent) c.root.parent.remove(c.root);
+yard.add(A.root);A.root.position.copy(Cm(-15.95,0,3.75));A.root.rotation.y=-0.32;
+E1.position.copy(Cm(-21.2,0,-7.2));E1.rotation.y=-0.3;trunkPose(E1,0.9,0.2);
+E2.position.copy(Cm(-27,0,-9));
+const DG=new THREE.Group();yard.add(DG);DG.position.copy(Cm(-17.75,0,1.95));
+const P=[[0,0,0],[.36,0,.05],[-.36,0,.02],[.18,0,.33],[-.18,0,.33],[.18,0,-.3],[-.18,0,-.3],[0,.3,.1],[.2,.28,-.1],[-.2,.28,-.08],[0,.56,0]];
+P.forEach((p,i)=>mk(BALLG,FRESH,DG,[p[0],.17+p[1],p[2]],[i,i*2,0],[1.25,1.05,1.25]));
+const PS=new THREE.Group();yard.add(PS);PS.position.copy(Cm(-16.85,0,2.35));PS.rotation.y=.15;
+const cols=['#f3ead6','#f7b6c8','#9fd3f2','#b8e08a','#ffe27a'];
+for(let i=0;i<10;i++)mk(box(.594,.028,.42),Ms({color:0xffffff,map:T.fibTex(cols[i%5],['#c9b48e','#bfa37a'],300),roughness:.9}),PS,[0,.015+i*.03,0],[0,(i%3-1)*.05,0]);
+cols.forEach((c,i)=>{const g=new THREE.Group();g.position.set(0,m(.3),m(-.04+i*.012));g.rotation.z=(i-2)*.32;PS.add(g);
+ mk(new THREE.PlaneGeometry(m(.36),m(.5)),Ms({color:0xffffff,map:T.fibTex(c,['#b89a70','#a88a60','#d0bc98'],260),roughness:.9,side:THREE.DoubleSide}),g,[0,.27,0])});
+const tg=Cm(-17.0,1.22,1.9);
+cam.position.copy(Cm(-16.3,1.35,5.7));cam.fov=36;cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
+A.gaze=cam.position.clone();A.act('shock',1,'shock');
+R.setClearColor(0,0);R.render(yard,cam);
