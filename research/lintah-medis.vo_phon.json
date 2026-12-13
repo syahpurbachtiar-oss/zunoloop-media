@@ -1,0 +1,115 @@
+[
+ {
+  "no": 1,
+  "tts": "Dokter sengaja menempelkan lintah… biar jari sambungan nggak mati!",
+  "masalah": []
+ },
+ {
+  "no": 2,
+  "tts": "Bayangkan ujung jarimu putus, lalu dokter menyambungnya lagi.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Pembuluh nadi yang membawa darah masuk berhasil dijahit.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Masalahnya, pembuluh balik yang mengalirkan darah keluar terlalu kecil untuk dijahit.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Darah masuk terus tapi nggak bisa keluar. Jarinya bengkak dan berubah ungu.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Kalau dibiarkan, jaringannya mati dan jarinya bisa hilang lagi.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Makanya perawat mengambil lintah medis dari toplesnya.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Lintah ini diternak khusus, dan di Amerika resmi jadi alat medis sejak dua ribu empat.",
+  "masalah": []
+ },
+ {
+  "no": 9,
+  "tts": "Mulutnya punya tiga rahang, masing-masing dengan sekitar seratus gigi. Gigitannya berbentuk huruf Y.",
+  "masalah": [
+   "suku kata kembar ki-ki",
+   "suku kata kembar ki-ki",
+   "suku kata kembar ki-ki"
+  ],
+  "fonetik": "mu-lut-nya-pu-nya-ti-ga-ra-hang-mas-ing-mas-ing-den-gan-se-ki-tar-ser-ra-tus-ki-ki-ki-ki-ta-nya-ber-ben-tuk-hu-ruf-ye"
+ },
+ {
+  "no": 10,
+  "tts": "Tapi gigitannya nggak sakit, karena air liurnya mengandung obat bius.",
+  "masalah": [
+   "replace: teks \"tannyanggaksaki\" ↔ terdengar \"itanyamasakit\""
+  ],
+  "fonetik": "ta-pi-gi-gi-ta-nya-ma-sa-kit, ka-ren-a-a-ir-li-ur-nya-me-nan-dung-o-bat-bi-us."
+ },
+ {
+  "no": 11,
+  "tts": "Air liurnya juga mengandung hirudin, zat yang mencegah darah membeku.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Liurnya juga melebarkan pembuluh darah, jadi darah makin lancar keluar.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Lintah menyedot lima sampai lima belas mililiter darah, selama tiga puluh sampai sembilan puluh menit.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Setelah kenyang, lintahnya lepas sendiri.",
+  "masalah": []
+ },
+ {
+  "no": 15,
+  "tts": "Bekas gigitannya tetap merembes sampai dua puluh empat jam, jadi darah yang terjebak bisa keluar.",
+  "masalah": []
+ },
+ {
+  "no": 16,
+  "tts": "Masalahnya, perut lintah membawa bakteri Aero-mo-nas. Makanya pasien diberi antibiotik.",
+  "masalah": []
+ },
+ {
+  "no": 17,
+  "tts": "Satu lintah cuma dipakai sekali, lalu dimatikan dalam alkohol.",
+  "masalah": []
+ },
+ {
+  "no": 18,
+  "tts": "Lintah baru ditempel lagi berhari-hari, sampai pembuluh balik yang baru tumbuh sendiri.",
+  "masalah": []
+ },
+ {
+  "no": 19,
+  "tts": "Di Hokkaido, Jepang, dua belas dari tiga belas jari yang rutin diberi lintah selamat utuh!",
+  "masalah": []
+ },
+ {
+  "no": 20,
+  "tts": "Selamat, kamu udah tahu kenapa dokter justru butuh lintah!",
+  "masalah": []
+ },
+ {
+  "no": 21,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]
