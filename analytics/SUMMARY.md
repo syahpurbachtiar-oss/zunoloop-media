@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 13 Des 2026 (review mingguan #4 = 7 Des; berikutnya Senin 14 Des)._
+_Diperbarui 14 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 44 (13 Des) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 45 (14 Des) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -42,19 +42,22 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 7 Des | kentut-sapi | 89,2 s | 163 / 25% | 1.158 | 1.470 / **70%** |
 | 8 Des | gas-tpa | 64,1 s | 165 / 23% | 1.297 | 181 / 28% |
 | 9 Des | popok-daur-ulang | 63 s | 157 / 16% | 967 | 175 / 25% |
-| 10 Des | belatung-luka | 62,8 s | 161 / 27% | 1.072 | **3.164 / 45%** (20 share, 20 save) — rekor IG |
-| 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | 17 (±39 j) | – |
-| 11 Des | qris-2-detik (P2) | 59,8 s | 150 / 18% | 1.044 (±15 j) | 155 / 25% |
-| 12 Des | pesawat-kabut (P2, awal) | 69,3 s | 179 / 18% (±8,6 j) | belum ada | **983** / 36% (±5,6 j) |
+| 10 Des | belatung-luka | 62,8 s | 163 / 27% | 1.074 | **3.224 / 46%** (20 share, 20 save) — rekor IG |
+| 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | 26 (±79 j) ✘ | – |
+| 11 Des | qris-2-detik (P2) | 59,8 s | 151 / 18% | 557 ⚠️ (12 Des: 1.044) | 155 / 25% |
+| 12 Des | pesawat-kabut (P2) | 69,3 s | **411** / 22% (31 like) | 1.118 (±17 j) | 1.175 / 35% |
+| 13 Des | lift-tidak-jatuh (P2, awal) | 67,3 s | 114 / 26% (±7,7 j) | belum ada | **1.220 / 53%** (±4,6 j) |
 
 ## Pola
-- **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 410 (naik pelan sejak hari ke-2). Belatung (rekor IG) tetap 158 di TT → masalah distribusi akun, bukan topik. Diagnosa manual Ari masih dibutuhkan.
+- **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 421 & pesawat-kabut 411 (keduanya naik di hari ke-2; pesawat 31 like = tertinggi). Belatung (rekor IG) tetap 158 di TT → masalah distribusi akun, bukan topik. Diagnosa manual Ari masih dibutuhkan.
 - **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). Durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia. Video panjang pertama (long-sampah) baru 17 views ±39 j.
 - **Instagram biner:** ±1.100–3.000 bila ada makhluk/benda kelihatan berubah/bertindak vs ±140–470 untuk proses pabrik/fasilitas abstrak. Minggu 4–11 Des: kelihatan rata-rata 1.634 vs abstrak ±165. "Jijik" bukan penentunya. Uji di luar sampel: prediksi P2 12–18 Des (STRATEGY.md).
 - **Sudut medis memicu share/save IG:** belatung 20 share + 20 save vs 0–4 video lain.
+- **Stok produksi ±4 minggu di depan** (14 Des): urutan `topics.md` baru berdampak ±12 Jan; urutan tayang ada di `antre-buffer.md` (wewenang produksi).
 - **Komentar hampir nol** sejak 22 Nov (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- **Review #5 (7–13 Des vs 30 Nov–6 Des, 7 vs 7):** TT 190 vs 185 (median 163 vs 133) · YT 1.043 vs 976 · IG 1.086 vs 1.140; ret. TT 22,6% vs 16,7%, IG 40,2% vs 45,8%; durasi 67,9 vs 73,5 s.
 - 13 Des: 6 video 6–11 Des TT 203 (3,9×) · YT 1.127 (8,3×) · IG 1.040 (28,9×); ret. TT 22,7%, IG 38,1%.
 - 12 Des: 7 video 4–10 Des TT 197 (3,8×) · YT 1.134 (8,3×) · IG 1.218 (33,8×); ret. TT 23,2%, IG 40,5%.
 - 11 Des: 6 video 4–9 Des TT 202 (3,9×) · YT 1.173 (8,6×) · IG 910 (25,3×); ret. TT 22,2%, IG 41,4%.
@@ -66,4 +69,4 @@ Durasi pendek untuk TT: gagal · baris 1 "Judul?!": gagal · video jawaban komen
 
 ## Syarat naik ke 2 video/hari (dicek Senin)
 (a) views ≥ 2× baseline di ≥ 2 platform · (b) retensi TT ≥ 30% · (c) tak ada produksi gagal/post error minggu itu.
-- Review 16, 23, 30 Nov, 7 Des → **TETAP 1/hari**. Status 12 Des: a ✔ · b ✘ 23,2%. Antrean topik juga hampir habis.
+- Review 16, 23, 30 Nov, 7 Des, 14 Des → **TETAP 1/hari**. 14 Des: a ✔ · b ✘ 22,6% · c ✘ (produksi 12 Des tertunda, key Gemini hilang). Stok produksi s.d. 11 Jan 2027 (±4 minggu).
