@@ -1,6 +1,6 @@
 # Strategi pertumbuhan ZunoLoop (dokumen hidup)
 
-_Dibuat 26 Nov 2026. Terakhir: 13 Des 2026. Dipadatkan 8 Des; tabel & log lengkap 26 Nov–6 Des ada di git history (commit f611d48)._
+_Dibuat 26 Nov 2026. Terakhir: 14 Des 2026. Dipadatkan 8 Des; tabel & log lengkap 26 Nov–6 Des ada di git history (commit f611d48)._
 
 ## Wewenang (keputusan Ari, 26 Nov 2026)
 Ari menyerahkan keputusan strategi untuk menaikkan followers, komentar, like ke Claude: **langsung dieksekusi**, dicatat di sini dan di laporan harian.
@@ -11,7 +11,7 @@ Ari menyerahkan keputusan strategi untuk menaikkan followers, komentar, like ke 
 - Buffer gratis: first comment ditolak; tidak ada followers, sumber trafik, kurva retensi. Balas/pin komentar, live, duet: manual.
 - vidIQ 150 kredit/bulan, **habis 8 Des (0), reset 26 Des**; dipakai juga chat lain. Channel YouTube & akun sosial belum terhubung di vidIQ (cek 13 Des: `vidiq_user_channels` kosong).
 - **Supermetrics YouTube (YT2):** trial habis 10 Des; masih ada 1 kueri AI gratis per hari (dipakai untuk subscriber). IG belum terhubung.
-- `git push` dari scheduled task ditolak proxy (repo tidak ada di daftar repo yang diizinkan task ini; clone publik bisa) → unggah via konektor GitHub.
+- `git push` dari scheduled task: 14 Des berhasil langsung (sebelumnya ditolak proxy → konektor GitHub).
 - Metrik YT di Buffer kadang basi > 24 jam.
 
 ## Profil
@@ -32,26 +32,28 @@ Deskripsi/kata kunci YouTube masih konsep lama berbahasa Inggris (benda bicara/k
 |---|---|---|---|---|
 | 26 Nov | Perbaiki identitas channel | deskripsi lama | sub YT/1.000 views naik dalam 7 hari | menunggu Ari; 8 Des: ganti negara diturunkan prioritasnya (±96% penonton sudah Indonesia) |
 | 30 Nov | Diagnosa TikTok: Studio + 1 unggahan manual dari aplikasi | TT ±115–190 beruntun | unggahan manual ≥ 400 views ±24 jam | menunggu Ari; 12 Des: belatung (rekor IG 3.058) hanya 158 di TT → makin jelas masalah akun, bukan topik |
-| 5 Des | Cek following TikTok 968 > followers 658 (dugaan) | distribusi macet | video TT ≥ 300 views | 1 video tercapai (kertas-gajah 416); 13 Des: pesawat-kabut 179 dalam ±8,6 j, kandidat ke-2 |
+| 5 Des | Cek following TikTok 968 > followers 658 (dugaan) | distribusi macet | video TT ≥ 300 views | 14 Des: **2 video tercapai** (kertas-gajah 421, pesawat-kabut 411/31 like); keduanya naik di hari ke-2 |
 | 11 Des | Aturan antrean IG: makhluk/benda kelihatan yang berubah/bertindak dulu; proses pabrik/fasilitas abstrak belakang | uji 6–10 Des | 5 video berikutnya yang lolos aturan: IG ≥ 1.000 | dieksekusi; 12 Des: terkonfirmasi lagi (kelihatan 1.634 vs abstrak ±165) |
-| **12 Des** | **Prediksi tertulis IG 7 Short P2 (12–18 Des)**: ≥ 1.000 lift-tidak-jatuh, jakarta-pompa · 500–1.000 pesawat-kabut, tsunami-buoy · < 500 listrik-jam-7, handover-kereta, youtube-cdn | uji aturan di luar sampel tanpa ubah Buffer | ≥ 5/7 tepat kelompok (IG ±48 j) | dieksekusi; 13 Des: pesawat-kabut 983 dalam ±5,6 j → meleset ke atas (kendaraan kelihatan bergerak = "kelihatan"); vonis ±20 Des |
-| **13 Des** | **Pantau video panjang YT** | long-sampah 17 views ±39 j vs Short ±1.100 | `long-tak-kelihatan` ≥ 100 views dalam 72 j | **dieksekusi**; bila 2 long pertama < 100/72 j → sarankan slot produksi long dialihkan ke Short |
+| **12 Des** | **Prediksi tertulis IG 7 Short P2 (12–18 Des)**: ≥ 1.000 lift-tidak-jatuh, jakarta-pompa · 500–1.000 pesawat-kabut, tsunami-buoy · < 500 listrik-jam-7, handover-kereta, youtube-cdn | uji aturan di luar sampel tanpa ubah Buffer | ≥ 5/7 tepat kelompok (IG ±48 j) | dieksekusi; 13 Des: pesawat-kabut 983 dalam ±5,6 j → meleset ke atas (kendaraan kelihatan bergerak = "kelihatan"); vonis ±20 Des; 14 Des: lift 1.220 dalam ±4,6 j = tepat → skor sementara 1/2 |
+| **13 Des** | **Pantau video panjang YT** | long-sampah 17 views ±39 j vs Short ±1.100 | `long-tak-kelihatan` ≥ 100 views dalam 72 j | 14 Des: long-sampah 26 views ±79 j = **gagal**; long-tak-kelihatan dinilai 16 Des 17:00 WIB; bila juga < 100 → sarankan slot long dialihkan ke Short |
 | 11 Des | Usulan P1 "medis dari hal jijik" (lintah, bisa ular, feses, lendir siput) di `usulan-topik-part2.md` | belatung IG 3.058, 20 share, 20 save | share IG ≥ 10 per video | 13 Des: Ari mengisi topics.md (30 topik, P1/P2 berselang, termasuk lintah, darah-biru, kulit-nila, bisa-ular) → selesai |
-| 2 Des | Detektor distribusi macet (post error; YT < 50 pada ≥ 24 jam; video tak muncul di profil) | ulat YT, ampas TT | terdeteksi ≤ 24 jam | berjalan; tidak ada kasus baru 13 Des |
+| **14 Des** | **Prediksi IG seluruh antrean tayang 20 Des–11 Jan** (23 Short, 3 kelompok; tabel di `2026-12-14.md`) | stok produksi ±4 minggu; 26–30 Des = 5 video abstrak beruntun | ≥ 70% tepat kelompok (IG ±48 j); Ari menyelipkan video makhluk/medis di 25–30 Des | dieksekusi; usulan urutan tayang dikirim ke Ari (antre-buffer = wewenang produksi) |
+| 2 Des | Detektor distribusi macet (post error; YT < 50 pada ≥ 24 jam; video tak muncul di profil) | ulat YT, ampas TT | terdeteksi ≤ 24 jam | 14 Des: YT qris turun 1.044 → 557 di Buffer (data tidak konsisten), cek ulang 15 Des |
 | 1 Des | Followers harian di `followers.csv` | lacak target 1.000 | terisi tiap run | YT via Supermetrics harian; TT/IG terhenti s.d. 26 Des |
-| 7 Des | Part 2 benda rumah tangga (`usulan-topik-part2.md`) | antrean habis | 4 video pertama IG ≥ 1.500 & YT ≥ 1.300 | 13 Des: topics.md 29 baris `[ ]`; stok Buffer Short s.d. 19 Des |
+| 7 Des | Part 2 benda rumah tangga (`usulan-topik-part2.md`) | antrean habis | 4 video pertama IG ≥ 1.500 & YT ≥ 1.300 | 14 Des: topics.md 28 baris `[ ]`; Buffer s.d. 21 Des, antre-buffer s.d. 11 Jan 2027 → Part 2 baru tidak perlu |
 | 8 Des | Pantau durasi vs subscriber YT | ≥ 85 s: 1,01 sub/1.000 views vs 0,28 (n=13/12) | YT ≥ 1.300 & sub/1.000 ≥ 0,8 di 5 video ≥ 85 s | berjalan; sub per video tak bisa dicek tanpa vidIQ YT |
 
 Selesai/dihentikan: "Judul?!" (gagal) · jawaban komentar (gagal) · usulan pecah 5–10 Des (tidak dijalankan) · maks. 1 topik kotoran/tubuh per 3 video — dicabut 11 Des.
 
 ## Aksi manual Ari
+0. **(14 Des)** Chat produksi: majukan lintah-medis & nyamuk-wolbachia (+ darah-donor/jalan-tol-udara) ke 25–30 Des, tukar dengan etle/xray/parabola/maps-macet/jam-hp-atom (5 abstrak beruntun).
 1. ~~Salin topik ke topics.md~~ — selesai 13 Des.
 2. IG belatung & pesawat-kabut: balas/pin komentar tebakan, bagikan belatung ke Story.
 3. Sambungkan channel YouTube di vidIQ.
 4. Chat produksi: kembali ke durasi 85–115 s.
 5. TikTok: screenshot Studio "Sumber lalu lintas" (kertas-gajah & pesawat-kabut) + 1 unggahan langsung dari aplikasi; ganti bio.
 6. ±5 menit setelah 19:30: komentar tebakan + pin di TikTok & IG; balas komentar 1 jam pertama.
-7. Izinkan repo `zunoloop-media` untuk scheduled task analitik (buat ulang task di chat baru yang menambahkan repo) agar `git push` langsung jalan.
+7. ~~Izinkan repo untuk scheduled task~~ — push langsung berhasil 14 Des.
 
 ## Log eksekusi
 - 26 Nov–6 Des: lihat git history (f611d48).
@@ -60,4 +62,5 @@ Selesai/dihentikan: "Judul?!" (gagal) · jawaban komentar (gagal) · usulan peca
 - 9–10 Des: tidak ada laporan (run tidak tersimpan).
 - 11 Des: aturan kotoran dicabut; aturan antrean IG "kelihatan bertindak vs abstrak"; usulan Part 2 diurutkan ulang + 4 topik P1 medis; topics.md (1 baris) & Buffer tidak diubah.
 - 12 Des: belatung jadi rekor IG (3.058, 20 share/20 save); prediksi tertulis IG untuk 7 Short P2 12–18 Des; topics.md (1 baris) & Buffer tidak diubah.
+- 14 Des: review #5 — tetap 1/hari (b ✘ 22,6%, c ✘ produksi 12 Des tertunda); pesawat-kabut TT 411 (video TT ke-2 ≥ 300); lift IG 1.220 (prediksi tepat); long-sampah gagal metrik; strategi baru: prediksi IG 23 Short antrean + usulan selip makhluk/medis di 25–30 Des; YT 45 sub. topics.md & Buffer tidak diubah.
 - 13 Des: topics.md diisi Ari (29 `[ ]`, tidak diurutkan ulang — urutan baru Ari sejalan data); pesawat-kabut IG 983 dalam ±5,6 j (prediksi meleset ke atas); strategi baru: pantau video panjang YT; YT 44 sub. Buffer tidak diubah.
