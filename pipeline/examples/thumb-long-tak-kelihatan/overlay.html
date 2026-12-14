@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}
+body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:"Inter Display","Inter",sans-serif}
+#bg{position:absolute;inset:0;width:1280px;height:720px;filter:saturate(1.3) contrast(1.1) brightness(1.03)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 55%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+#topfade{position:absolute;left:0;top:0;width:1280px;height:270px;background:linear-gradient(rgba(0,20,60,.6),rgba(0,20,60,0))}
+.t{position:absolute;left:34px;font-weight:900;letter-spacing:-3px;line-height:1;white-space:nowrap;-webkit-text-stroke:14px #0b0b0b;paint-order:stroke fill;text-shadow:0 8px 0 #0b0b0b,0 10px 24px rgba(0,0,0,.55)}
+#t1{top:20px;font-size:108px;color:#ffd42a}
+#t2{top:132px;font-size:84px;color:#fff}
+#badge{position:absolute;left:40px;top:500px;width:150px;height:150px;border-radius:50%;background:#e8231c;border:8px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;transform:rotate(-10deg);color:#fff;font-weight:900;font-size:76px;letter-spacing:-3px}
+</style></head><body>
+<img id="bg" src="bg.png"><div id="topfade"></div><div id="vig"></div>
+<svg width="1280" height="720" style="position:absolute;left:0;top:0">
+ <defs><marker id="h" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L4,2 L0,4 Z" fill="#ffd42a" stroke="#0b0b0b" stroke-width=".45"/></marker></defs>
+ <path id="ar" d="M1065,440 C1130,520 1030,610 935,600" fill="none" stroke="#0b0b0b" stroke-width="26" stroke-linecap="round"/>
+ <path d="M1065,440 C1130,520 1030,610 935,600" fill="none" stroke="#ffd42a" stroke-width="15" stroke-linecap="round" marker-end="url(#h)"/>
+</svg>
+<div class="t" id="t1">KERINGAT</div>
+<div class="t" id="t2">JADI AIR MINUM?!</div>
+<div id="badge">#6</div>
+</body></html>
