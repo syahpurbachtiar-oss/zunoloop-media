@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 14 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
+_Diperbarui 15 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 45 (14 Des) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 47 (15 Des) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -44,19 +44,22 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 9 Des | popok-daur-ulang | 63 s | 157 / 16% | 967 | 175 / 25% |
 | 10 Des | belatung-luka | 62,8 s | 163 / 27% | 1.074 | **3.224 / 46%** (20 share, 20 save) — rekor IG |
 | 10 Des | long-sampah (YT panjang 10:42, 17:00 WIB) | – | – | 26 (±79 j) ✘ | – |
-| 11 Des | qris-2-detik (P2) | 59,8 s | 151 / 18% | 557 ⚠️ (12 Des: 1.044) | 155 / 25% |
-| 12 Des | pesawat-kabut (P2) | 69,3 s | **411** / 22% (31 like) | 1.118 (±17 j) | 1.175 / 35% |
-| 13 Des | lift-tidak-jatuh (P2, awal) | 67,3 s | 114 / 26% (±7,7 j) | belum ada | **1.220 / 53%** (±4,6 j) |
+| 11 Des | qris-2-detik (P2) | 59,8 s | 151 / 18% | 559 (1.044 di 13 Des = anomali) | 155 / 25% |
+| 12 Des | pesawat-kabut (P2) | 69,3 s | **415** / 21% (31 like) | 1.122 | 1.176 / 35% |
+| 13 Des | lift-tidak-jatuh (P2) | 67,3 s | **464** / 29% (31 like, 2 share) | 1.131 | **1.284 / 82%** (rekor retensi IG) |
+| 13 Des | long-tak-kelihatan (YT panjang 9:30, 17:00 WIB) | – | – | **1 (±22 j)** ✘ | – |
+| 14 Des | listrik-jam-7 (P2, awal) | 80,4 s | 44 / 12% (±6,7 j) | belum ada | 126 / 29% (±3,6 j) |
 
 ## Pola
-- **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 421 & pesawat-kabut 411 (keduanya naik di hari ke-2; pesawat 31 like = tertinggi). Belatung (rekor IG) tetap 158 di TT → masalah distribusi akun, bukan topik. Diagnosa manual Ari masih dibutuhkan.
-- **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). Durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia. Video panjang pertama (long-sampah) baru 17 views ±39 j.
+- **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 421 & pesawat-kabut 411 (keduanya naik di hari ke-2; pesawat 31 like = tertinggi). Belatung (rekor IG) tetap 163 di TT. **15 Des: lift-tidak-jatuh 464 → 3 dari 9 video sejak 6 Des ≥ 400 (0/17 pada 19 Nov–5 Des); ketiganya benda/makhluk kelihatan bergerak, 3 video abstrak tetap 151–168** → dugaan: aturan IG berlaku juga di TT (diuji 15–21 Des).
+- **YouTube lantai ±1.000–1.400.** Supermetrics 8 Des: Short ≥ 85 s = 1.440 views & 1,01 sub/1.000; < 85 s = 1.186 & 0,28 (petunjuk). Durasi tidak terlihat memengaruhi views. Feed Shorts 94,9% trafik; ±96% penonton Indonesia. Video panjang: long-sampah 32 views ±94 j, long-tak-kelihatan 1 view ±22 j → 2/2 gagal.
 - **Instagram biner:** ±1.100–3.000 bila ada makhluk/benda kelihatan berubah/bertindak vs ±140–470 untuk proses pabrik/fasilitas abstrak. Minggu 4–11 Des: kelihatan rata-rata 1.634 vs abstrak ±165. "Jijik" bukan penentunya. Uji di luar sampel: prediksi P2 12–18 Des (STRATEGY.md).
 - **Sudut medis memicu share/save IG:** belatung 20 share + 20 save vs 0–4 video lain.
 - **Stok produksi ±4 minggu di depan** (14 Des): urutan `topics.md` baru berdampak ±12 Jan; urutan tayang ada di `antre-buffer.md` (wewenang produksi).
 - **Komentar hampir nol** sejak 22 Nov (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 15 Des: 7 Short 7–13 Des TT 241 / median 164 (4,6×) · YT 1.057 (7,8×) · IG 1.104 (30,7×); ret. TT 22,7%, IG 44,3%. YT ±1,0 sub/1.000 views (8–14 Des).
 - **Review #5 (7–13 Des vs 30 Nov–6 Des, 7 vs 7):** TT 190 vs 185 (median 163 vs 133) · YT 1.043 vs 976 · IG 1.086 vs 1.140; ret. TT 22,6% vs 16,7%, IG 40,2% vs 45,8%; durasi 67,9 vs 73,5 s.
 - 13 Des: 6 video 6–11 Des TT 203 (3,9×) · YT 1.127 (8,3×) · IG 1.040 (28,9×); ret. TT 22,7%, IG 38,1%.
 - 12 Des: 7 video 4–10 Des TT 197 (3,8×) · YT 1.134 (8,3×) · IG 1.218 (33,8×); ret. TT 23,2%, IG 40,5%.
