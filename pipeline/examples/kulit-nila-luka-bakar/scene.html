@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>kulit-nila-luka-bakar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9fd0ff}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="st"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry as RBG} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {makeCast} from './kit/mascot.js';
+import {makeFX} from './kit/fx.js';
+import {makeLiquid,autoNear} from './kit/water.js';
+import {makeAssets} from './kit/assets.js';
+import {checkCast} from './kit/physics.js';
+import {makeCollide} from './kit/collide.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const D=await (await fetch("data.json?"+Date.now())).json();
+const L=D.lines,N=L.length;
+const ST=D.starts,DUR=D.durs,TOTAL=D.total;
+const PI=Math.PI,cl=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,p)=>a+(b-a)*p,e3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const hash=q=>{const x=Math.sin(q*127.1)*43758.5453;return x-Math.floor(x)};
+
+/* ================= renderer ================= */
+const W=1080,H=1920,canvas=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(W,H,false);R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const cam=new THREE.PerspectiveCamera(40,W/H,.1,1e5);
+const C=makeCast(THREE,RBG,cam);const A=C.ayah;const U=C.M;const m=v=>v*U;
+cam.near=m(.05);cam.far=m(2000);cam.updateProjectionMatrix();
+const FX=makeFX(THREE,document.getElementById('st'),cam,canvas);
+const LQ=makeLiquid(THREE);
+const AS=makeAssets(THREE,U,RBG);
+const Cm=(x,y,z)=>V(m(x),m(y),m(z));
+const COL=makeCollide(THREE,U);/* R28: benda tidak boleh tembus benda */
+
+/* ================= helper ================= */
+const ctex=(w,h,draw,rep=[1,1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+const Ms=o=>new THREE.MeshStandardMaterial(o);
+const PO={polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4};
+const mk=(g,mat,p,pos,rot,sc)=>{const o=new THREE.Mesh(g,mat);o.castShadow=o.receiveShadow=true;if(pos)o.position.set(...pos.map(m));if(rot)o.rotation.set(...rot);if(sc)o.scale.set(...sc);if(p)p.add(o);return o};
+const box=(w,h,d,r=0)=>r?new RBG(m(w),m(h),m(d),3,m(r)):new THREE.BoxGeometry(m(w),m(h),m(d));
+const cyl=(rt,rb,h,s=24,open=false)=>new THREE.CylinderGeometry(m(rt),m(rb),m(h),s,1,open);
+function sky(top,bot){return ctex(4,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,top);g.addColorStop(.62,bot);g.addColorStop(1,bot);c.fillStyle=g;c.fillRect(0,0,w,h)})}
+function outdoor(top,bot,fn,ff){const s=new THREE.Scene();s.background=sky(top,bot);s.fog=new THREE.Fog(new THREE.Color(bot),m(fn),m(ff));s.add(new THREE.HemisphereLight(0xdff0ff,0x7f8a66,1.35));return s}
+const ENV=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;const MET=o=>Ms({envMap:ENV,envMapIntensity:1,...o});
+const STEEL=MET({color:0xc9d0d6,roughness:.28,metalness:.85}),DSTEEL=MET({color:0x3a4048,roughness:.4,metalness:.7});
+const GLASS=o=>Ms({color:0xdfeaf2,roughness:.05,metalness:.1,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide,...o});
+const gw=(g,x,y,z)=>{g.updateMatrixWorld(true);return g.localToWorld(Cm(x,y,z))};
+const rp=v=>'Rp'+Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const FONT='Inter,Arial';
+// ruangan tertutup: dinding BackSide + lantai ber-polygonOffset (R14)
+function room(w,d,h,wallCol,floorTex,ceilCol=0xf4f4f0){const s=new THREE.Scene();s.background=new THREE.Color(0xdfe4e8);s.add(new THREE.HemisphereLight(0xffffff,0x9aa3ab,1.15));
+ const walls=mk(box(w,h,d),Ms({color:wallCol,roughness:.9,side:THREE.BackSide}),s,[0,h/2,0]);walls.castShadow=false;
+ mk(new THREE.PlaneGeometry(m(w-.02),m(d-.02)).rotateX(-PI/2),Ms({...PO,color:0xffffff,roughness:.6,map:floorTex}),s,[0,.02,0]).castShadow=false;
+ mk(new THREE.PlaneGeometry(m(w-.02),m(d-.02)).rotateX(PI/2),Ms({...PO,color:ceilCol,roughness:.9}),s,[0,h-.02,0]).castShadow=false;
+ return s}
+const tileTex=(base,line,n=8,sz=512)=>ctex(sz,sz,(c,w,h)=>{c.fillStyle=base;c.fillRect(0,0,w,h);for(let i=0;i<n*n;i++){c.fillStyle=`rgba(${hash(i)*30|0},${hash(i+.3)*25|0},10,${.04+hash(i+.7)*.05})`;c.fillRect((i%n)*w/n,(i/n|0)*h/n,w/n,h/n)}
+ c.strokeStyle=line;c.lineWidth=4;for(let i=0;i<=n;i++){c.beginPath();c.moveTo(i*w/n,0);c.lineTo(i*w/n,h);c.stroke();c.beginPath();c.moveTo(0,i*h/n);c.lineTo(w,i*h/n);c.stroke()}
+ c.filter='blur(1.5px)';c.drawImage(c.canvas,0,0)});
+const softTex=ctex(64,64,(c,w,h)=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h)});
+// kanvas dinamis (layar) — digambar ulang hanya saat kunci berubah
+function dynTex(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return {cv,t,key:'',x:cv.getContext('2d'),draw(k,fn){if(k===this.key)return;this.key=k;fn(this.x,w,h);this.t.needsUpdate=true}}}
+const scrMat=t=>new THREE.MeshBasicMaterial({map:t,toneMapped:false});
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+
+/* ================= IKAN NILA (Oreochromis niloticus) — fakta visual: abu-abu keperakan, pita gelap vertikal samar, sirip punggung panjang berduri, sirip ekor bergaris ================= */
+const fishTex=ctex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5d6a6e');g.addColorStop(.45,'#9ea9ab');g.addColorStop(1,'#d9dfdc');x.fillStyle=g;x.fillRect(0,0,w,h);
+ for(let i=0;i<8;i++){x.fillStyle='rgba(40,48,52,.16)';x.fillRect(70+i*48,0,18,h*.8)}
+ x.strokeStyle='rgba(30,40,44,.28)';x.lineWidth=1.2;for(let r=0;r<16;r++)for(let c=0;c<40;c++){const cx=c*13+(r%2)*6.5,cy=r*16+8;x.beginPath();x.arc(cx,cy,8,-.9*Math.PI/2,.9*Math.PI/2);x.stroke()}});
+const FISHM=Ms({color:0xffffff,map:fishTex,roughness:.3,metalness:.25});
+const finTex=ctex(128,128,(x,w,h)=>{x.fillStyle='#8d918a';x.fillRect(0,0,w,h);x.strokeStyle='rgba(45,50,48,.55)';x.lineWidth=2;for(let i=0;i<w;i+=8){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}x.fillStyle='rgba(40,45,44,.35)';for(let i=0;i<12;i++){x.fillRect(0,i*11,w,4)}});
+const FINM=Ms({color:0xffffff,map:finTex,roughness:.5,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false});
+function makeTilapia(L=.34){const g=new THREE.Group();const H=L*.42,Wd=L*.16;
+ const geo=new THREE.SphereGeometry(1,40,24);const p=geo.attributes.position;
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const t=(x+1)/2;/* 0 ekor .. 1 kepala */
+  const hs=t<.25?lerp(.28,.8,t/.25):t>.8?lerp(1,.55,(t-.8)/.2):lerp(.8,1,(t-.25)/.55);const ws=t<.25?lerp(.25,.75,t/.25):t>.85?lerp(1,.6,(t-.85)/.15):1;
+  p.setXYZ(i,m(x*L*.42),m(y*H/2*hs+(t>.8?-.003:0)),m(z*Wd/2*ws))}
+ geo.computeVertexNormals();const uv=geo.attributes.uv;for(let i=0;i<p.count;i++){uv.setXY(i,1-(p.getX(i)/m(L*.42)+1)/2,(p.getY(i)/m(H/2)+1)/2)}
+ mk(geo,FISHM,g);
+ const fin=(pts,pos,rot)=>{const s=new THREE.Shape(pts.map(([a,b])=>new THREE.Vector2(m(a*L),m(b*L))));const f=mk(new THREE.ShapeGeometry(s),FINM,g,pos,rot);f.castShadow=false;return f};
+ fin([[-.3,0],[-.25,.08],[0,.1],[.15,.08],[.22,0]],[0,H*.36,0]);/* sirip punggung panjang */
+ fin([[-.18,0],[-.12,-.07],[.02,-.05],[0,0]],[0,-H*.32,0]);/* sirip dubur */
+ fin([[0,0],[-.14,.1],[-.15,0],[-.14,-.1]],[-L*.4,0,0]);/* sirip ekor */
+ for(const s of[-1,1]){fin([[0,0],[-.08,.03],[-.09,-.02]],[L*.18,-H*.08,s*Wd*.45],[0,s*.35,0]);
+  mk(new THREE.SphereGeometry(m(L*.03),14,10),Ms({color:0x1a1a1a,roughness:.15}),g,[L*.33,H*.12,s*Wd*.32]);mk(new THREE.TorusGeometry(m(L*.031),m(L*.004),8,16),Ms({color:0x9c8a55,roughness:.4}),g,[L*.33,H*.12,s*Wd*.33])}
+ mk(new THREE.TorusGeometry(m(H*.32),m(.0015),6,20,PI*.7),Ms({color:0x3d4548,roughness:.5}),g,[L*.2,0,Wd*.36],[0,0,-PI*.35]);/* tutup insang */
+ mk(new THREE.TorusGeometry(m(H*.32),m(.0015),6,20,PI*.7),Ms({color:0x3d4548,roughness:.5}),g,[L*.2,0,-Wd*.36],[0,0,-PI*.35]);
+ g.userData={L};return g}
+/* ================= KULIT NILA STERIL — abu-abu keperakan agak bening, pola kantong sisik (sisik sudah dibuang); kering: lebih gelap & retak ================= */
+const skinPat=(base,line,dry)=>ctex(256,256,(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);x.strokeStyle=line;x.lineWidth=2.2;
+ for(let r=0;r<11;r++)for(let c=0;c<11;c++){const cx=c*26+(r%2)*13,cy=r*26;x.beginPath();x.arc(cx,cy,15,.15*Math.PI,.85*Math.PI);x.stroke()}
+ if(dry){x.strokeStyle='rgba(60,45,30,.55)';x.lineWidth=1.5;for(let i=0;i<14;i++){x.beginPath();let px=hash(i)*w,py=hash(i+.4)*h;x.moveTo(px,py);for(let k=0;k<5;k++){px+=(hash(i+k*.13)-.5)*60;py+=(hash(i+k*.29)-.5)*60;x.lineTo(px,py)}x.stroke()}}});
+const NILA_T=skinPat('#b9c1c0','rgba(90,100,104,.38)',false),NILA_D=skinPat('#8c8170','rgba(70,58,40,.7)',true);
+const NILAM=Ms({color:0xffffff,map:NILA_T,roughness:.22,metalness:.15,transparent:true,opacity:.93,side:THREE.DoubleSide});
+const NILAD=Ms({color:0xffffff,map:NILA_D,roughness:.75,side:THREE.DoubleSide});
+function skinPiece(w=.1,h=.05){const g=new THREE.PlaneGeometry(m(w),m(h),8,4);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,m(.0015*Math.sin(p.getX(i)/m(w)*7)+.001*Math.cos(p.getY(i)/m(h)*5)));g.computeVertexNormals();g.rotateX(-PI/2);
+ const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/.05,uv.getY(i)*h/.05);return g}
+NILA_T.wrapS=NILA_T.wrapT=NILA_D.wrapS=NILA_D.wrapT=THREE.RepeatWrapping;
+/* ================= LENGAN BAWAH ANAK (kaos lengan pendek): luka bakar, kulit nila, kasa, perban ================= */
+const burnTex=ctex(256,128,(x,w,h)=>{x.fillStyle='#c98a73';x.fillRect(0,0,w,h);for(let i=0;i<140;i++){x.fillStyle=`rgba(${190+hash(i)*50|0},${50+hash(i+.2)*50|0},${45+hash(i+.4)*30|0},${.25+hash(i+.6)*.4})`;x.beginPath();x.ellipse(20+hash(i+.1)*(w-40),12+hash(i+.3)*(h-24),6+hash(i+.5)*18,4+hash(i+.7)*10,hash(i)*3,0,7);x.fill()}
+ x.fillStyle='rgba(255,240,230,.35)';for(let i=0;i<20;i++){x.beginPath();x.arc(30+hash(i+3.1)*(w-60),20+hash(i+3.3)*(h-40),3+hash(i+3.5)*5,0,7);x.fill()}});
+const BURNM=Ms({color:0xffffff,map:burnTex,roughness:.35,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+const gauzeTex=ctex(128,128,(x,w,h)=>{x.fillStyle='#f4f2ea';x.fillRect(0,0,w,h);x.strokeStyle='rgba(185,180,165,.22)';x.lineWidth=2;for(let i=0;i<w;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}});
+gauzeTex.wrapS=gauzeTex.wrapT=THREE.RepeatWrapping;gauzeTex.repeat.set(2,1.5);
+const GAUZEM=Ms({color:0xffffff,map:gauzeTex,roughness:.95});
+const bandTex=ctex(256,128,(x,w,h)=>{x.fillStyle='#efe3cf';x.fillRect(0,0,w,h);x.strokeStyle='rgba(170,150,120,.5)';x.lineWidth=3;for(let i=-h;i<w+h;i+=22){x.beginPath();x.moveTo(i,0);x.lineTo(i+h*.5,h);x.stroke()}x.strokeStyle='rgba(200,185,160,.5)';x.lineWidth=1;for(let i=0;i<h;i+=4){x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}});
+const BANDM=Ms({color:0xffffff,map:bandTex,roughness:.9});
+const SALEPM=Ms({color:0xf6f4ee,roughness:.25,transparent:true,opacity:.85,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+function armKit(c){/* lapisan pada lengan bawah kanan (sd=1): dibangun sekali dari ukuran mesh lengan bawah */
+ const ar=c.arms.find(q=>q.sd===1);const fm=ar.el.children.find(o=>o.geometry&&o.geometry.type==='CylinderGeometry');const P_=fm.geometry.parameters;
+ const L_=P_.height,r1=P_.radiusTop,r2=P_.radiusBottom,G=new THREE.Group();G.position.copy(fm.position);ar.el.add(G);
+ let RO=1;const lay=(e,f0,f1,th0,thL,mat,seg=28)=>{const len=L_*(f1-f0),y=L_*(.5-(f0+f1)/2);const ra=lerp(r1,r2,f0)+e,rb=lerp(r1,r2,f1)+e;const g=new THREE.CylinderGeometry(ra,rb,len,seg,1,true,th0,thL);const mm=new THREE.Mesh(g,mat);mm.position.y=y;mm.castShadow=false;mm.renderOrder=RO++;G.add(mm);return mm};
+ const K={G,L:L_,r:r1,lay,parts:{}};c.userData=c.userData||{};c.userData.armKit=K;return K}
+function armLayers(c,o){/* o: {burn,salep,nila,dry,gauze,band,heal,peel} 0..1 */
+ const K=c.userData.armKit;const ar=c.arms.find(q=>q.sd===1);c.root.updateMatrixWorld(true);
+ {const up=V(0,1,0).applyQuaternion(ar.el.getWorldQuaternion(new THREE.Quaternion()).invert());K.G.rotation.y=Math.atan2(up.x,up.z)}/* tiap frame, tanpa state antar-frame */
+ const th=0;const P_=K.parts;
+ const need=(k,fn)=>{if(!P_[k])P_[k]=fn();return P_[k]};
+ const burn=need('burn',()=>K.lay(m(.0006),.25,.85,th-1.5,3.0,BURNM));burn.visible=!!o.burn&&!o.heal;
+ const heal=need('heal',()=>K.lay(m(.0006),.25,.85,th-1.5,3.0,Ms({color:0xd9a08a,roughness:.5})));heal.visible=!!o.heal;
+ const sal=need('salep',()=>K.lay(m(.0014),.23,.87,th-1.6,3.2,SALEPM));sal.visible=!!o.salep;
+ const nil=need('nila',()=>{const mm=K.lay(m(.0022),.2,.9,th-1.75,3.5,NILAM);NILA_T.repeat.set(3,2);return mm});nil.visible=!!o.nila&&!o.dry;
+ const dry=need('dry',()=>K.lay(m(.0024),.2,.9,th-1.75,3.5,NILAD));dry.visible=!!o.dry;
+ const flap=need('flap',()=>K.lay(m(.006),.2,.34,th-.6,1.2,NILAD,10));flap.visible=!!o.dry&&o.peel>0;if(flap.visible){flap.scale.setScalar(1+o.peel*.25)}
+ const gz=need('gauze',()=>K.lay(m(.0045),.15,.95,0,PI*2,GAUZEM,32));gz.visible=(o.gauze||0)>0;if(gz.visible)gz.scale.set(1,Math.max(.02,o.gauze),1);
+ const bd=need('band',()=>K.lay(m(.0068),.12,.97,0,PI*2,BANDM,32));bd.visible=(o.band||0)>0;if(bd.visible)bd.scale.set(1,Math.max(.02,o.band),1)}
+
+/* ================= RUMAH (K2): dapur — anak luka bakar dioles salep & ditutup kasa ================= */
+const home=room(3.4,3.2,2.7,0xf2ece2,tileTex('#d9cdb9','#c4b8a3',6),0xfafafa);
+{const l=new THREE.DirectionalLight(0xfff2de,1.5);l.position.set(m(-.8),m(2.4),m(1.3));l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-m(2),right:m(2),top:m(2),bottom:-m(2),near:m(.2),far:m(6)});l.shadow.bias=-.0004;home.add(l,l.target)}
+mk(new THREE.PlaneGeometry(m(3.38),m(.9)),Ms({...PO,map:tileTex('#eef3f4','#cfd8db',10),roughness:.3}),home,[0,1.35,-1.585]).castShadow=false;
+const HCNT=new THREE.Group();HCNT.position.set(0,0,m(-1.28));home.add(HCNT);
+mk(box(2.6,.86,.6,.01),Ms({color:0x8a6a4c,roughness:.7}),HCNT,[0,.43,0]);mk(box(2.66,.04,.64,.008),Ms({color:0x4c4f55,roughness:.35}),HCNT,[0,.88,0]);
+for(const x of[-.85,0,.85])mk(box(.8,.7,.01),Ms({color:0x9b7a58,roughness:.6}),HCNT,[x,.45,.305]);
+AS.stove(HCNT,{x:.75,y:.9,z:0});
+// meja makan kecil tempat anak meletakkan lengan
+const HTAB=new THREE.Group();HTAB.position.set(m(-.2),0,m(.15));home.add(HTAB);mk(box(1.0,.04,.7,.01),Ms({color:0xb88a5a,roughness:.55}),HTAB,[0,.48,0]);for(const [x,z] of[[-.45,-.3],[.45,-.3],[-.45,.3],[.45,.3]])mk(box(.05,.46,.05),Ms({color:0x8a6440,roughness:.6}),HTAB,[x,.23,z]);
+const SALEP=new THREE.Group();mk(cyl(.014,.014,.1,16),Ms({color:0xf2f2f2,roughness:.35}),SALEP,[0,.05,0]);mk(box(.03,.006,.03),Ms({color:0xf2f2f2,roughness:.35}),SALEP,[0,-.002,0]);mk(cyl(.008,.008,.014,12),Ms({color:0x2a7bd0,roughness:.4}),SALEP,[0,.107,0]);
+mk(new THREE.CylinderGeometry(m(.0142),m(.0142),m(.05),16,1,true,-.8,1.6),Ms({color:0x2a7bd0,roughness:.4}),SALEP,[0,.05,0]);/* tube salep */
+const GROLL=new THREE.Group();mk(cyl(.035,.035,.06,20),GAUZEM,GROLL,[0,.03,0]);GROLL.position.set(m(.25),m(.5),m(-.15));HTAB.add(GROLL);
+COL.solid(HTAB.children[0],null,'meja');COL.item(GROLL,[0,m(.036),0],[0,m(.04),0],m(.034),'gulungan kasa');
+
+/* ================= RUANG RAWAT LUKA BAKAR (Instituto Doutor José Frota, Fortaleza) ================= */
+const ward=room(6,5,2.9,0xe6efe9,tileTex('#d7dedb','#c3cbc8',6),0xf5f7f6);
+{const l=new THREE.DirectionalLight(0xffffff,1.45);l.position.set(m(1.4),m(2.7),m(1.5));l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-m(3),right:m(3),top:m(3),bottom:-m(3),near:m(.2),far:m(7)});l.shadow.bias=-.0004;l.shadow.normalBias=.6;ward.add(l,l.target)}
+for(const x of[-1.2,1.2])mk(box(1.2,.04,.25),Ms({color:0xffffff,emissive:0xffffff,emissiveIntensity:.9}),ward,[x,2.88,0]).castShadow=false;
+mk(box(5.98,1.1,.02),Ms({color:0x9fc7b6,roughness:.6}),ward,[0,.55,-2.49]).castShadow=false;/* lis dinding hijau */
+// ranjang pasien
+const BED=new THREE.Group();BED.position.set(m(-1.6),0,m(-1.2));ward.add(BED);
+mk(box(.95,.06,2.0,.01),STEEL,BED,[0,.5,0]);mk(box(.9,.16,1.95,.05),Ms({color:0xdfe9f2,roughness:.8}),BED,[0,.61,0]);mk(box(.6,.1,.35,.05),Ms({color:0xffffff,roughness:.85}),BED,[0,.73,-.75]);
+for(const [x,z] of[[-.44,-.95],[.44,-.95],[-.44,.95],[.44,.95]])mk(cyl(.018,.018,.48,10),STEEL,BED,[x,.25,z]);mk(box(.95,.5,.04,.01),STEEL,BED,[0,.85,-1.0]);
+// troli instrumen baja
+const TROL=new THREE.Group();TROL.position.set(m(.15),0,m(-.55));ward.add(TROL);
+mk(box(.8,.02,.5,.006),STEEL,TROL,[0,.86,0]);mk(box(.8,.02,.5,.006),STEEL,TROL,[0,.35,0]);for(const [x,z] of[[-.38,-.23],[.38,-.23],[-.38,.23],[.38,.23]])mk(cyl(.012,.012,.86,10),STEEL,TROL,[x,.43,z]);
+const TRAY=new THREE.Group();TRAY.position.set(m(-.15),m(.87),m(-.05));TROL.add(TRAY);mk(box(.32,.02,.22,.006),STEEL,TRAY,[0,.01,0]);for(const s of[-1,1]){mk(box(.32,.03,.008),STEEL,TRAY,[0,.025,s*.106]);mk(box(.008,.03,.22),STEEL,TRAY,[s*.156,.025,0])}
+const TPIECES=[];for(let i=0;i<3;i++){const p=mk(skinPiece(.1,.05),NILAM,TRAY,[-.07+i*.075,.022+i*.0005,(i%2?.04:-.04)],[0,(hash(i)-.5)*.3,0]);TPIECES.push(p)}
+const BOWL=new THREE.Group();BOWL.position.set(m(.2),m(.87),m(-.05));TROL.add(BOWL);mk(new THREE.CylinderGeometry(m(.09),m(.06),m(.06),28,1,true),Ms({color:0xc9d0d6,roughness:.25,metalness:.85,side:THREE.DoubleSide}),BOWL,[0,.03,0]);mk(new THREE.CircleGeometry(m(.06),24).rotateX(-PI/2),STEEL,BOWL,[0,.002,0]);
+const BOWLW=LQ.body(m(.16),m(.04),0,{shape:'cyl',color:0xcfe8f4,opacity:.45});BOWLW.mesh.position.y=m(.004);BOWL.add(BOWLW.mesh);/* salin steril */
+const WPIECE=mk(skinPiece(.1,.05),NILAM,BOWL,[0,.03,0]);WPIECE.scale.setScalar(.75);
+const GR2=GROLL.clone();GR2.position.set(m(.3),m(.87),m(.15));TROL.add(GR2);const BROLL=new THREE.Group();mk(cyl(.035,.035,.08,20),BANDM,BROLL,[0,.04,0]);BROLL.position.set(m(.2),m(.87),m(.15));TROL.add(BROLL);
+const SCIS=new THREE.Group();for(const s of[-1,1]){const b=new THREE.Group();b.rotation.y=s*.12;SCIS.add(b);mk(box(.09,.003,.008),STEEL,b,[.045,0,0]);mk(new THREE.TorusGeometry(m(.012),m(.003),6,14).rotateX(PI/2),Ms({color:0x2a7bd0,roughness:.4}),b,[-.015,0,s*.012])}
+SCIS.position.set(m(-.15),m(.874),m(.17));TROL.add(SCIS);
+// baskom rendam (hari ke-12) di atas bangku
+const BASIN=new THREE.Group();BASIN.position.set(0,m(.5),0);{const st=new THREE.Group();BASIN.userData.stool=st;mk(cyl(.2,.2,.03,24),Ms({color:0x8a9aa6,roughness:.4}),st,[0,.485,0]);for(let i=0;i<3;i++){const a=i*2.09;mk(cyl(.015,.015,.48,8),STEEL,st,[Math.cos(a)*.15,.24,Math.sin(a)*.15])}}mk(new THREE.CylinderGeometry(m(.2),m(.15),m(.12),32,1,true),Ms({color:0x5f9fd8,roughness:.4,side:THREE.DoubleSide}),BASIN,[0,.06,0]);mk(new THREE.CircleGeometry(m(.15),28).rotateX(-PI/2),Ms({color:0x5f9fd8,roughness:.4}),BASIN,[0,.002,0]);
+const BASW=LQ.body(m(.34),m(.08),0,{shape:'cyl',color:0xbfe2f4,opacity:.42});BASW.mesh.position.y=m(.004);BASIN.add(BASW.mesh);
+// kalender dinding (hari)
+const CAL=new THREE.Group();CAL.position.set(m(1.3),m(1.65),m(-2.47));ward.add(CAL);const CALT=dynTex(512,560);mk(box(.5,.55,.01),Ms({color:0xffffff,roughness:.6}),CAL,[0,0,0]);mk(new THREE.PlaneGeometry(m(.48),m(.52)),scrMat(CALT.t),CAL,[0,0,.006]);
+function drawCal(day){CALT.draw('d'+day,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#c8352d';x.fillRect(0,0,w,90);x.fillStyle='#fff';x.font='800 54px Inter,Arial';x.textAlign='center';x.fillText('HARI',w/2,66);
+ for(let i=0;i<14;i++){const cx=50+(i%5)*103,cy=150+(i/5|0)*130;x.fillStyle=i+1===day?'#c8352d':'#33414f';x.font='700 46px Inter,Arial';x.fillText(i+1,cx,cy+15);if(i+1<day){x.strokeStyle='#2fa05a';x.lineWidth=7;x.beginPath();x.moveTo(cx-25,cy-5);x.lineTo(cx-5,cy+18);x.lineTo(cx+28,cy-25);x.stroke()}}})}
+drawCal(1);
+COL.solid(TROL.children[0],null,'troli');
+/* ================= LAB NPDM UFC (Fortaleza): pemotongan kulit, rendaman antiseptik, gliserol, kemasan, kulkas 4 °C ================= */
+const lab=room(6.4,5.2,3,0xf1f3f5,tileTex('#dfe3e6','#cdd2d6',6),0xf7f8f9);
+{const l=new THREE.DirectionalLight(0xffffff,1.5);l.position.set(m(1.2),m(2.8),m(1.6));l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-m(3.5),right:m(3.5),top:m(3.5),bottom:-m(3.5),near:m(.2),far:m(7)});l.shadow.bias=-.0004;l.shadow.normalBias=.6;lab.add(l,l.target)}
+for(const x of[-1.5,1.5])mk(box(1.3,.04,.22),Ms({color:0xffffff,emissive:0xffffff,emissiveIntensity:.9}),lab,[x,2.98,-.6]).castShadow=false;
+const BENCH=new THREE.Group();BENCH.position.set(0,0,m(-2.2));lab.add(BENCH);
+mk(box(4.6,.04,.75,.008),STEEL,BENCH,[0,.9,0]);
+for(const x of[-2.2,-.75,.75,2.2]){mk(box(.05,.88,.05),DSTEEL,BENCH,[x,.44,-.3]);mk(box(.05,.88,.05),DSTEEL,BENCH,[x,.44,.3])}
+mk(box(4.5,.03,.7),DSTEEL,BENCH,[0,.15,0]);mk(box(4.6,.7,.02),Ms({color:0xe9ecee,roughness:.5}),BENCH,[0,1.3,-.38]).castShadow=false;
+// talenan + ikan + potongan kulit + penggaris
+const CUT=new THREE.Group();CUT.position.set(m(-1.5),m(.92),m(.05));BENCH.add(CUT);mk(box(.5,.02,.32,.006),Ms({color:0xf3f4f2,roughness:.6}),CUT,[0,.01,0]);
+const FISH1=makeTilapia(.34);FISH1.position.set(m(-.08),m(.06),m(-.06));FISH1.rotation.x=-PI/2;CUT.add(FISH1);
+const CPIECES=[];for(let i=0;i<2;i++){const p=mk(skinPiece(.1,.05),NILAM,CUT,[.12,.022+i*.0006,-.02+i*.07]);CPIECES.push(p)}
+const RULER=new THREE.Group();{const rt=ctex(512,48,(x,w,h)=>{x.fillStyle='#f2d34a';x.fillRect(0,0,w,h);x.fillStyle='#222';for(let i=0;i<=30;i++){const X=i*w/30;x.fillRect(X,0,2,i%5?14:24);if(i%5===0){x.font='bold 16px Arial';x.fillText(i,X+3,40)}}});mk(box(.3,.003,.03),Ms({map:rt,roughness:.5}),RULER,[0,0,0])}
+RULER.position.set(m(.08),m(.023),m(.1));CUT.add(RULER);
+// dua baki rendam antiseptik (klorheksidin 2%) + timer
+const BAKIS=[];for(let i=0;i<2;i++){const b=new THREE.Group();b.position.set(m(-.75+i*.42),m(.92),m(.05));BENCH.add(b);mk(box(.34,.012,.24,.004),Ms({color:0xe9eef2,roughness:.3}),b,[0,.006,0]);for(const s of[-1,1]){mk(box(.34,.06,.012),Ms({color:0xe9eef2,roughness:.3}),b,[0,.03,s*.114]);mk(box(.012,.06,.24),Ms({color:0xe9eef2,roughness:.3}),b,[s*.164,.03,0])}
+ const w=LQ.body(m(.31),m(.04),m(.21),{color:0xf3e3ec,opacity:.5});w.mesh.position.y=m(.012);b.add(w.mesh);const p=mk(skinPiece(.1,.05),NILAM,b,[0,.025,0]);BAKIS.push({b,p})}
+const TIMT=dynTex(256,96);const TIMER=new THREE.Group();TIMER.position.set(m(-.12),m(.92),m(.12));BENCH.add(TIMER);mk(box(.09,.06,.03,.008),Ms({color:0xf2f2f2,roughness:.4}),TIMER,[0,.03,0],[-.3,0,0]);mk(new THREE.PlaneGeometry(m(.07),m(.026)),scrMat(TIMT.t),TIMER,[0,.035,.0158],[-.3,0,0]);
+function drawTimer(sec){TIMT.draw(''+Math.floor(sec),(x,w,h)=>{x.fillStyle='#0d1a12';x.fillRect(0,0,w,h);x.fillStyle='#7dfcb0';x.font='bold 62px monospace';const s=Math.max(0,1800-sec);x.fillText(String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'),18,72)})}
+// tiga toples gliserol 50% / 75% / 99%
+const JARS=[];[['50%',.88],['75%',.8],['99%',.72]].forEach(([lb,op],i)=>{const j=new THREE.Group();j.position.set(m(.25+i*.2),m(.92),m(.02));BENCH.add(j);
+ const gl=mk(new THREE.CylinderGeometry(m(.07),m(.07),m(.16),28,1,true),Ms({color:0xeaf3f7,roughness:.04,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide}),j,[0,.08,0]);gl.castShadow=false;gl.renderOrder=3;
+ mk(new THREE.CircleGeometry(m(.07),28).rotateX(-PI/2),Ms({color:0xeaf3f7,roughness:.1,transparent:true,opacity:.4}),j,[0,.001,0]);
+ const lq=mk(cyl(.068,.068,.11,28),Ms({color:0xf7f2dc,roughness:.05,transparent:true,opacity:.35+.12*i,depthWrite:false}),j,[0,.057,0]);lq.renderOrder=2;
+ const p=mk(skinPiece(.1,.05),NILAM,j,[0,.06,0],[PI/2,0,0]);p.scale.set(.6,.6,.6);
+ const lt=ctex(128,64,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#1d3d6b';x.font='bold 40px Inter,Arial';x.textAlign='center';x.fillText(lb,w/2,46)});
+ mk(new THREE.CylinderGeometry(m(.0705),m(.0705),m(.04),28,1,true,-.6,1.2),Ms({map:lt,roughness:.6,side:THREE.DoubleSide}),j,[0,.13,0]);JARS.push({j,p,lq})});
+// penangas goyang 37 °C (water bath shaker)
+const SHK=new THREE.Group();SHK.position.set(m(1.35),m(.92),m(0));BENCH.add(SHK);mk(box(.5,.16,.38,.02),Ms({color:0xf2f3f4,roughness:.4}),SHK,[0,.08,0]);
+const SHKW=LQ.body(m(.44),m(.05),m(.32),{color:0xbfe2f4,opacity:.4});SHKW.mesh.position.y=m(.11);SHK.add(SHKW.mesh);
+const SHKD=dynTex(256,64);mk(new THREE.PlaneGeometry(m(.16),m(.04)),scrMat(SHKD.t),SHK,[0,.07,.191]);SHKD.draw('a',(x,w,h)=>{x.fillStyle='#0b1410';x.fillRect(0,0,w,h);x.fillStyle='#ff9a4a';x.font='bold 40px monospace';x.fillText('37°C 15rpm',8,46)});
+// amplop plastik ganda + kulkas 4 °C
+const ENVM=Ms({color:0xf6fbff,roughness:.15,transparent:true,opacity:.55,side:THREE.DoubleSide});
+function makeEnv(){const g=new THREE.Group();mk(box(.13,.004,.08,.002),ENVM,g,[0,.002,0]);mk(box(.12,.003,.07,.002),ENVM,g,[0,.0045,0]);const p=mk(skinPiece(.1,.05),NILAM,g,[0,.0035,0]);return g}
+const ENVS=[];for(let i=0;i<4;i++){const e=makeEnv();e.position.set(m(1.95+(i%2)*.16),m(.92+(i/2|0)*.008),m(.1-(i/2|0)*.02));e.rotation.y=(hash(i)-.5)*.2;BENCH.add(e);ENVS.push(e)}
+const FRIDGE=new THREE.Group();FRIDGE.position.set(m(2.7),0,m(-1.0));FRIDGE.rotation.y=-PI/2;lab.add(FRIDGE);
+mk(box(.7,1.8,.03),Ms({color:0xeef0f2,roughness:.35}),FRIDGE,[0,.9,-.315]);for(const s of[-1,1])mk(box(.03,1.8,.66),Ms({color:0xeef0f2,roughness:.35}),FRIDGE,[s*.335,.9,0]);mk(box(.7,.03,.66),Ms({color:0xeef0f2,roughness:.35}),FRIDGE,[0,1.785,0]);mk(box(.7,.05,.66),Ms({color:0xeef0f2,roughness:.35}),FRIDGE,[0,.025,0]);
+for(const y of[.45,.85,1.25])mk(box(.64,.012,.58),Ms({color:0xdfe8ee,roughness:.2,transparent:true,opacity:.6}),FRIDGE,[0,y,.0]);
+mk(box(.64,.02,.58),Ms({color:0xffffff,emissive:0xe8f4ff,emissiveIntensity:.5}),FRIDGE,[0,1.76,0]).castShadow=false;
+const FDOOR=new THREE.Group();FDOOR.position.set(m(.35),0,m(.33));FRIDGE.add(FDOOR);mk(box(.7,1.78,.05,.02),Ms({color:0xeef0f2,roughness:.35}),FDOOR,[-.35,.9,.025]);mk(box(.02,.4,.03),STEEL,FDOOR,[-.64,1.1,.06]);
+FDOOR.rotation.y=-1.9;
+{const fl=new THREE.PointLight(0xe8f4ff,1.4,m(1.6));fl.position.set(0,m(1.3),m(.1));FRIDGE.add(fl)}
+const FDISP=dynTex(256,96);mk(new THREE.PlaneGeometry(m(.12),m(.045)),scrMat(FDISP.t),FRIDGE,[0,1.6,-.299]);FDISP.draw('4',(x,w,h)=>{x.fillStyle='#0b1410';x.fillRect(0,0,w,h);x.fillStyle='#7ad7ff';x.font='bold 64px monospace';x.fillText('4.0°C',16,72)});
+const FENVS=[];for(let i=0;i<6;i++){const e=makeEnv();e.position.set(m(-.2+(i%3)*.18),m(.86+.006*(i/3|0)),m(-.05+(i/3|0)*.04));FRIDGE.add(e);FENVS.push(e)}
+const HELD=makeEnv();
+// papan (poster) potret di dinding
+const BRD=new THREE.Group();BRD.position.set(m(-1.3),m(1.88),m(-2.54));lab.add(BRD);
+const BT=dynTex(720,960);mk(box(.9,1.18,.03,.01),Ms({color:0xd0d4d8,roughness:.5}),BRD,[0,0,0]);mk(new THREE.PlaneGeometry(m(.84),m(1.12)),scrMat(BT.t),BRD,[0,0,.017]);
+function drawBoard(mode,p=1){BT.draw(mode+Math.round(p*40),(x,w,h)=>{x.fillStyle='#fbfbf8';x.fillRect(0,0,w,h);x.textAlign='center';x.fillStyle='#1d2b3a';x.font='800 54px Inter,Arial';
+ if(mode==='bank'){x.fillText('Kulit donor manusia',w/2,86);x.font='600 36px Inter,Arial';x.fillStyle='#55606b';x.fillText('di Brasil',w/2,136);
+  const H=560,y0=860;x.fillStyle='#d5dbe1';x.fillRect(150,y0-H,170,H);x.fillStyle='#c8352d';const f=cl(p*1.3,0,1);x.fillRect(400,y0-H*.01*f-2,170,H*.01*f+2);
+  x.fillStyle='#1d2b3a';x.font='700 34px Inter,Arial';x.fillText('dibutuhkan',235,y0+50);x.fillText('tersedia',485,y0+50);x.fillStyle='#c8352d';x.font='800 86px Inter,Arial';x.fillText('1%',485,y0-90)}
+ if(mode==='sifat'){x.fillText('Kulit nila',w/2,86);const rows=[['kaya kolagen','#2f7fd4'],['lembap','#2fa0c8'],['kuat ditarik','#2fa05a']];
+  rows.forEach(([t,c],i)=>{const y=230+i*240,a=cl(p*3-i,0,1);x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(140,y,72,0,7);x.fill();x.fillStyle='#fff';x.lineWidth=8;x.strokeStyle='#fff';
+   if(i===0){for(let k=0;k<3;k++){x.beginPath();for(let s=0;s<=20;s++){const xx=100+s*4,yy=y+Math.sin(s*.6+k*2.1)*22;s?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke()}}
+   if(i===1){x.beginPath();x.moveTo(140,y-45);x.quadraticCurveTo(185,y+10,140,y+40);x.quadraticCurveTo(95,y+10,140,y-45);x.fill()}
+   if(i===2){x.beginPath();x.moveTo(90,y);x.lineTo(190,y);x.moveTo(90,y);x.lineTo(110,y-18);x.moveTo(90,y);x.lineTo(110,y+18);x.moveTo(190,y);x.lineTo(170,y-18);x.moveTo(190,y);x.lineTo(170,y+18);x.stroke()}
+   x.fillStyle='#1d2b3a';x.textAlign='left';x.font='800 52px Inter,Arial';x.fillText(t,250,y+18);x.textAlign='center';x.globalAlpha=1})}
+ if(mode==='ganti'){x.fillText('Uji coba Fortaleza',w/2,86);x.font='600 36px Inter,Arial';x.fillStyle='#55606b';x.fillText('pasien kulit nila',w/2,136);const a0=-PI/2,f=.6*cl(p*1.4,0,1),cx=w/2,cy=450;
+  x.fillStyle='#d5dbe1';x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,230,0,7);x.fill();x.fillStyle='#2fa05a';x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,230,a0,a0+f*PI*2);x.closePath();x.fill();
+  x.fillStyle='#1d2b3a';x.font='800 120px Inter,Arial';x.fillText('60%',w/2,810);x.font='600 38px Inter,Arial';x.fillStyle='#55606b';x.fillText('tanpa ganti balutan',w/2,870)}
+ if(mode==='hari'){x.fillText('Lama sembuh',w/2,86);x.font='600 34px Inter,Arial';x.fillStyle='#55606b';x.fillText('rata-rata (hari)',w/2,136);const f=cl(p*1.3,0,1);
+  [['kulit nila',9.6,'#2fa05a'],['pembalut perak',10.7,'#8a96a3']].forEach(([t,v,c],i)=>{const y=330+i*260;x.fillStyle=c;x.fillRect(80,y,520*v/12*f,110);x.fillStyle='#1d2b3a';x.textAlign='left';x.font='700 40px Inter,Arial';x.fillText(t,80,y-20);x.font='800 56px Inter,Arial';x.fillText(f>.95?(''+v).replace('.',','):'',100+520*v/12*f-150,y+75);x.textAlign='center'})}
+ if(mode==='idle'){x.fillText('Kulit nila steril',w/2,90);x.font='600 34px Inter,Arial';x.fillStyle='#55606b';x.fillText('NPDM · UFC · Fortaleza',w/2,150)}})}
+drawBoard('idle');
+COL.solid(BENCH.children[0],null,'meja lab');COL.item(FISH1,[-m(.12),0,0],[m(.12),0,0],m(.03),'ikan nila');
+
+/* ================= TAMBAK: keramba jaring apung di waduk ================= */
+const farm=outdoor('#7fb5e6','#d4e6f2',60,900);AS.sun(farm,[-60,90,40],40,2.4);
+const LAKE=mk(new THREE.PlaneGeometry(m(2000),m(2000)).rotateX(-PI/2),Ms({color:0x2f5d5a,roughness:.18,metalness:.35}),farm,[0,0,0]);LAKE.receiveShadow=true;
+const ripT=ctex(256,256,(x,w,h)=>{x.fillStyle='#2f5d5a';x.fillRect(0,0,w,h);for(let i=0;i<500;i++){x.strokeStyle=`rgba(200,230,230,${.04+hash(i)*.08})`;x.lineWidth=1;x.beginPath();const X=hash(i+.1)*w,Y=hash(i+.2)*h;x.moveTo(X,Y);x.lineTo(X+10+hash(i+.3)*20,Y);x.stroke()}});ripT.wrapS=ripT.wrapT=THREE.RepeatWrapping;ripT.repeat.set(300,300);LAKE.material.map=ripT;LAKE.material.color.set(0xffffff);
+mk(new THREE.PlaneGeometry(m(2000),m(60)).rotateX(-PI/2),Ms({color:0x8a8f5a,roughness:.9}),farm,[0,.3,-420]).castShadow=false;/* tepi waduk */
+for(let i=0;i<14;i++)mk(new THREE.SphereGeometry(m(20+hash(i)*25),12,8),Ms({color:0x6f8a4e,roughness:.95}),farm,[-500+i*80,0,-440],null,[1.6,.35,1]);
+const NETM=Ms({color:0x2b3233,roughness:.8,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false});
+const netT=ctex(128,128,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='rgba(30,36,38,1)';x.lineWidth=2;for(let i=0;i<=w;i+=10){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}});netT.wrapS=netT.wrapT=THREE.RepeatWrapping;netT.repeat.set(8,4);NETM.map=netT;NETM.alphaTest=.2;
+const CAGES=[];function makeCage(){const g=new THREE.Group();const S=3;const FM=Ms({color:0x3a3d40,roughness:.6});
+ for(const s of[-1,1]){mk(cyl(.06,.06,S,12).rotateZ(PI/2),FM,g,[0,.05,s*S/2]);mk(cyl(.06,.06,S,12).rotateX(PI/2),FM,g,[s*S/2,.05,0])}
+ for(const [x,z] of[[-1,-1],[1,-1],[-1,1],[1,1]])mk(cyl(.18,.18,.3,14),Ms({color:0x2f6fb0,roughness:.5}),g,[x*S/2,0,z*S/2]);/* pelampung drum */
+ for(const s of[-1,1]){mk(new THREE.PlaneGeometry(m(S),m(1.2)),NETM,g,[0,.55,s*S/2]);mk(new THREE.PlaneGeometry(m(S),m(1.2)),NETM,g,[s*S/2,.55,0],[0,PI/2,0])}
+ return g}
+for(let i=0;i<6;i++){const c=makeCage();c.position.set(m(-4.5+(i%3)*3.6),0,m(-3-(i/3|0)*3.6));farm.add(c);CAGES.push(c)}
+const BOAT=new THREE.Group();BOAT.position.set(m(2.6),0,m(1.2));BOAT.rotation.y=.4;farm.add(BOAT);mk(box(3.2,.35,1.1,.12),Ms({color:0xe9e4d8,roughness:.6}),BOAT,[0,.12,0]);mk(box(3.0,.1,.9,.05),Ms({color:0x6a5a42,roughness:.8}),BOAT,[0,.3,0]);
+const FISHES=[];for(let i=0;i<9;i++){const f=makeTilapia(.3+hash(i)*.06);farm.add(f);FISHES.push(f)}
+function fishSwim(t,cage=CAGES[1]){cage.updateMatrixWorld(true);FISHES.forEach((f,i)=>{const ph=(t*.55+hash(i+.3))%1;const jump=i<2;const a=hash(i)*7+t*.4;const cx=cage.position.x/U,cz=cage.position.z/U;
+ if(jump){const k=(t*.45+i*.5)%1.6;const y=k<1?Math.sin(k*PI)*.5-.05:-.4;f.position.set(m(cx-.6+i*1.1+k*.6),m(y),m(cz+.3*i));f.rotation.set(0,0,lerp(.8,-.8,cl(k,0,1)));f.visible=k<1}
+ else{f.visible=true;f.position.set(m(cx+Math.cos(a)*1.1),m(-.12-hash(i+.5)*.2),m(cz+Math.sin(a)*1.1));f.rotation.set(0,-a-PI/2,0)}})}
+COL.solid(BOAT.children[0],null,'perahu');
+
+/* ================= IRADIATOR GAMA (São Paulo): ruang beton, sumber Co-60 di kolam (cahaya biru Cherenkov) ================= */
+const irr=room(7,6,4,0xb9b6ae,tileTex('#9e9a92','#8d8981',5),0xa9a59d);
+{const l=new THREE.DirectionalLight(0xffffff,1.1);l.position.set(m(1),m(3.6),m(1.5));l.castShadow=true;l.shadow.mapSize.set(1024,1024);Object.assign(l.shadow.camera,{left:-m(3.5),right:m(3.5),top:m(3.5),bottom:-m(3.5),near:m(.2),far:m(8)});irr.add(l,l.target)}
+const POOL=new THREE.Group();POOL.position.x=m(.75);irr.add(POOL);mk(box(1.6,.06,1.6),Ms({color:0x7d7a73,roughness:.8}),POOL,[0,.03,0]).castShadow=false;
+mk(new THREE.PlaneGeometry(m(1.3),m(1.3)).rotateX(-PI/2),Ms({color:0x1d6fd8,emissive:0x2a7dff,emissiveIntensity:.9,roughness:.1}),POOL,[0,.065,0]).castShadow=false;/* kolam: biru Cherenkov */
+const SRC=new THREE.Group();irr.add(SRC);SRC.position.x=m(.75);for(let i=0;i<6;i++)mk(cyl(.012,.012,1.0,8),Ms({color:0xbfd6ff,emissive:0x5aa0ff,emissiveIntensity:.8,roughness:.2,metalness:.6}),SRC,[-.15+i*.06,.5,0]);mk(box(.42,1.06,.05),MET({color:0x9aa2aa,roughness:.4,metalness:.8}),SRC,[0,.5,-.04]);
+const BLUEL=new THREE.PointLight(0x5aa0ff,0,m(4));BLUEL.position.set(m(.75),m(.6),m(.3));irr.add(BLUEL);
+const CONV=new THREE.Group();irr.add(CONV);const TOTES=[];for(let i=0;i<6;i++){const t_=new THREE.Group();mk(box(.5,.45,.5,.02),MET({color:0xb9c0c6,roughness:.4,metalness:.7}),t_,[0,.225,0]);
+ const lt=ctex(128,128,(x,w,h)=>{x.fillStyle='#f6d23c';x.fillRect(0,0,w,h);x.fillStyle='#111';x.beginPath();x.arc(64,64,12,0,7);x.fill();for(let k=0;k<3;k++){x.beginPath();x.moveTo(64,64);x.arc(64,64,48,k*2.094-.52,k*2.094+.52);x.closePath();x.fill()}x.fillStyle='#f6d23c';x.beginPath();x.arc(64,64,17,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(64,64,11,0,7);x.fill()});
+ mk(new THREE.PlaneGeometry(m(.22),m(.22)),Ms({map:lt,roughness:.6}),t_,[0,.25,.252]);CONV.add(t_);TOTES.push(t_)}
+mk(box(.1,.6,5),MET({color:0x6a7178,roughness:.5,metalness:.6}),CONV,[-.85,.3,0]);mk(box(.1,.6,5),MET({color:0x6a7178,roughness:.5,metalness:.6}),CONV,[-.25,.3,0]);for(let i=0;i<20;i++)mk(cyl(.03,.03,.6,10).rotateZ(PI/2),STEEL,CONV,[-.55,.6,-2.4+i*.25]);
+CONV.position.set(m(.0),0,m(0));
+const WALLSIGN=new THREE.Group();WALLSIGN.position.set(m(-1.5),m(2.2),m(-2.98));irr.add(WALLSIGN);{const lt=ctex(256,256,(x,w,h)=>{x.fillStyle='#f6d23c';x.fillRect(0,0,w,h);x.fillStyle='#111';x.beginPath();x.arc(128,110,22,0,7);x.fill();for(let k=0;k<3;k++){x.beginPath();x.moveTo(128,110);x.arc(128,110,88,k*2.094-.52,k*2.094+.52);x.closePath();x.fill()}x.fillStyle='#f6d23c';x.beginPath();x.arc(128,110,30,0,7);x.fill();x.fillStyle='#111';x.beginPath();x.arc(128,110,20,0,7);x.fill();x.font='bold 40px Arial';x.textAlign='center';x.fillText('Co-60',128,240)});mk(new THREE.PlaneGeometry(m(.6),m(.6)),Ms({map:lt,roughness:.6}),WALLSIGN,[0,0,0])}
+function irrSet(t,src,move){SRC.position.x=m(.75);SRC.position.y=m(lerp(-1.1,0,src));SRC.visible=src>.02;BLUEL.intensity=src*2.2;TOTES.forEach((b,i)=>{const z=((-2.2+i*.8+(move?t*.18:0))%4.8+4.8)%4.8-2.4;b.position.set(m(-.55),m(.63),m(z))})}
+COL.solid(TOTES[0].children[0],null,'tote');
+/* ================= SET aktif ================= */
+const SETS={home,ward,lab,farm,irr};
+const GR={home:()=>0,ward:()=>0,lab:()=>0,farm:()=>-1e9,irr:()=>0};
+const CAST={ayah:A,orang:C.orang,kakak:C.kakak};
+function useSet(name,who){const s=SETS[name];for(const [k,c] of Object.entries(CAST)){if(who.includes(k)){if(c.root.parent!==s)s.add(c.root)}else if(c.root.parent)c.root.parent.remove(c.root)}return s}
+const P=(a,b,c,d,e,f,fov=40)=>[Cm(a,b,c),Cm(d,e,f),fov];
+const KK=C.kakak;armKit(KK);
+function armFwd(c,shx,elx=-1.45){const ar=c.arms.find(q=>q.sd===1);ar.sh.rotation.set(shx,0,-.08);ar.el.rotation.set(elx,0,0);c.root.updateMatrixWorld(true);return ar}
+const kAt=(x,z,ry)=>{KK.root.position.set(m(x),0,m(z));KK.root.rotation.y=ry};
+const aAt=(x,z,ry)=>{A.root.position.set(m(x),0,m(z));A.root.rotation.y=ry};
+const oAt=(x,z,ry)=>{C.orang.root.position.set(m(x),0,m(z));C.orang.root.rotation.y=ry};
+const armC=()=>{KK.root.updateMatrixWorld(true);return KK.userData.armKit.G.getWorldPosition(V(0,0,0))};
+/* pasien anak di ruang rawat: berdiri menghadap troli, lengan kanan diulurkan */
+function patient(u,mood='normal',o={}){kAt(.15,.3,PI);KK.act('show',u,mood);armFwd(KK,-1.25,-.25);KK.gaze=armC();/* tatapan dulu, lalu pose ulang (tanpa jeda frame) */KK.act('show',u,mood);armFwd(KK,-1.25,-.25);armLayers(KK,o)}
+function nurse(u,act='crouch'){oAt(.6,-.12,-PI/2-.3);C.orang.gaze=armC();C.orang.act(act,u)}
+const camA=(u=0)=>{const c=armC();return [c.clone().add(Cm(-.4+u*.01,.24,-.2)),c.clone().add(Cm(.02,-.01,0)),40]};/* pembuka = penutup: lengan berbalut kulit nila */
+// sampul: ikan nila + potongan kulit nila (tanpa latar)
+const cov=new THREE.Scene();cov.add(new THREE.HemisphereLight(0xffffff,0x8a8070,1.5));{const l=new THREE.DirectionalLight(0xffffff,2.2);l.position.set(m(1),m(2),m(1.5));cov.add(l)}
+const CVF=makeTilapia(.36);{const FO=FINM.clone();FO.transparent=false;FO.opacity=1;FO.depthWrite=true;CVF.traverse(o=>{if(o.isMesh&&o.material===FINM)o.material=FO})}/* sampul: sirip opak (cover.py membuang piksel transparan) */CVF.rotation.set(0,-.25,.06);CVF.position.set(m(.05),m(.1),0);cov.add(CVF);
+const CVS=new THREE.Group();const cvp=mk(skinPiece(.1,.05),NILAM,CVS,[0,0,0]);cvp.material=NILAM.clone();cvp.material.transparent=false;cvp.material.opacity=1;CVS.scale.setScalar(1.4);CVS.rotation.set(.9,.25,0);CVS.position.set(m(.02),m(-.1),m(.06));cov.add(CVS);
+function coverPose(){camA();cam.position.set(m(0),m(.12),m(1.05));cam.fov=36;cam.near=m(.05);cam.far=m(20);cam.updateProjectionMatrix();cam.lookAt(m(.02),m(.0),0)}
+const SH=[];const S=(i,f,o)=>SH.push(Object.assign({i,f},o));
+let NOW=0;
+function reset(t){NOW=t;A.hold(1,null);C.orang.hold(1,null);KK.hold(1,null);drawBoard('idle');irrSet(t,0,false);drawCal(1);drawTimer(0);
+ FDOOR.rotation.y=-2.6;if(BASIN.parent)BASIN.parent.remove(BASIN);if(BASIN.userData.stool.parent)BASIN.userData.stool.parent.remove(BASIN.userData.stool);armLayers(KK,{})}
+// K1 hook: lengan anak berbalut kulit ikan nila
+S(0,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(2+u,'normal',{burn:1,nila:1});nurse(2+u)},cam:(u)=>camA(u),fx:(u)=>{FX.label('Kulit ikan nila',armC().add(Cm(0,.04,0)),u-.9,150,-120)}});
+S(0,.52,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'happy',{burn:1,nila:1});nurse(u)},cam:(u)=>P(-1.2,1.35,1.9-u*.05,.25,.72,-.1,42)});
+// K2 di rumah: salep + kasa
+S(1,0,{set:'home',who:['kakak','ayah'],st:(u,T,t)=>{reset(t);kAt(-.2,.62,PI);KK.act('show',u,'worried');armFwd(KK,-1.25,-.25);KK.gaze=armC();KK.act('show',u,'worried');armFwd(KK,-1.25,-.25);armLayers(KK,{burn:1,salep:u>1.0});
+ aAt(-.95,.42,PI/2);A.gaze=armC();A.act('crouch',u);A.hold(1,SALEP);A.aim(1,V(0,1,0),armC().sub(gw(SALEP,0,0,0)).normalize().negate())},cam:(u)=>P(.42-u*.03,1.2,-.8,-.62,.7,.5,44),
+ fx:(u)=>{FX.label('Luka bakar',armC(),u-.3,150,-120);FX.label('Salep',gw(SALEP,0,.1,0),u-1.2,-150,-120)}});
+S(1,.5,{set:'home',who:['kakak','ayah'],st:(u,T,t)=>{reset(t);kAt(-.2,.62,PI);KK.act('show',u,'worried');armFwd(KK,-1.25,-.25);KK.gaze=armC();KK.act('show',u,'worried');armFwd(KK,-1.25,-.25);armLayers(KK,{burn:1,salep:1,gauze:cl(u/(T*.8),0,1)});
+ aAt(-.95,.42,PI/2);A.gaze=armC();A.act('crouch',u)},cam:(u)=>{const c=armC();return [c.clone().add(Cm(-.34,.22,-.18+u*.02)),c,40]},fx:(u)=>{FX.label('Kasa',armC().add(Cm(0,.03,0)),u-.4,150,-120)}});
+// K3 ganti kasa tiap hari: sakit
+S(2,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'worried',{burn:1,salep:1,gauze:1,band:1-cl(u/(T*.9),0,1)});nurse(u)},cam:(u)=>P(-1.1,1.3,1.6-u*.04,.25,.72,-.1,42),fx:(u)=>{FX.label('Kasa dibuka',armC().add(Cm(0,.04,0)),u-.3,150,-120)}});
+S(2,.5,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'worried',{burn:1,salep:1,gauze:1-cl(u/(T*.9),0,1)});KK.act('shock',u,'worried');nurse(u);drawCal(1+Math.floor(u*1.6))},cam:(u)=>P(-.45,1.0,-.9+u*.02,.15,.72,.3,40),
+ fx:(u)=>{FX.chip('SAKIT TIAP GANTI',KK.H.head.localToWorld(V(0,m(.22),0)),u-.5,'bad');FX.emote('sweat',KK.H.head.localToWorld(V(KK.H.R*1.2,KK.H.R*.8,0)),u-.3)}});
+// K4 bank kulit 1%
+S(3,0,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('bank',cl((t-ST[3])/(DUR[3]*.8),0,1))},cam:(u)=>P(-1.3,1.86,1.06-u*.05,-1.3,1.78,-2.54,40)});
+S(3,.5,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('bank',cl((t-ST[3])/(DUR[3]*.8),0,1))},cam:(u)=>P(-1.12+u*.03,1.66,-1.1,-1.22,1.6,-2.54,40),fx:(u)=>{FX.rewind(u-.4,1)}});
+// K5 tambak nila
+S(4,0,{set:'farm',st:(u,T,t)=>{reset(t);fishSwim(t)},cam:(u)=>P(4+u*.1,3.2,6,-1,0,-4.5,44),fx:(u)=>{FX.label('Keramba nila',gw(CAGES[1],0,.6,0),u-.4,150,-130)}});
+S(4,.5,{set:'farm',st:(u,T,t)=>{reset(t);fishSwim(t)},cam:(u)=>{const c=CAGES[1].position.clone();return [c.clone().add(Cm(1.2,.9,2.1-u*.05)),c.clone().add(Cm(-.2,.15,0)),42]},fx:(u)=>{FX.label('Ikan nila',gw(FISHES[0],0,.05,0),u-.3,-150,-130);FX.boom('BYUR!',gw(CAGES[1],0,.8,0),u-.8,'#3c6bff',1.0,100)}});
+// K6 sifat kulit nila
+S(5,0,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('sifat',cl((t-ST[5])/(DUR[5]*.75),0,1))},cam:(u)=>P(-1.3,1.86,1.06-u*.05,-1.3,1.78,-2.54,40)});
+S(5,.5,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('sifat',cl((t-ST[5])/(DUR[5]*.75),0,1))},cam:(u)=>P(-1.2+u*.03,1.74,-.75,-1.3,1.7,-2.54,40)});
+// K7 kulit dilepas, dibersihkan, dipotong 10×5 cm
+S(6,0,{set:'lab',st:(u,T,t)=>{reset(t)},cam:(u)=>P(-1.4-u*.02,1.32,-1.72,-1.5,.95,-2.15,40),fx:(u)=>{FX.label('Ikan nila',gw(FISH1,0,.03,0),u-.3,-150,-120);FX.label('Kulit nila',gw(CPIECES[0],0,.01,0),u-1.2,150,-120)}});
+S(6,.5,{set:'lab',st:(u,T,t)=>{reset(t)},cam:(u)=>P(-1.3,1.14,-1.95,-1.36,.93,-2.12,38),fx:(u)=>{FX.label('10 × 5 cm',gw(CPIECES[1],0,.01,0),u-.3,150,-110)}});
+// K8 klorheksidin 2 × 30 menit
+S(7,0,{set:'lab',st:(u,T,t)=>{reset(t);drawTimer(cl(u/T,0,1)*1799)},cam:(u)=>P(-.55+u*.02,1.35,-1.55,-.55,.95,-2.15,40),fx:(u)=>{FX.label('Antiseptik',gw(BAKIS[0].b,0,.04,0),u-.3,-150,-120);FX.label('Timer',gw(TIMER,0,.05,0),u-1,150,-110)}});
+// K9 gliserol 50→75→99 %
+S(8,0,{set:'lab',st:(u,T,t)=>{reset(t)},cam:(u)=>P(.42-u*.02,1.15,-1.6,.45,.98,-2.18,40),fx:(u)=>{FX.label('Gliserol',gw(JARS[2].j,0,.17,0),u-.3,150,-120)}});
+S(8,.5,{set:'lab',st:(u,T,t)=>{reset(t)},cam:(u)=>P(1.35,1.2,-1.5+u*.02,1.35,.9,-2.2,40),fx:(u)=>{FX.label('Penangas 37 °C',gw(SHK,0,.12,0),u-.3,-150,-120)}});
+// K10 radiasi gama (São Paulo)
+S(9,0,{set:'irr',st:(u,T,t)=>{reset(t);irrSet(t,0,true)},cam:(u)=>P(1.8,1.7,2.5-u*.05,-.4,.7,0,44),fx:(u)=>{FX.label('Kemasan kulit nila',gw(TOTES[2],0,.46,0),u-.3,-150,-120)}});
+S(9,.5,{set:'irr',st:(u,T,t)=>{reset(t);irrSet(t,cl(u/(T*.5),0,1),true)},cam:(u)=>P(2.1,1.5,1.9-u*.03,.6,.6,0,42),fx:(u)=>{FX.label('Sumber Co-60',gw(SRC,0,.8,0),u-.6,150,-120);FX.chip('VIRUS MATI',Cm(0,1.6,0),u-1.4,'good')}});
+// K11 dikemas plastik ganda, kulkas 4 °C
+S(10,0,{set:'lab',st:(u,T,t)=>{reset(t)},cam:(u)=>P(2.05,1.2,-1.65-u*.02,2.04,.93,-2.12,38),fx:(u)=>{FX.label('Plastik ganda',gw(ENVS[0],0,.01,0),u-.3,-150,-120)}});
+S(10,.5,{set:'lab',st:(u,T,t)=>{reset(t);FDOOR.rotation.y=-2.6},cam:(u)=>P(.55+u*.03,1.15,-.85,2.7,.98,-1.0,40),fx:(u)=>{FX.label('Kulkas 4 °C',gw(FRIDGE,0,1.6,-.3),u-.3,-150,-120)}});
+// K12 dibilas, dipotong, ditempel
+S(11,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'normal',{burn:1});nurse(u)},cam:(u)=>P(-.2+u*.02,1.3,-.15,.35,.9,-.6,40),fx:(u)=>{FX.label('Salin steril',gw(BOWL,0,.05,0),u-.3,150,-120);FX.label('Gunting',gw(SCIS,0,0,0),u-1,-150,110)}});
+S(11,.5,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'normal',{burn:1,nila:u>T*.3});nurse(u)},cam:(u)=>camA(u),fx:(u)=>{FX.label('Ditempel langsung',armC().add(Cm(0,.04,0)),u-.6,150,-120)}});
+// K13 kasa + perban
+S(12,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);const k=cl(u/(T*.85),0,1);patient(u,'normal',{burn:1,nila:1,gauze:cl(k*2,0,1),band:cl(k*2-1,0,1)});nurse(u)},cam:(u)=>camA(u),fx:(u)=>{FX.label('Perban',armC().add(Cm(0,.045,0)),u-1.2,150,-120)}});
+// K14 tidak diganti tiap hari
+S(13,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'happy',{burn:1,nila:1,gauze:1,band:1});oAt(1.6,-.9,-PI/2);C.orang.act('idle',u);drawCal(1+Math.floor(cl(u/T,0,1)*6))},cam:(u)=>P(-.7,1.2,2.0-u*.04,.55,.62,-1.3,44),
+ fx:(u)=>{FX.label('Kalender',gw(CAL,0,.3,0),u-.3,-150,110)}});
+S(13,.5,{set:'ward',who:['kakak'],st:(u,T,t)=>{reset(t);patient(u,'happy',{burn:1,nila:1,gauze:1,band:1});drawCal(7+Math.floor(cl(u/T,0,1)*4))},cam:(u)=>P(-.45,1.0,-.9+u*.02,.15,.72,.3,40),fx:(u)=>{FX.chip('NGGAK DIGANTI',KK.H.head.localToWorld(V(0,m(.24),0)),u-.4,'good');FX.emote('love',KK.H.head.localToWorld(V(KK.H.R*1.2,KK.H.R*.8,0)),u-.5)}});
+// K15 hari ke-12: kering, mengelupas
+S(14,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);drawCal(12);patient(u,'normal',{burn:1,nila:1,gauze:1-cl(u/(T*.8),0,1)});nurse(u)},cam:(u)=>P(-.7,1.2,2.0-u*.04,.55,.62,-1.3,44),fx:(u)=>{FX.label('Hari ke-12',gw(CAL,0,.0,0),u-.3,-150,110)}});
+S(14,.5,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);drawCal(12);patient(u,'normal',{burn:1,dry:1,peel:cl(u/T,0,1)});nurse(u)},cam:(u)=>camA(u),fx:(u)=>{FX.label('Kering & mengeras',armC().add(Cm(0,.04,0)),u-.3,150,-120)}});
+// K16 direndam: lepas, kulit baru
+S(15,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'normal',{heal:u>T*.7,dry:u<=T*.7,peel:1});const c=armC();BASIN.position.set(c.x,m(.5),c.z);BASIN.userData.stool.position.set(c.x,0,c.z);ward.add(BASIN,BASIN.userData.stool);nurse(u)},cam:(u)=>camA(u),fx:(u)=>{FX.label('Direndam air',gw(BASIN,0,.1,0),u-.3,-150,110)}});
+S(15,.5,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'happy',{heal:1});nurse(u)},cam:(u)=>camA(u),fx:(u)=>{FX.label('Kulit baru',armC().add(Cm(0,.035,0)),u-.3,150,-120);}});
+// K17 60% tanpa ganti
+S(16,0,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('ganti',cl((t-ST[16])/(DUR[16]*.7),0,1))},cam:(u)=>P(-1.3,1.86,1.06-u*.05,-1.3,1.78,-2.54,40)});
+S(16,.5,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('ganti',cl((t-ST[16])/(DUR[16]*.7),0,1))},cam:(u)=>P(-1.2+u*.03,1.74,-.75,-1.3,1.7,-2.54,40)});
+// K18 ±10 hari vs pembalut perak
+S(17,0,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('hari',cl((t-ST[17])/(DUR[17]*.7),0,1))},cam:(u)=>P(-1.3,1.86,1.06-u*.05,-1.3,1.78,-2.54,40)});
+S(17,.5,{set:'lab',st:(u,T,t)=>{reset(t);drawBoard('hari',cl((t-ST[17])/(DUR[17]*.7),0,1))},cam:(u)=>P(-1.2+u*.03,1.74,-.75,-1.3,1.7,-2.54,40)});
+// K19 pola ikan masih kelihatan
+S(18,0,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'happy',{burn:1,nila:1});nurse(u)},cam:(u)=>{const c=armC();return [c.clone().add(Cm(-.16,.12,-.08+u*.01)),c,36]},fx:(u)=>{FX.label('Pola sisik',armC().add(Cm(0,.035,0)),u-.3,150,-120)}});
+S(18,.5,{set:'ward',who:['kakak','orang'],st:(u,T,t)=>{reset(t);patient(u,'happy',{burn:1,nila:1});nurse(u,'idle')},cam:(u)=>P(-.45,1.0,-.9+u*.02,.15,.72,.3,40)});
+// K20 Selamat
+S(19,0,{set:'ward',who:['kakak','ayah'],st:(u,T,t)=>{reset(t);patient(u,'happy',{heal:1});aAt(-.45,.55,PI*.8);A.act('celebrate',u,'happy')},cam:(u,T)=>{const k=e3(cl((u-T*.55)/(T*.45),0,1));return [Cm(lerp(-1.1,-.9,k),lerp(1.3,1.3,k),lerp(-1.3,-1.9,k)),Cm(lerp(-.4,-.2,k),lerp(1.1,1.05,k),lerp(.45,.4,k)),40]},
+ fx:(u)=>{FX.confetti(u);FX.boom('SELAMAT!',A.H.head.localToWorld(V(0,0,0)).add(Cm(.25,.3,0)),u-.2,'#3c6bff',1.5,110);FX.emote('love',A.H.head.localToWorld(V(-A.H.R*1.3,A.H.R*.8,0)),u-.6)}});
+// K21 loop
+S(20,0,{set:'ward',who:['kakak','orang'],loop:1,st:(u,T,t)=>{reset(t);patient(2+u,'normal',{burn:1,nila:1});nurse(2+u)},cam:(u)=>camA(u)});
+/* ================= render(t) ================= */
+SH.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SH.forEach((s,k)=>{s.t1=k<SH.length-1?SH[k+1].t0:TOTAL});
+const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
+function render(t){t=cl(t,0,TOTAL-1e-3);
+ let k=SH.findIndex(s=>t>=s.t0&&t<s.t1);if(k<0)k=SH.length-1;const sh=SH[k],T=sh.t1-sh.t0;let u=t-sh.t0;if(sh.loop)u=.4-(T-u);
+ const who=sh.who||[];const sc=useSet(sh.set,who);A.gaze=null;C.orang.gaze=null;C.kakak.gaze=null;
+ if(who.includes('ayah'))A.gaze=sh.cam(u,T)[0].clone();/* tatapan diatur SEBELUM act() — tanpa jeda satu frame */
+ if(sh.st)sh.st(u,T,t);
+ let [pos,tg,fov]=sh.cam(u,T);cam.position.copy(pos);cam.fov=fov||40;cam.near=m(.002);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);
+ LQ.update(t);
+ if(window.__cover){coverPose();R.setClearColor(0,0);R.render(cov,cam);FX.begin();FX.end();return}
+ R.render(sc,cam);
+ FX.begin();
+ checkCast(THREE,C,sc,GR[sh.set],{U,t,shot:k});
+ COL.check(sc,cam,{t,shot:k,ground:GR[sh.set]});
+ for(const c of[A,C.orang,C.kakak]){if(c.root.parent!==sc)continue;const hv=c.H.head.localToWorld(V(0,0,0)).sub(cam.position);if(hv.dot(cam.getWorldDirection(V(0,0,0)))<m(.15))continue;
+  const tp=[];for(const x_ of[-8,8])for(const y_ of[2,21])for(const z_ of[-5,5])tp.push(c.torso.localToWorld(V(x_,y_,z_)));FX.avoidPts(tp,6);
+  const hc=c.H.head.localToWorld(V(0,0,0)),Rw=c.H.head.localToWorld(V(c.H.R,0,0)).distanceTo(hc),cr=V(1,0,0).applyQuaternion(cam.quaternion),cu=V(0,1,0).applyQuaternion(cam.quaternion);
+  FX.avoidPts([hc.clone().addScaledVector(cr,-1.2*Rw),hc.clone().addScaledVector(cr,1.2*Rw),hc.clone().addScaledVector(cu,1.45*Rw),hc.clone().addScaledVector(cu,-1.3*Rw)],18,true);if(c===A){const ep=[];for(const x_ of[-7,-1.5])for(const y_ of[13,19])ep.push(c.torso.localToWorld(V(x_,y_,5)));FX.avoidPts(ep,8,true)}}/* emblem Z hanya ada di jaket ayah */
+ if(sh.protect)FX.avoidPts(sh.protect(),10,true);
+ const li=lineAt(t),lu=t-ST[li];
+ FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
+ if(sh.fx)sh.fx(u,T);
+ FX.flash(u,k>0?.18:0);FX.end()}
+window.__dbg={A,C,U};window.__T={SH,cam,R,V,Cm,m,U,A,C,useSet,render,gw,FX,autoNear,PI,SETS,cov,coverPose,armLayers,reset};window.__thumb=(code)=>new Function('T',code)(window.__T);window.__COL=COL;window.__C=C;window.__SH=SH.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
+</script></body></html>
