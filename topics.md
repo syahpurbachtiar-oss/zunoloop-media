@@ -71,7 +71,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] nyamuk-wolbachia — Nyamuk ber-Wolbachia dilepas di Yogyakarta untuk menekan DBD | Di Jogja, nyamuk sengaja dilepas ribuan… dan demam berdarahnya malah turun.
 - [x] [P1] darah-biru-kepiting — Darah biru kepiting tapal kuda (uji LAL) untuk mengecek obat suntik & vaksin | Darah kepiting ini warnanya biru… dan dipakai buat ngecek obat suntikmu aman.
 - [ ] [P2] tikus-ranjau — Tikus raksasa APOPO mengendus ranjau darat (Tanzania) | Tikus ini dilatih jadi penjinak ranjau… dan dibayar pakai pisang.
-- [ ] [P1] kulit-nila-luka-bakar — Kulit ikan nila jadi perban luka bakar (Fortaleza, Brasil) | Pasien luka bakar ini dibalut… pakai kulit ikan nila.
+- [x] [P1] kulit-nila-luka-bakar — Kulit ikan nila jadi perban luka bakar (Fortaleza, Brasil) | Pasien luka bakar ini dibalut… pakai kulit ikan nila.
 - [ ] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
 - [ ] [P1] sarang-walet — Sarang burung walet dari air liur, dipanen & dibersihkan di Indonesia | Makanan semahal emas ini… terbuat dari ludah burung.
 - [ ] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
