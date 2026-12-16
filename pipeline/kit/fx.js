@@ -200,7 +200,7 @@ export function makeFX(THREE, host, cam, glCanvas) {
           if (free(r)) { pick = [r.x + tw / 2, cy, r]; break; } } }
       if (!pick) { if (o > .5) window.__fxViol.push('boom-hilang'); return; } // tidak ada tempat kosong → tidak tampil, dicatat untuk QC
       occ.push(pick[2]);
-      const s = pop(u) * (1 + Math.max(0, u - .3) * .05), sh = u < .35 ? Math.sin(u * 90) * 8 : 0;
+      const s = pop(u) * (1 + Math.max(0, u - .3) * .05), sh = u < .35 ? Math.sin(u * 25) * 6 : 0; // goyang lembut ±4 Hz (dulu sin(u*90): bolak-balik tiap frame = kedip lokal, kasus sarang-walet 17 Des)
       x.save(); x.globalAlpha = o; x.translate(pick[0] + sh, pick[1]); x.rotate(-.08); x.scale(s, s);
       textStroke(text, 0, 0, sz, color, '#fff', .22, 'center', 900, 'italic');
       x.lineWidth = 4; x.strokeStyle = INK; x.font = `italic 900 ${sz}px ${FONT}`; x.strokeText(text, 0, 0); x.restore(); }); },
