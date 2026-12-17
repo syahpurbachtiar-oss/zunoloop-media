@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 16 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
+_Diperbarui 17 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 49 (16 Des; Supermetrics merevisi deret harian ke atas) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 49 (17 Des, nilai 16 Des; deret Supermetrics sering direvisi) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -48,8 +48,10 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 12 Des | pesawat-kabut (P2) | 69,3 s | **415** / 21% (31 like) | 1.122 | 1.176 / 35% |
 | 13 Des | lift-tidak-jatuh (P2) | 67,3 s | **464** / 29% (31 like, 2 share) | 1.131 | **1.284 / 82%** (rekor retensi IG) |
 | 13 Des | long-tak-kelihatan (YT panjang 9:30, 17:00 WIB) | – | – | **1 (±22 j)** ✘ | – |
-| 14 Des | listrik-jam-7 (P2) | 80,4 s | 178 / 17% (±30 j) | **1.349** (±22 j) | 568 / 39% (±27 j) |
-| 15 Des | tsunami-buoy (P2, awal) | 72,2 s | 61 / 15% (±5,8 j) | belum ada | 181 / 45% (±2,6 j) |
+| 14 Des | listrik-jam-7 (P2) | 80,4 s | 178 / 17% | **1.423** | 569 / 39% |
+| 15 Des | tsunami-buoy (P2) | 72,2 s | **462** / 17% (±29 j; 61 di ±6 j) | 1.343 (±24 j) | 290 / loop (±26 j) |
+| 16 Des | handover-kereta (P2, awal) | 63,7 s | 48 / 19% (±4,7 j) | **ERROR (batas harian YT)** | 261 / 39% (±1,5 j) |
+| 16 Des | long-bekas (YT panjang) | – | – | **ERROR (batas harian YT)** | – |
 
 ## Pola
 - **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 421 & pesawat-kabut 411 (keduanya naik di hari ke-2; pesawat 31 like = tertinggi). Belatung (rekor IG) tetap 163 di TT. **15 Des: lift-tidak-jatuh 464 → 3 dari 9 video sejak 6 Des ≥ 400 (0/17 pada 19 Nov–5 Des); ketiganya benda/makhluk kelihatan bergerak, 3 video abstrak tetap 151–168** → dugaan: aturan IG berlaku juga di TT (diuji 15–21 Des).
@@ -58,9 +60,12 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 - **Sudut medis memicu share/save IG:** belatung 20 share + 20 save vs 0–4 video lain.
 - **Stok produksi ±4 minggu di depan** (14 Des): urutan `topics.md` baru berdampak ±12 Jan; urutan tayang ada di `antre-buffer.md` (wewenang produksi).
 - **Sinyal dini IG (16 Des):** views IG di ±3–6 j sudah memisahkan kelompok akhir (lift 1.220→1.285, pesawat 983→1.177, listrik 126→568). Abstrak kota/infrastruktur P2 bisa 500–600 (listrik), lebih tinggi dari pabrik/sampah lama (±165).
+- **TT 17 Des: pola "taruhan bahaya"** — tsunami (abstrak) 61 → 462 di hari ke-2 mematahkan "abstrak < 250". Seri P2: pesawat/lift/tsunami (selamat dari bahaya) 421–469 vs qris/listrik 151–178. Diuji 17–24 Des.
+- **Batas 1 posting YouTube/hari (16 Des):** handover Short & long-bekas error; 10 & 13 Des dua posting/hari masih lolos. Video panjang 2/2 gagal (32 & 2 views) dan kini memakan slot Short.
 - **Komentar hampir nol** sejak 22 Nov (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 17 Des: 7 Short 9–15 Des TT 286 / median 178 (5,5×) · YT 1.121 (8,2×) · IG 1.010 / median 569 (28,1×); ret. TT 20,9%, IG 42,0%. Sub YT ±0,6/1.000 views (9→16 Des).
 - 16 Des: 7 Short 8–14 Des TT 243 / median 168 (4,7×) · YT 1.086 (8,0×) · IG 985 / median 568 (27,4×); ret. TT 21,7%, IG 40,1%. Sub YT ±0,5/1.000 views (deret Supermetrics direvisi; koreksi atas ±1,0).
 - 15 Des: 7 Short 7–13 Des TT 241 / median 164 (4,6×) · YT 1.057 (7,8×) · IG 1.104 (30,7×); ret. TT 22,7%, IG 44,3%. YT ±1,0 sub/1.000 views (8–14 Des).
 - **Review #5 (7–13 Des vs 30 Nov–6 Des, 7 vs 7):** TT 190 vs 185 (median 163 vs 133) · YT 1.043 vs 976 · IG 1.086 vs 1.140; ret. TT 22,6% vs 16,7%, IG 40,2% vs 45,8%; durasi 67,9 vs 73,5 s.
