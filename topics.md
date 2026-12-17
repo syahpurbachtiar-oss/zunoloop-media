@@ -75,7 +75,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
 - [x] [P1] sarang-walet — Sarang burung walet dari air liur, dipanen & dibersihkan di Indonesia | Makanan semahal emas ini… terbuat dari ludah burung.
 - [ ] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
-- [ ] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
+- [x] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
 - [ ] [P2] telur-vaksin-flu — Vaksin flu ditumbuhkan di dalam telur ayam | Vaksin flu yang disuntikkan ke kamu… ditumbuhkan di dalam telur ayam.
 - [ ] [P1] kecoa-obat — Peternakan kecoa miliaran ekor di Xichang untuk obat luka | Di Tiongkok, miliaran kecoa sengaja diternak… buat dijadikan obat.
 - [ ] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
