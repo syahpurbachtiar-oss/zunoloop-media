@@ -1,0 +1,142 @@
+[
+ {
+  "no": 1,
+  "tts": "Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular!",
+  "masalah": []
+ },
+ {
+  "no": 2,
+  "tts": "Ini jararaca, ular berbisa dari hutan Atlantik di Brasil.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Gigitannya bisa membuat tekanan darah korban anjlok drastis.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Tahun enam puluhan, di laboratorium Universitas Sau Paulo di Ribeiraung Preto, Sergio Fereira meneliti bisa ular ini.",
+  "masalah": [],
+  "fonetik": "ta-hun en-am-pu-han di la-bo-ra-to-ri-um u-ni-ver-si-tas sa-uo pau-lo di ri-be-ra-um pre-to ser-gi-o fer-rei-ra me-ne-li-ti bi-sa u-lar i-ni"
+ },
+ {
+  "no": 5,
+  "tts": "Ia menemukan potongan protein kecil yang membuat bradikinin, zat pelebar pembuluh darah, bekerja lebih lama.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Di tubuh kita ada enzim bernama A-Se-E, yang kerjanya mirip gunting.",
+  "masalah": [
+   "singkatan A-Se-E terdengar ganda (\"aa…\")"
+  ],
+  "fonetik": "di-tu-buh-ki-ta a-da en-zim ber-na-ma a-c-e yang ker-ja-nya mi-rip gun-ting.",
+  "jendela": [
+   "a - c - e",
+   "a-ce-e yang kerjanya",
+   "e-dan ker-ja-nya mu-rid-ku"
+  ]
+ },
+ {
+  "no": 7,
+  "tts": "Gunting ini memotong angiotensin satu menjadi angiotensin dua, yang menyempitkan pembuluh darah.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Pembuluh menyempit, tekanan darah pun naik.",
+  "masalah": []
+ },
+ {
+  "no": 9,
+  "tts": "Gunting yang sama juga memotong bradikinin sampai rusak.",
+  "masalah": []
+ },
+ {
+  "no": 10,
+  "tts": "Ternyata, peptida dari bisa ular menyumbat gunting A-Se-E itu.",
+  "masalah": [
+   "singkatan A-Se-E: terdengar ganda (\"asee…\", jendela -0.35: men-yum-bat gun-ting a-se-e i-tu)",
+   "singkatan A-Se-E: terdengar ganda (\"asee…\", jendela +0.00: gunt- gun-ting a-se-e i-tu)"
+  ],
+  "jendela": [
+   "men-yum-bat gun-ting a-se-e i-tu",
+   "gunt- gun-ting a-se-e i-tu",
+   "h-a-c-e-i-t-u"
+  ]
+ },
+ {
+  "no": 11,
+  "tts": "Hasilnya, pembuluh darah melebar dan tekanan darah turun.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Masalahnya, peptida ini terlalu besar untuk diserap usus, jadi harus disuntikkan.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Di laboratorium Skuib di Amerika, Ondeti dan Kasyman memperhatikan ujung peptida itu: prolin.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Mereka merancang molekul kecil: prolin, ditambah gugus belerang yang mencengkeram atom seng di dalam A-Se-E.",
+  "masalah": [],
+  "jendela": [
+   "sa-m-sang-yang-di-da-lam-a-c-e",
+   "ang-di da-lam a-c-e",
+   "ma-se- la-hir-lah"
+  ]
+ },
+ {
+  "no": 15,
+  "tts": "Lahirlah kaptopril, penghambat A-Se-E pertama yang bisa diminum.",
+  "masalah": [
+   "singkatan A-Se-E: terdengar ganda (\"asee…\", jendela +0.35: pang-ham-bat-a-se-e-per-ta-ma-yang-bis-a)"
+  ],
+  "jendela": [
+   ":00 es-kap-to-pril 00:00 pen-ham-bat a-s-e",
+   "per-tam-ah",
+   "pang-ham-bat-a-se-e-per-ta-ma-yang-bis-a"
+  ]
+ },
+ {
+  "no": 16,
+  "tts": "Kaptopril diluncurkan tahun seribu sembilan ratus delapan puluh satu, lalu menurunkan banyak obat sejenis.",
+  "masalah": [],
+  "fonetik": "kap-ta-pril di-lun-cur-kan ta-hun se-ri-bu sem-bi-lan-ra-tus de-la-pan-pu-luh sa-tu. la-lu me-nu-run-kan ba-nyak o-bat se-je-nis."
+ },
+ {
+  "no": 17,
+  "tts": "Di Indonesia, kaptopril generik termasuk obat keras, harus dengan resep dokter.",
+  "masalah": [],
+  "fonetik": "di-in-do-ne-sia-kap-to-pril-ge-ne-rik-ter-ma-suk-o-bat-ke-ras-ha-rus-de-ngan-re-sep-dok-ter"
+ },
+ {
+  "no": 18,
+  "tts": "Harganya cuma beberapa ribu rupiah per strip.",
+  "masalah": [
+   "insert: teks \"harganyac\" ↔ terdengar \"ganyac\""
+  ],
+  "fonetik": "-ga-nya-cu-ma-be-be-ra-pa-ri-bu-ru-pi-ah-per-strip."
+ },
+ {
+  "no": 19,
+  "tts": "Jadi, bisa yang membuat tekanan darah anjlok… diubah jadi obat penurun tekanan darah.",
+  "masalah": [],
+  "fonetik": "ja-di bi-sa yang mem-buat te-ka-nan da-rah an-jlok di-u-bah ja-di o-bat pe-nu-run te-ka-nan da-rah"
+ },
+ {
+  "no": 20,
+  "tts": "Selamat, kamu udah merancang obat dari bisa ular!",
+  "masalah": []
+ },
+ {
+  "no": 21,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]
