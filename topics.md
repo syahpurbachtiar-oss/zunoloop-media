@@ -91,7 +91,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] dinding-es-fukushima — Dinding tanah beku 1,5 km di PLTN Fukushima Daiichi | Di Fukushima, tanahnya sengaja dibekukan… jadi tembok es sepanjang 1,5 kilometer.
 - [x] [P1] lak-kutu-permen — Shellac dari getah kutu lak melapisi permen & apel mengilap | Permen yang mengilap itu… dilapisi getah kutu.
 - [ ] [P2] ginjal-babi — Ginjal babi hasil rekayasa gen dicangkok ke manusia | Pasien ini hidup dengan ginjal… dari babi.
-- [ ] [P1] siput-kerucut-pereda-nyeri — Racun siput kerucut jadi obat pereda nyeri (ziconotide) | Racun siput yang bisa membunuh manusia ini… jadi obat pereda nyeri.
+- [x] [P1] siput-kerucut-pereda-nyeri — Racun siput kerucut jadi obat pereda nyeri (ziconotide) | Racun siput yang bisa membunuh manusia ini… jadi obat pereda nyeri.
 - [ ] [P2] jamur-jadi-kemasan — Akar jamur (miselium) ditumbuhkan jadi kemasan pengganti styrofoam | Kemasan ini nggak dibuat di pabrik… tapi ditumbuhkan dari jamur.
 - [ ] [P1] madu-luka — Madu manuka steril jadi perban luka di rumah sakit | Luka yang susah sembuh ini… diobati pakai madu.
 - [ ] [P2] yakhchal — Yakhchal: kulkas kuno Persia yang bikin es di tengah gurun | Ratusan tahun sebelum ada kulkas… orang Persia bikin es di gurun.
