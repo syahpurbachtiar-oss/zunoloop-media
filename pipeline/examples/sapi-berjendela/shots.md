@@ -1,0 +1,21 @@
+# Shot list — sapi-berjendela
+
+- K1 hook: tutup dibuka, lengan bersarung masuk ke rumen
+- K2 Pincushion di padang Burns, Oregon
+- K3 kanula: cincin lentur bertutup di sisi kiri
+- K4 tembus ke rumen (tembus pandang)
+- K5 satu lambung, empat ruang
+- K6 rumen ±200 liter (drum)
+- K7 mikroba rumen (diperbesar)
+- K8 dipasang umur 6–9 bulan, bius lokal
+- K9 kulit & dinding rumen dilubangi, dijahit
+- K10 cincin dalam & luar seperti donat
+- K11 sembuh: bekas luka, tidak sakit
+- K12 tutup: rumen tanpa udara
+- K13 kantong nilon berisi pakan dimasukkan
+- K14 kantong diambil & ditimbang
+- K15 isi rumen dipindah ke sapi lain yang sakit perut
+- K16 ±10,5 tahun berkanula
+- K17 sejak 1928
+- K18 Selamat
+- K19 loop

@@ -1,0 +1,113 @@
+[
+ {
+  "no": 1,
+  "tts": "Sapi ini punya jendela di perutnya… dan tangan manusia bisa masuk ke dalamnya!",
+  "masalah": []
+ },
+ {
+  "no": 2,
+  "tts": "Ini Pinkusyen, sapi jantan di pusat riset pertanian di Berns, Oregon, Amerika.",
+  "masalah": [],
+  "fonetik": "i-ni - pin-kush-un - sa-pi - jan-tan - di - pu-sat - ri-set - per-ta-ni-an - di - burns - o-re-gon - a-me-ri-ka"
+ },
+ {
+  "no": 3,
+  "tts": "Di sisi kirinya ada cincin lentur bertutup, namanya kanula.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Lubang ini tembus langsung ke rumen, ruang terbesar di lambung sapi.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Lambung sapi sebenarnya cuma satu, tapi punya empat ruang.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Rumennya bisa sebesar drum dua ratus liter.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Di dalamnya, bakteri, protozoa, dan jamur mencerna serat rumput untuk sapi.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Kanula dipasang saat sapi berumur enam sampai sembilan bulan, dengan bius lokal.",
+  "masalah": [],
+  "fonetik": "nu-la-di-pa-sang-sa-at-sa-pi-be-ru-mur-e-nam-sam-pai-se-sem-bi-lan-bu-lan-den-gan-bi-us-lo-kal"
+ },
+ {
+  "no": 9,
+  "tts": "Kulit dan dinding rumen dilubangi, lalu dijahit jadi satu.",
+  "masalah": [
+   "insert: teks \"kulitdandindingru\" ↔ terdengar \"dingru\""
+  ],
+  "fonetik": "-ding ru-men di-lu-ban-gi, la-lu di-ca-hit ja-di sa-tu."
+ },
+ {
+  "no": 10,
+  "tts": "Cincinnya mengapit dari dalam dan luar, seperti donat.",
+  "masalah": [],
+  "fonetik": "cin-cin-nya meng-a-pit dari da-lam dan lu-ar, se-per-ti do-nat."
+ },
+ {
+  "no": 11,
+  "tts": "Setelah sembuh, lukanya jadi bekas luka dan tidak terasa sakit.",
+  "masalah": [],
+  "fonetik": "se-ta-lah sem-buh, lu-ka-nya ja-di be-kas lu-ka dan ti-dak te-ra-sa sa-kit."
+ },
+ {
+  "no": 12,
+  "tts": "Tutupnya menjaga rumen tetap tanpa udara, supaya mikrobanya tetap hidup.",
+  "masalah": [
+   "insert: teks \"tutupnyamenjagarumentetaptanpaudarasupaya\" ↔ terdengar \"supaya\""
+  ],
+  "fonetik": ", su-pa-ya mi-kro-ba-nya te-tap hi-dup."
+ },
+ {
+  "no": 13,
+  "tts": "Peneliti memasukkan kantong nilon berisi pakan ke dalam rumen.",
+  "masalah": [],
+  "fonetik": "pe-na-li-ti me-mas-u-kan kan-tong ni-lon be-ri-si pa-kan ke da-lam ru-men"
+ },
+ {
+  "no": 14,
+  "tts": "Beberapa waktu kemudian, kantongnya diambil dan ditimbang: berapa banyak pakan yang tercerna?",
+  "masalah": [],
+  "fonetik": "be-be-ra-pa wak-tu ke-mu-di-an, kan-tong-nya di-am-bil, dan di-tim-bang. be-ra-pa ba-nyak pa-kan yang ter-cer-nah."
+ },
+ {
+  "no": 15,
+  "tts": "Isi rumennya juga bisa dipindahkan ke sapi lain yang sakit perut.",
+  "masalah": [],
+  "fonetik": "i-si-ru-mah-nya-ju-ga-bi-sa-di-pin-dah-kan-ke-sa-pi-lain-yang-sa-kit-pe-rut."
+ },
+ {
+  "no": 16,
+  "tts": "Pinkusyen sudah memakai kanulanya sekitar sepuluh setengah tahun.",
+  "masalah": [
+   "replace: teks \"pinkusyensudah\" ↔ terdengar \"pinguinsudah\""
+  ],
+  "fonetik": "pin-gu-in su-da-h me-ma-ka-i ca-nu-la-nya se-ki-tar se-pu-lu-h se-te-nga-h ta-u-n."
+ },
+ {
+  "no": 17,
+  "tts": "Teknik ini pertama kali dicatat tahun seribu sembilan ratus dua puluh delapan.",
+  "masalah": []
+ },
+ {
+  "no": 18,
+  "tts": "Selamat, kamu udah bikin jendela di perut sapi!",
+  "masalah": []
+ },
+ {
+  "no": 19,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]
