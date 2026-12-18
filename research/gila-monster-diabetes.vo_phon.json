@@ -1,0 +1,130 @@
+[
+ {
+  "no": 1,
+  "tts": "Ludah kadal beracun ini… jadi obat diabetes!",
+  "masalah": [],
+  "fonetik": "lu-dah-ka-dal-ber-a-cin-i-ja-di-o-bat-di-a-be-tes"
+ },
+ {
+  "no": 2,
+  "tts": "Ini Hila monster, kadal berbisa dari gurun Arizona di Amerika.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Kulitnya hitam berbelang jingga-merah muda, sisiknya seperti manik-manik.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Ia cuma makan beberapa kali setahun, tapi sekali makan porsinya besar.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Awal tahun sembilan puluhan, Jon Eng, dokter hormon di rumah sakit veteran Brongks, New York, meneliti bisanya.",
+  "masalah": [
+   "replace: teks \"anbrongksnewyor\" ↔ terdengar \"anbronxnewyor\""
+  ],
+  "fonetik": "a-wal ta-hun sem-bi-lan-pu-luh-an, john eng, dok-tor hor-mon di ru-mah sa-kit ve-te-ran bronx, new york, me-ne-li-ti bi-sa-nya."
+ },
+ {
+  "no": 6,
+  "tts": "Ia memesan bisa kering, lalu memisahkan isinya satu per satu.",
+  "masalah": [],
+  "fonetik": "i-a-mo-me-san-bi-sa-ke-ring, la-lu-me-mi-sa-kan-i-si-nya-sa-tu-per-sa-tu."
+ },
+ {
+  "no": 7,
+  "tts": "Tahun seribu sembilan ratus sembilan puluh dua, ia menemukan peptida bernama eksendin empat.",
+  "masalah": [
+   "replace: teks \"tahunseribusembi\" ↔ terdengar \"tahunsatusembi\"",
+   "insert: teks \"mbilanratussembil\" ↔ terdengar \"mbilansembil\"",
+   "insert: teks \"mbilanpuluhduaiam\" ↔ terdengar \"mbilanduaiam\""
+  ],
+  "fonetik": "ta-hun 1-9-9-2, i-a me-ne-mu-kan pep-ti-da ber-na-ma ex-cen-din em-pat."
+ },
+ {
+  "no": 8,
+  "tts": "Bentuknya mirip Ge-El-Pe satu, hormon dari usus manusia.",
+  "masalah": [],
+  "fonetik": "bèn-túk-nya-mi-rìp-kè-el-pé-sa-tù, hor-mon-da-ri-u-sus-ma-nu-si-a.",
+  "jendela": [
+   "ben-tuk-nya mi-rip k-l-p satu",
+   "-nya - mirip - g - l - p - satu",
+   "di-p-k-l-1, hor-mon"
+  ]
+ },
+ {
+  "no": 9,
+  "tts": "Saat gula darah naik sehabis makan, Ge-El-Pe satu menyuruh pankreas mengeluarkan insulin.",
+  "masalah": [],
+  "fonetik": "sa-at gu-la da-rah na-ik se-ha-bis ma-kan, ke-el-pe sa-tu me-nyu-roh pang-kre-as me-ngu-luar-kan in-su-lin.",
+  "jendela": [
+   "ma-kan",
+   "ha-bis-ma-kan k-l-p-sa-tu",
+   "ka-n g-l-p-1 me-nyu-ro-h"
+  ]
+ },
+ {
+  "no": 10,
+  "tts": "Insulin membantu gula masuk ke sel, sehingga gula darah turun.",
+  "masalah": []
+ },
+ {
+  "no": 11,
+  "tts": "Masalahnya, Ge-El-Pe satu di tubuh hancur dalam hitungan menit.",
+  "masalah": [],
+  "fonetik": "ma-sa-lah-nya, gl-p-1 di-tu-buh han-cur da-lam hi-tung-an me-nit.",
+  "jendela": [
+   "ma-sa-lah-nya",
+   "ma-sa-lah-nya, ki-el-pe-sa-tu,",
+   "ke- al- pe- sa- tu- di- tu-"
+  ]
+ },
+ {
+  "no": 12,
+  "tts": "Eksendin empat dari kadal ini bisa bertahan berjam-jam.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Para peneliti lalu membuat tiruannya di laboratorium, namanya eksenatid.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Jadi, obatnya tidak diperas dari kadal sungguhan.",
+  "masalah": []
+ },
+ {
+  "no": 15,
+  "tts": "Tahun dua ribu lima, eksenatid disetujui di Amerika sebagai obat suntik diabetes tipe dua.",
+  "masalah": []
+ },
+ {
+  "no": 16,
+  "tts": "Hormon ini juga memperlambat pengosongan lambung, jadi pasien lebih cepat kenyang.",
+  "masalah": []
+ },
+ {
+  "no": 17,
+  "tts": "Temuan ini membuka jalan bagi obat golongan Ge-El-Pe satu yang lebih baru.",
+  "masalah": [],
+  "jendela": [
+   "ben-da-gi-o-bat-go-lo-ngan-g-l-p-1",
+   "o-bat go-long-an gl-p sa-tu yang le-bih",
+   "on-gan-gl-p-1-ya-le-bi-ha-ru"
+  ]
+ },
+ {
+  "no": 18,
+  "tts": "Selamat, kamu udah bikin obat diabetes dari ludah kadal!",
+  "masalah": []
+ },
+ {
+  "no": 19,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]
