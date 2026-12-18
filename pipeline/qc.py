@@ -40,7 +40,11 @@ if not det["ok"]: fail.append(f"render tidak deterministik (R30): {det['beda']}"
 #     = tekstur beda antar-frame, z-fighting, atau efek strobo (rotor terlalu cepat). Partikel bergerak tidak kembali ke nilai semula → tidak terhitung.
 GH, GW = (360, 640) if LAND else (640, 360); TR, TC = GH // 16, GW // 8
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", V, "-vf", f"scale={GW}:{GH},format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
-G = np.frombuffer(raw, np.uint8).reshape(-1, GH, GW).astype(np.float32); run = np.zeros((TR, TC), int); kedip = {}
+G8 = np.frombuffer(raw, np.uint8).reshape(-1, GH, GW); run = np.zeros((TR, TC), int); kedip = {}  # uint8 di memori, float32 per frame (hemat ±2 GB RAM; hasil identik)
+class _GF:
+    def __len__(s): return len(G8)
+    def __getitem__(s, k): return G8[k].astype(np.float32)
+G = _GF()
 for i in range(1, len(G) - 2):
     d1, d2, d3 = G[i] - G[i - 1], G[i + 1] - G[i], G[i + 2] - G[i + 1]
     if max(abs(d1).mean(), abs(d2).mean(), abs(d3).mean()) > 12: run[:] = 0; continue
