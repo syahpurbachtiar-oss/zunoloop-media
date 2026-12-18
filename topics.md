@@ -81,9 +81,9 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
 - [x] [P1] gila-monster-diabetes — Ludah kadal Gila monster jadi obat diabetes (exenatide) | Ludah kadal beracun ini… jadi obat diabetes.
 - [ ] [P2] ice-stupa — Gletser buatan "ice stupa" di Ladakh menyimpan air untuk musim tanam | Di Himalaya, warga bikin gunung es sendiri… buat nyiram ladang.
-- [ ] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
+- [x] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
 - [ ] [P2] katak-tes-hamil — Tes kehamilan zaman dulu pakai katak cakar Afrika (uji Hogben) | Dulu, untuk tahu hamil atau nggak… dokter pakai katak.
-- [ ] [P1] sapi-berjendela — Sapi berlubang (fistula rumen) untuk riset & cangkok mikroba perut | Sapi ini punya jendela di perutnya… dan dokter hewan bisa masukin tangan.
+- [x] [P1] sapi-berjendela — Sapi berlubang (fistula rumen) untuk riset & cangkok mikroba perut | Sapi ini punya jendela di perutnya… dan dokter hewan bisa masukin tangan.
 - [ ] [P2] beton-bakteri — Beton yang menambal retaknya sendiri pakai bakteri (Delft) | Beton ini kalau retak… nambal sendiri pakai bakteri.
 - [ ] [P1] lendir-siput-skincare — Lendir siput (snail mucin) dipanen jadi skincare | Krim wajah mahal ini isinya… lendir siput.
 - [ ] [P2] kambing-pemadam — Kambing disewa untuk mencegah kebakaran hutan (California) | Pemadam kebakaran ini… kambing.
