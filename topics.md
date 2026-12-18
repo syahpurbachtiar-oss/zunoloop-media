@@ -85,7 +85,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] katak-tes-hamil — Tes kehamilan zaman dulu pakai katak cakar Afrika (uji Hogben) | Dulu, untuk tahu hamil atau nggak… dokter pakai katak.
 - [x] [P1] sapi-berjendela — Sapi berlubang (fistula rumen) untuk riset & cangkok mikroba perut | Sapi ini punya jendela di perutnya… dan dokter hewan bisa masukin tangan.
 - [ ] [P2] beton-bakteri — Beton yang menambal retaknya sendiri pakai bakteri (Delft) | Beton ini kalau retak… nambal sendiri pakai bakteri.
-- [ ] [P1] lendir-siput-skincare — Lendir siput (snail mucin) dipanen jadi skincare | Krim wajah mahal ini isinya… lendir siput.
+- [x] [P1] lendir-siput-skincare — Lendir siput (snail mucin) dipanen jadi skincare | Krim wajah mahal ini isinya… lendir siput.
 - [ ] [P2] kambing-pemadam — Kambing disewa untuk mencegah kebakaran hutan (California) | Pemadam kebakaran ini… kambing.
 - [ ] [P1] transplantasi-feses — Transplantasi mikrobiota feses untuk infeksi usus C. difficile | Dokter memasukkan kotoran orang sehat ke usus pasien… dan pasiennya sembuh.
 - [ ] [P2] dinding-es-fukushima — Dinding tanah beku 1,5 km di PLTN Fukushima Daiichi | Di Fukushima, tanahnya sengaja dibekukan… jadi tembok es sepanjang 1,5 kilometer.
