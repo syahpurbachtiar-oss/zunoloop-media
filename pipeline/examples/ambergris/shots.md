@@ -1,0 +1,21 @@
+# Shot list — ambergris
+
+- K1 hook
+- K2 lab parfum Henry Jacques, La Motte (gedung di antara kebun anggur)
+- K3 perfumer memperlihatkan ambergris
+- K4 paus sperma makan cumi; paruh cumi keras
+- K5 paruh biasanya dimuntahkan, sebagian lolos ke usus (sinar-X)
+- K6 di usus: paruh dilapisi zat seperti lilin
+- K7 gumpalan keluar bersama kotoran
+- K8 hanya ±1% paus sperma
+- K9 gumpalan mengapung bertahun-tahun
+- K10 matahari & air laut: hitam bau busuk → abu-abu keras harum
+- K11 ambrein teroksidasi → ambrox
+- K12 nelayan Maladewa menemukan & menelepon
+- K13 diantar seperti emas: mobil antipeluru
+- K14 ambergris diparut lalu direndam alkohol
+- K15 tingtur membuat wangi bertahan lebih lama (parfum disemprot ke pergelangan)
+- K16 kebanyakan parfum memakai tiruan sintetis
+- K17 dilarang di AS, Australia, India
+- K18 Selamat
+- K19 loop
