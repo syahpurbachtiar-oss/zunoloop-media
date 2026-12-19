@@ -1,0 +1,101 @@
+[
+ {
+  "no": 1,
+  "tts": "Permen yang mengilap ini… dilapisi resin kutu!",
+  "masalah": [],
+  "fonetik": "per-men-yang-me-ngil-ap-i-ni-di-la-pi-si-re-sin-ku-tu"
+ },
+ {
+  "no": 2,
+  "tts": "Ini kebun lak di Kunti, Jarkan, negara bagian penghasil lak terbesar di India.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Petani mengikat ranting berisi induk kutu lak ke cabang muda pohon kusum.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Ribuan anak kutu merah merayap keluar, lalu menempel dan mengisap getah pohon.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Kutu betina lalu mengeluarkan resin yang membungkus tubuhnya.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Lama-lama, ranting tertutup kerak resin keras berwarna cokelat jingga.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Saat panen, ranting dipotong dan keraknya dikerok; namanya stiklak.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Kerak ini dihancurkan, diayak, lalu dicuci berkali-kali.",
+  "masalah": []
+ },
+ {
+  "no": 9,
+  "tts": "Sisa kutu dan kotoran terbuang, tinggal butiran resin bernama sidlak.",
+  "masalah": []
+ },
+ {
+  "no": 10,
+  "tts": "Sidlak dimasukkan ke kantong kain panjang, lalu dipanaskan di atas api.",
+  "masalah": []
+ },
+ {
+  "no": 11,
+  "tts": "Resinnya meleleh dan merembes keluar, sedangkan kotorannya tertinggal di kantong.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Lelehannya ditarik jadi lembaran tipis, lalu dipatahkan jadi serpihan syelak.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Satu kilo syelak butuh sekitar lima puluh ribu sampai tiga ratus ribu kutu.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Di pabrik permen, serpihan ini dilarutkan dalam alkohol.",
+  "masalah": []
+ },
+ {
+  "no": 15,
+  "tts": "Larutannya disemprotkan ke permen yang berputar di dalam panci besar.",
+  "masalah": []
+ },
+ {
+  "no": 16,
+  "tts": "Alkoholnya menguap, tinggal lapisan tipis yang mengilap.",
+  "masalah": []
+ },
+ {
+  "no": 17,
+  "tts": "Di label, namanya syelak, konfeksioners gleiz, atau E sembilan nol empat.",
+  "masalah": []
+ },
+ {
+  "no": 18,
+  "tts": "Selamat, kamu udah bikin permen mengilap dari resin kutu!",
+  "masalah": [
+   "insert: teks \"selamatkamuudahbikinpermenmengilap\" ↔ terdengar \"ngilap\""
+  ],
+  "fonetik": "-ngi-lap da-ri re-sin ku-tu"
+ },
+ {
+  "no": 19,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]

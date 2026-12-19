@@ -1,0 +1,21 @@
+# Shot list — siput-kerucut-pereda-nyeri
+
+- K1 hook
+- K2 Conus magus ±4 cm
+- K3 siput lambat, ikan gesit
+- K4 gigi tombak di ujung belalai
+- K5 tombak ditembakkan → ikan lumpuh 1–2 detik
+- K6 ikan ditelan utuh lewat mulut yang melebar (lenyap di dalam corong mulut — ruang telan sah)
+- K7 racun = 100–200 peptida
+- K8 kerabat C. geographus pernah membunuh manusia
+- K9 lab Universitas Utah: racun dipisah satu per satu (kolom → fraksi)
+- K10 1979: mahasiswa baru Michael McIntosh menemukan satu peptida
+- K11 Doju Yoshikami: peptida menghambat sinyal saraf
+- K12 menutup pintu kalsium tipe N
+- K13 di sumsum tulang belakang: sinyal nyeri tertahan
+- K14 dibuat tiruan: ziconotide
+- K15 2004 disetujui di Amerika
+- K16 pompa kecil → cairan sumsum tulang belakang
+- K17 bukan opioid
+- K18 Selamat
+- K19 loop

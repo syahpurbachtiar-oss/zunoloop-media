@@ -1,0 +1,21 @@
+# Shot list — lak-kutu-permen
+
+- K1 hook
+- K2 kebun lak di Khunti, Jharkhand
+- K3 ranting induk diikat ke cabang muda
+- K4 ribuan anak kutu merah merayap & mengisap getah
+- K5 kutu betina mengeluarkan resin
+- K6 kerak resin keras cokelat-jingga
+- K7 panen: ranting dikerok → sticklac
+- K8 dihancurkan, diayak, dicuci
+- K9 tinggal butiran seedlac
+- K10 kantong kain di atas api arang
+- K11 resin meleleh merembes keluar
+- K12 ditarik jadi lembaran, dipatah jadi serpihan
+- K13 50.000–300.000 kutu per kilo
+- K14 dilarutkan dalam alkohol
+- K15 disemprotkan ke permen di panci berputar
+- K16 alkohol menguap, tinggal lapisan mengilap
+- K17 di label: shellac / confectioner's glaze / E904
+- K18 Selamat
+- K19 loop
