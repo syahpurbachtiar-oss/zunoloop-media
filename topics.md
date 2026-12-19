@@ -95,5 +95,5 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] jamur-jadi-kemasan — Akar jamur (miselium) ditumbuhkan jadi kemasan pengganti styrofoam | Kemasan ini nggak dibuat di pabrik… tapi ditumbuhkan dari jamur.
 - [x] [P1] madu-luka — Madu manuka steril jadi perban luka di rumah sakit | Luka yang susah sembuh ini… diobati pakai madu.
 - [ ] [P2] yakhchal — Yakhchal: kulkas kuno Persia yang bikin es di tengah gurun | Ratusan tahun sebelum ada kulkas… orang Persia bikin es di gurun.
-- [ ] [P1] ambergris — Ambergris dari usus paus sperma jadi bahan parfum mahal | Parfum mahal ini pakai bahan… dari usus paus.
+- [x] [P1] ambergris — Ambergris dari usus paus sperma jadi bahan parfum mahal | Parfum mahal ini pakai bahan… dari usus paus.
 - [ ] [P2] pulau-sampah-semakau — Pulau Semakau Singapura: tempat buang sampah yang jadi pulau berhutan bakau | Pulau hijau ini… sebenarnya tumpukan abu sampah Singapura.
