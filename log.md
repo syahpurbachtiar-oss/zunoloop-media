@@ -127,3 +127,4 @@
 | 2026-12-19 02:50 WIB (run harian, langkah antre) | etoll-tanpa-baterai | 69.40s | Buffer: TT 6b258e8844cf8408dae12c63 & IG 6b258e882b182f5020c34a70 25 Des 2026 19:30 WIB; YT 6b258e89582f23ac1b031d18 27 Des 2026 19:30 WIB (YT 25 Des terisi short, 26 Des terisi long — maks 1 YT/hari) | dari antre-buffer.md; YouTube sekarang 10/10 |
 | 2026-12-19 01:00 WIB (run harian) | lak-kutu-permen | — | — | sedang dikerjakan (riset) |
 | 2026-12-19 01:00 WIB (run harian) | siput-kerucut-pereda-nyeri | — | — | sedang dikerjakan (riset) |
+| 2026-12-19 07:35 WIB | burung-kabel-pln (YT) | — | YT 6b1d8bd8f30f22d706de0e3e dipindah 19 Des → 28 Des 2026 19:30 WIB | konflik 2 posting YT 19 Des (long-jorok 17:00 + Short) — 16 Des keduanya ditolak 'daily posting limit'; TT/IG tetap 19 Des |
