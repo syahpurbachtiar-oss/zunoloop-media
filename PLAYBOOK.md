@@ -144,6 +144,7 @@ Aturan sinematografi (video harus atraktif, bukan asal):
 
 - **Kawat/jaring halus yang bergerak JANGAN pakai `alphaTest`** (19 Des 2026, lak-kutu-permen: ayakan digoyang → qc kedip lokal detik 31): pada jarak jauh mipmap + alphaTest membuat garis muncul-hilang tiap frame. Pakai `transparent:true, depthWrite:false` tanpa alphaTest, atau garis geometri.
 - **Badan tokoh dikunci, bukan diikutkan ke tangan** (19 Des 2026, lendir-siput: viol `meluncur-orang`): bila posisi akar tokoh disetel agar tangan pas di sasaran, hitung sekali dari pose tetap (mis. `act(pose,1)`), kunci, baru `act(pose,u)` + `armTo` lagi — jangan setel ulang tiap frame mengikuti ayunan pose.
+- **Tatapan SEMUA tokoh diisi sebelum `act()`** (19 Des 2026, madu-luka: zfight menandai mata peneliti; amber: qc R30 tidak deterministik): tokoh tanpa `c.gaze` menatap `cam.position` milik frame SEBELUMNYA (kamera baru diatur setelah `st`). Di `render(t)` isi `C.orang.gaze=sh.cam(u,T)[0].clone()` (sama seperti ayah) sebelum `sh.st`, dan di `st` tulis `TW.gaze=...` SEBELUM `TW.act(...)`.
 - **Fakta visual riset wajib terlihat** (19 Des 2026, lendir-siput: tabel fakta visual menyebut sarung tangan karet saat panen, render awal tangan telanjang): sebelum render penuh, cocokkan tiap baris tabel 'fakta visual' dengan pratinjau.
 
 ### 4c. Cek visual (QC)
