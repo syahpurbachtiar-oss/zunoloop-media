@@ -1,0 +1,21 @@
+# Shot list — madu-luka
+
+- K1 hook
+- K2 Unit Riset Madu, Univ. Waikato, Hamilton
+- K3 lebah mengisap nektar bunga mānuka
+- K4 1981: Peter Molan menguji madu melawan bakteri (lalu close-up cawan: zona bening tumbuh)
+- K5 gula pekat menyedot air dari sel bakteri
+- K6 madu asam: kertas pH berubah jingga (±pH 4)
+- K7 enzim → hidrogen peroksida → bakteri
+- K8 Molan meneteskan katalase ke sumur madu
+- K9 madu biasa tak mempan, mānuka tetap membunuh bakteri
+- K10 2008: Waikato & Jerman menemukan MGO
+- K11 DHA di nektar → berubah jadi MGO (melepas air)
+- K12 madu mentah bisa membawa spora → disterilkan sinar gamma
+- K13 daya antibakteri tetap (zona bening tetap ada)
+- K14 madu steril diresapkan ke perban alginat (dari rumput laut)
+- K15 2007: perban madu pertama diizinkan FDA (dikemas steril)
+- K16 rumah sakit: perban madu ditempel di luka kronis (kaki diabetes)
+- K17 madu dapur tidak steril → bukan untuk luka
+- K18 Selamat
+- K19 loop
