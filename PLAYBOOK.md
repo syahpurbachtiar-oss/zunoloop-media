@@ -142,6 +142,10 @@ Aturan sinematografi (video harus atraktif, bukan asal):
 - **Asap/uap/debu halus = sprite lembut** (`THREE.Points` + tekstur gradasi bulat transparan), BUKAN bola padat; bongkahan (abu, batu, sampah) = bentuk bersegi tak beraturan, BUKAN bola halus; api = sprite gradasi aditif yang naik & berkedip, BUKAN kerucut.
 - **PANAH TIDAK DIPAKAI (keputusan Ari 14 Nov 2026: panah merah/biru di video Dubai & copenhill mengganggu, tidak jelas dari mana ke mana)**: default 0 `FX.arrow`. Ukuran (tinggi/panjang) cukup dengan label. Gerak/aliran ditunjukkan oleh benda 3D yang bergerak (jeruji, kipas, air/uap mengalir). Pengecualian HANYA untuk aliran tak kasatmata (udara/gas/panas) dan wajib berupa aliran 3D di jalur aslinya (mis. `L.stream` tipis transparan atau kepulan bergerak) dari sumber ke tujuan + label, bukan panah datar di layar. Bila tetap ada panah, `kit/fx.js` menjepitnya di atas pita subtitle dan tabrakan tercatat di `qc_fx.json`.
 
+- **Kawat/jaring halus yang bergerak JANGAN pakai `alphaTest`** (19 Des 2026, lak-kutu-permen: ayakan digoyang → qc kedip lokal detik 31): pada jarak jauh mipmap + alphaTest membuat garis muncul-hilang tiap frame. Pakai `transparent:true, depthWrite:false` tanpa alphaTest, atau garis geometri.
+- **Badan tokoh dikunci, bukan diikutkan ke tangan** (19 Des 2026, lendir-siput: viol `meluncur-orang`): bila posisi akar tokoh disetel agar tangan pas di sasaran, hitung sekali dari pose tetap (mis. `act(pose,1)`), kunci, baru `act(pose,u)` + `armTo` lagi — jangan setel ulang tiap frame mengikuti ayunan pose.
+- **Fakta visual riset wajib terlihat** (19 Des 2026, lendir-siput: tabel fakta visual menyebut sarung tangan karet saat panen, render awal tangan telanjang): sebelum render penuh, cocokkan tiap baris tabel 'fakta visual' dengan pratinjau.
+
 ### 4c. Cek visual (QC)
 `python3 -I pipeline/render.py $W shot <satu waktu tengah tiap adegan>` lalu Read `$W/contact.png`. Ambil frame di tengah SETIAP shot (bukan hanya tiap kalimat). Checklist per frame:
 - angle sesuai shot list & beda dari shot sebelumnya; tidak ada angle yang bertahan > 4 detik
