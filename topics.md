@@ -93,7 +93,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] ginjal-babi — Ginjal babi hasil rekayasa gen dicangkok ke manusia | Pasien ini hidup dengan ginjal… dari babi.
 - [x] [P1] siput-kerucut-pereda-nyeri — Racun siput kerucut jadi obat pereda nyeri (ziconotide) | Racun siput yang bisa membunuh manusia ini… jadi obat pereda nyeri.
 - [ ] [P2] jamur-jadi-kemasan — Akar jamur (miselium) ditumbuhkan jadi kemasan pengganti styrofoam | Kemasan ini nggak dibuat di pabrik… tapi ditumbuhkan dari jamur.
-- [ ] [P1] madu-luka — Madu manuka steril jadi perban luka di rumah sakit | Luka yang susah sembuh ini… diobati pakai madu.
+- [x] [P1] madu-luka — Madu manuka steril jadi perban luka di rumah sakit | Luka yang susah sembuh ini… diobati pakai madu.
 - [ ] [P2] yakhchal — Yakhchal: kulkas kuno Persia yang bikin es di tengah gurun | Ratusan tahun sebelum ada kulkas… orang Persia bikin es di gurun.
 - [ ] [P1] ambergris — Ambergris dari usus paus sperma jadi bahan parfum mahal | Parfum mahal ini pakai bahan… dari usus paus.
 - [ ] [P2] pulau-sampah-semakau — Pulau Semakau Singapura: tempat buang sampah yang jadi pulau berhutan bakau | Pulau hijau ini… sebenarnya tumpukan abu sampah Singapura.

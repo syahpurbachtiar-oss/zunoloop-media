@@ -128,3 +128,4 @@
 | 2026-12-19 01:00 WIB (run harian) | lak-kutu-permen | — | — | sedang dikerjakan (riset) |
 | 2026-12-19 01:00 WIB (run harian) | siput-kerucut-pereda-nyeri | — | — | sedang dikerjakan (riset) |
 | 2026-12-19 07:35 WIB | burung-kabel-pln (YT) | — | YT 6b1d8bd8f30f22d706de0e3e dipindah 19 Des → 28 Des 2026 19:30 WIB | konflik 2 posting YT 19 Des (long-jorok 17:00 + Short) — 16 Des keduanya ditolak 'daily posting limit'; TT/IG tetap 19 Des |
+| 2026-12-19 (mode geber) | madu-luka | — | sedang dikerjakan | riset (Honey Research Unit, Univ. Waikato) + naskah 19 kalimat + suara Puck (vo_phon 0 CEK) + scene 8 set; render antre |
