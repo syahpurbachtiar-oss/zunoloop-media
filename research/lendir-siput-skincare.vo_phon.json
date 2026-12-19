@@ -1,0 +1,101 @@
+[
+ {
+  "no": 1,
+  "tts": "Krim wajah ini… isinya lendir bekicot!",
+  "masalah": []
+ },
+ {
+  "no": 2,
+  "tts": "Ini peternakan bekicot di Nakon Nayok, Thailand, dua jam dari Bangkok.",
+  "masalah": []
+ },
+ {
+  "no": 3,
+  "tts": "Bekicot raksasa Afrika ini dulu hama yang memakan tunas padi petani.",
+  "masalah": []
+ },
+ {
+  "no": 4,
+  "tts": "Pak Tawatcai, peternak di sini, memelihara tiga ribu bekicot di kandang dua puluh satu meter persegi.",
+  "masalah": []
+ },
+ {
+  "no": 5,
+  "tts": "Makanannya mentimun dan sayuran hijau organik, supaya bekicotnya sehat.",
+  "masalah": []
+ },
+ {
+  "no": 6,
+  "tts": "Bekicot memakai lendirnya untuk merayap dan melindungi tubuh.",
+  "masalah": []
+ },
+ {
+  "no": 7,
+  "tts": "Cara memanennya: bekicot dipegang di atas cawan petri.",
+  "masalah": []
+ },
+ {
+  "no": 8,
+  "tts": "Lalu tubuhnya ditetesi air pakai pipet.",
+  "masalah": []
+ },
+ {
+  "no": 9,
+  "tts": "Tetesan air ini merangsang bekicot mengeluarkan lendir.",
+  "masalah": []
+ },
+ {
+  "no": 10,
+  "tts": "Lendirnya menetes ke cawan, lalu dikumpulkan ke dalam botol.",
+  "masalah": []
+ },
+ {
+  "no": 11,
+  "tts": "Bekicotnya tidak dibunuh, dan kembali ke kandangnya.",
+  "masalah": []
+ },
+ {
+  "no": 12,
+  "tts": "Panennya paling sering sebulan sekali, dan tiap tahun bekicot libur empat bulan.",
+  "masalah": []
+ },
+ {
+  "no": 13,
+  "tts": "Lendir mentahnya dijual ke Aden Internesyenal, perusahaan kosmetik Thailand.",
+  "masalah": []
+ },
+ {
+  "no": 14,
+  "tts": "Sebagian besar lendirnya diolah jadi bubuk kering.",
+  "masalah": []
+ },
+ {
+  "no": 15,
+  "tts": "Bubuk ini dikirim ke perusahaan kosmetik di Korea Selatan dan Amerika.",
+  "masalah": []
+ },
+ {
+  "no": 16,
+  "tts": "Di label kemasan, namanya sneil sikrisyen filtreit.",
+  "masalah": [
+   "insert: teks \"sneilsikrisyenfilt\" ↔ terdengar \"snailsecreti\"",
+   "delete: teks \"krisyenfiltr\" ↔ terdengar \"nailsecretionfiltr\""
+  ],
+  "fonetik": "di-la-bel-ke-ma-san-na-ma-nya-snail-se-cre-tion-fil-trate"
+ },
+ {
+  "no": 17,
+  "tts": "Tapi ingat, khasiatnya untuk kulit belum terbukti kuat secara ilmiah.",
+  "masalah": []
+ },
+ {
+  "no": 18,
+  "tts": "Selamat, kamu udah bikin skincare dari lendir bekicot!",
+  "masalah": []
+ },
+ {
+  "no": 19,
+  "tts": "Follow, besok kita bongkar yang lain… mau apa?",
+  "masalah": []
+ }
+]

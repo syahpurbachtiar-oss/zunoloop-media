@@ -1,0 +1,21 @@
+# Shot list — lendir-siput-skincare
+
+- K1 hook
+- K2 peternakan di Nakhon Nayok
+- K3 dulu hama tunas padi
+- K4 Pak Tawatchai, 3.000 bekicot, kandang 21 m²
+- K5 makan mentimun & sayuran organik
+- K6 lendir untuk merayap & melindungi tubuh
+- K7 dipegang di atas cawan petri
+- K8 ditetesi air pakai pipet
+- K9 lendir keluar & menetes ke cawan
+- K10 dikumpulkan ke dalam botol (cawan dimiringkan, bibir tepat di atas mulut botol, aliran jatuh tegak — R27)
+- K11 bekicot tidak dibunuh, dikembalikan ke kandang (dipegang di atas pipa semen)
+- K12 panen ≤1×/bulan, libur 4 bulan/tahun
+- K13 dijual ke Aden International
+- K14 diolah jadi bubuk kering
+- K15 dikirim ke Korea Selatan & Amerika
+- K16 di label kemasan: snail secretion filtrate
+- K17 khasiat belum terbukti kuat — ayah memegang toples krim, bingung
+- K18 Selamat
+- K19 loop
