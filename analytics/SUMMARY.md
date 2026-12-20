@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 19 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
+_Diperbarui 20 Des 2026 (review mingguan #5 = 14 Des; berikutnya Senin 21 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 50 (19 Des, nilai 18 Des; deret Supermetrics sering direvisi) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 658 (8 Des, following 968) · YT 50 (20 Des, nilai 17 Des; deret Supermetrics sering direvisi) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -52,8 +52,10 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 15 Des | tsunami-buoy (P2) | 72,2 s | **466** / 17% | 1.344 | 290 / loop |
 | 16 Des | handover-kereta (P2) | 63,7 s | **485** / 30% (32 like, 4 share) | **ERROR (batas harian YT)** | **1.241 / 73%** |
 | 16 Des | long-bekas (YT panjang) | – | – | **ERROR (batas harian YT)** | – |
-| 17 Des | youtube-cdn (P2) | 53,9 s | 192 / 16% (±21 j) | 1.323 | 225 / 37% (±17 j) |
-| 18 Des | jakarta-pompa (P2) | 61,1 s | 194 / 17% (±2,8 j) | 1.274 (±6,6 j) | belum terupdate |
+| 17 Des | youtube-cdn (P2) | 53,9 s | 193 / 16% (±50 j) | 1.330 | 230 / 37% |
+| 18 Des | jakarta-pompa (P2) | 61,1 s | **525** / 19% (±26 j) | 1.324 | 358 / 37% (±23 j) |
+| 19 Des | burung-kabel-pln (P2) | 66,4 s | 35 (±1,8 j) | dipindah ke 28 Des | belum terupdate |
+| 19 Des | long-jorok (YT panjang) | – | – | **ERROR (batas YT, satu-satunya posting YT hari itu)** | – |
 
 ## Pola
 - **TikTok terkunci ±115–190 sejak 19 Nov**; pengecualian kertas-gajah 421 & pesawat-kabut 411 (keduanya naik di hari ke-2; pesawat 31 like = tertinggi). Belatung (rekor IG) tetap 163 di TT. **15 Des: lift-tidak-jatuh 464 → 3 dari 9 video sejak 6 Des ≥ 400 (0/17 pada 19 Nov–5 Des); ketiganya benda/makhluk kelihatan bergerak, 3 video abstrak tetap 151–168** → dugaan: aturan IG berlaku juga di TT (diuji 15–21 Des).
@@ -66,9 +68,12 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 - **Batas 1 posting YouTube/hari (16 Des):** handover Short & long-bekas error; 10 & 13 Des dua posting/hari masih lolos. Video panjang 2/2 gagal (32 & 2 views) dan kini memakan slot Short.
 - **19 Des: TT naik level** — 4/5 Short matang 12–16 Des 424–485 (handover abstrak 485 mematahkan "taruhan bahaya"); topik tidak lagi membedakan → fokus ke konversi follow. Prediksi IG 12 Des gagal (1 tepat/4 meleset); sinyal dini IG dihentikan (0/2).
 - **IG versi 2 (19 Des):** tinggi bila ada orang/makhluk terbawa/terancam di layar (lift 1.285, kereta 1.241, pesawat 1.177) vs listrik 570, pelampung 290, server 225, qris 155.
+- **20 Des: batas YouTube = jeda ±24 j antar-unggahan**, bukan per tanggal: long-jorok 19 Des ditolak walau satu-satunya posting YT hari itu (21,5 j setelah Short). 3/3 error sejak 16 Des < 24 j setelah unggahan sukses. Prediksi: long 22 & 26 Des 17:00 error.
+- **20 Des: jakarta-pompa TT 525 dalam ±26 j** — tertinggi sejak copenhill, pertama lewat 400 di hari ke-1. 5/7 Short 12–18 Des ≥ 400; yang tertinggal (youtube-cdn 193, listrik 181) tanpa benda bergerak di layar.
 - **Komentar hampir nol** sejak 22 Nov (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 20 Des: 7 Short 12–18 Des TT 394 / median 468 (7,6×) · YT 6 Short 1.314 (9,7×) · IG 736 / median 570 (20,4×); ret. TT 21,2%, IG 50,7%. vs 7 Short 5–11 Des: TT +105%, YT +24%, IG −35%. Sub YT ±0,9/1.000 views (9→17 Des).
 - 19 Des: 5 Short matang 12–16 Des TT 406 / median 466 (7,8×) · YT 6 Short 12–18 Des 1.304 (9,6×) · IG 913 / median 1.177 (25,4×); ret. TT 22,8%, IG 57,6%. vs 5 Short 5–11 Des: TT +153%, YT +27%, IG −17%. Sub YT ±0,7/1.000 views (9→18 Des).
 - 17 Des: 7 Short 9–15 Des TT 286 / median 178 (5,5×) · YT 1.121 (8,2×) · IG 1.010 / median 569 (28,1×); ret. TT 20,9%, IG 42,0%. Sub YT ±0,6/1.000 views (9→16 Des).
 - 16 Des: 7 Short 8–14 Des TT 243 / median 168 (4,7×) · YT 1.086 (8,0×) · IG 985 / median 568 (27,4×); ret. TT 21,7%, IG 40,1%. Sub YT ±0,5/1.000 views (deret Supermetrics direvisi; koreksi atas ±1,0).

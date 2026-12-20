@@ -73,6 +73,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] tikus-ranjau — Tikus raksasa APOPO mengendus ranjau darat (Tanzania) | Tikus ini dilatih jadi penjinak ranjau… dan dibayar pakai pisang.
 - [x] [P1] kulit-nila-luka-bakar — Kulit ikan nila jadi perban luka bakar (Fortaleza, Brasil) | Pasien luka bakar ini dibalut… pakai kulit ikan nila.
 - [ ] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
+- [ ] [P2] ginjal-babi — Ginjal babi hasil rekayasa gen dicangkok ke manusia | Pasien ini hidup dengan ginjal… dari babi.
 - [x] [P1] sarang-walet — Sarang burung walet dari air liur, dipanen & dibersihkan di Indonesia | Makanan semahal emas ini… terbuat dari ludah burung.
 - [ ] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
 - [x] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
@@ -90,7 +91,6 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P1] transplantasi-feses — Transplantasi mikrobiota feses untuk infeksi usus C. difficile | Dokter memasukkan kotoran orang sehat ke usus pasien… dan pasiennya sembuh.
 - [ ] [P2] dinding-es-fukushima — Dinding tanah beku 1,5 km di PLTN Fukushima Daiichi | Di Fukushima, tanahnya sengaja dibekukan… jadi tembok es sepanjang 1,5 kilometer.
 - [x] [P1] lak-kutu-permen — Shellac dari getah kutu lak melapisi permen & apel mengilap | Permen yang mengilap itu… dilapisi getah kutu.
-- [ ] [P2] ginjal-babi — Ginjal babi hasil rekayasa gen dicangkok ke manusia | Pasien ini hidup dengan ginjal… dari babi.
 - [x] [P1] siput-kerucut-pereda-nyeri — Racun siput kerucut jadi obat pereda nyeri (ziconotide) | Racun siput yang bisa membunuh manusia ini… jadi obat pereda nyeri.
 - [ ] [P2] jamur-jadi-kemasan — Akar jamur (miselium) ditumbuhkan jadi kemasan pengganti styrofoam | Kemasan ini nggak dibuat di pabrik… tapi ditumbuhkan dari jamur.
 - [x] [P1] madu-luka — Madu manuka steril jadi perban luka di rumah sakit | Luka yang susah sembuh ini… diobati pakai madu.
