@@ -15,6 +15,9 @@ Ari menyerahkan keputusan strategi untuk menaikkan followers, komentar, like ke 
 - Metrik YT di Buffer kadang basi > 24 jam.
 - **YouTube: maks 1 posting/hari** (Buffer error "daily posting limit" 16 Des: long-bekas & handover Short gagal; 10 & 13 Des dua posting masih lolos). **20 Des: lebih tepat jeda ±24 j** — long-jorok 19 Des 17:00 ditolak walau satu-satunya posting YT hari itu (21,5 j setelah Short 18 Des).
 
+## Aturan audiens
+Ringkasan pola minat penonton + skor topik + rencana followers: `analytics/ATURAN-AUDIENS.md` (21 Des, dari 182 posting).
+
 ## Profil
 - YouTube: https://www.youtube.com/@zuno-loop (UC1e3a5QkjTFIEiN0x1FyrgA)
 - Instagram: https://www.instagram.com/zunoloop
