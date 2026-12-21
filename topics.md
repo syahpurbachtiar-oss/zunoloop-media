@@ -73,7 +73,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] tikus-ranjau — Tikus raksasa APOPO mengendus ranjau darat (Tanzania) | Tikus ini dilatih jadi penjinak ranjau… dan dibayar pakai pisang.
 - [x] [P1] kulit-nila-luka-bakar — Kulit ikan nila jadi perban luka bakar (Fortaleza, Brasil) | Pasien luka bakar ini dibalut… pakai kulit ikan nila.
 - [ ] [P2] ginjal-babi — Ginjal babi hasil rekayasa gen dicangkok ke manusia | Pasien ini hidup dengan ginjal… dari babi.
-- [ ] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
+- [x] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
 - [x] [P1] sarang-walet — Sarang burung walet dari air liur, dipanen & dibersihkan di Indonesia | Makanan semahal emas ini… terbuat dari ludah burung.
 - [ ] [P2] telur-vaksin-flu — Vaksin flu ditumbuhkan di dalam telur ayam | Vaksin flu yang disuntikkan ke kamu… ditumbuhkan di dalam telur ayam.
 - [x] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
