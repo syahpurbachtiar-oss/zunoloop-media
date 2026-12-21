@@ -25,3 +25,17 @@ Dibuang: rice-cooker-otomatis (duplikat magiccom-magnet yang sudah dibuat).
 Sumber outlier (vidIQ `instagram_tiktok_outlier_search`, 7 Des): ATM @di.kasihpaham 668,9K (318×) · AC @akutahu_id 457K (22×) · es puter @pemburuhartakarun67 482K (36×) · charger @controlengineerid 106K (55×) · kunci @bukan.guffro 2,5M · mesin cukur @kitabedah.id 184K · bantalan jembatan @ceritateknik 352K (6,6×).
 4 topik P1 medis (11 Des) = usulan analitik dari data belatung-luka; **belum dicek outlier** (kredit vidIQ 0 s.d. 26 Des).
 Metrik sukses: rata-rata 4 video pertama IG ≥ 1.500 & YT ≥ 1.300 pada ±24 jam; topik P1 medis share IG ≥ 10.
+
+## Usulan tambahan 21 Des 2026 (review #6) — topik berskor 3
+
+Alasan: antrean `[ ]` tinggal 14 baris (±sampai pertengahan Feb 2027 setelah stok Buffer s.d. 25 Jan). Data 14–19 Des: TT memilih bahaya fisik yang kelihatan (jakarta 558, handover 489, burung 449, tsunami 468) dan IG memilih orang/makhluk yang bertindak serta medis (belatung 3.528 / 20 share, handover 1.242). Skor = kelihatan bertindak + taruhan + dekat (`ATURAN-AUDIENS.md`). Status: **usulan**, belum masuk topics.md. Fakta wajib dicek web oleh produksi (PLAYBOOK).
+
+```
+- [ ] [P1] serum-darah-kuda — Serum antibisa ular dibuat dari plasma darah kuda yang disuntik bisa sedikit-sedikit | Obat gigitan ular yang menyelamatkan nyawamu… dibuat dari darah kuda.
+- [ ] [P1] penisilin-jamur-roti — Penisilin berawal dari jamur yang mengotori cawan bakteri (Fleming, 1928) | Obat yang menyelamatkan ratusan juta orang… berawal dari jamur kotor di cawan.
+- [ ] [P1] ludah-kelelawar-vampir — Enzim penghancur gumpalan darah dari ludah kelelawar vampir (desmoteplase, uji stroke) | Ludah kelelawar penghisap darah ini… diteliti buat obat stroke.
+- [ ] [P2] pesawat-kena-petir — Pesawat tersambar petir tapi penumpang aman (badan logam = sangkar Faraday) | Pesawat ini disambar petir… dan penumpangnya nggak kenapa-kenapa.
+- [ ] [P2] airbag-30-milidetik — Kantong udara mobil mengembang dalam ±30 milidetik (sensor + ledakan kimia kecil) | Saat mobil tabrakan, kantong ini mengembang… lebih cepat dari kedipan matamu.
+- [ ] [P2] kereta-rem-gempa — Sistem deteksi gempa yang menghentikan kereta cepat sebelum guncangan besar tiba | Gempa belum terasa… tapi kereta cepat ini sudah ngerem duluan.
+```
+Catatan: tiga P1 medis mengisi kekosongan P1 (tinggal transplantasi-feses). Tiga P2 = bahaya fisik + penumpang (pola TT ≥ 400 dan IG handover/lift).

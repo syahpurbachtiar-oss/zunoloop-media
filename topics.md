@@ -72,18 +72,18 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P1] darah-biru-kepiting — Darah biru kepiting tapal kuda (uji LAL) untuk mengecek obat suntik & vaksin | Darah kepiting ini warnanya biru… dan dipakai buat ngecek obat suntikmu aman.
 - [x] [P2] tikus-ranjau — Tikus raksasa APOPO mengendus ranjau darat (Tanzania) | Tikus ini dilatih jadi penjinak ranjau… dan dibayar pakai pisang.
 - [x] [P1] kulit-nila-luka-bakar — Kulit ikan nila jadi perban luka bakar (Fortaleza, Brasil) | Pasien luka bakar ini dibalut… pakai kulit ikan nila.
-- [ ] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
 - [ ] [P2] ginjal-babi — Ginjal babi hasil rekayasa gen dicangkok ke manusia | Pasien ini hidup dengan ginjal… dari babi.
+- [ ] [P2] lalat-mandul — Teknik serangga mandul: jutaan lalat jantan mandul dijatuhkan dari pesawat (pabrik COPEG, Panama) | Tiap minggu, jutaan lalat sengaja dijatuhkan dari pesawat… supaya lalatnya punah.
 - [x] [P1] sarang-walet — Sarang burung walet dari air liur, dipanen & dibersihkan di Indonesia | Makanan semahal emas ini… terbuat dari ludah burung.
-- [ ] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
-- [x] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
 - [ ] [P2] telur-vaksin-flu — Vaksin flu ditumbuhkan di dalam telur ayam | Vaksin flu yang disuntikkan ke kamu… ditumbuhkan di dalam telur ayam.
+- [x] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
+- [ ] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
 - [x] [P1] kecoa-obat — Peternakan kecoa miliaran ekor di Xichang untuk obat luka | Di Tiongkok, miliaran kecoa sengaja diternak… buat dijadikan obat.
-- [ ] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
-- [x] [P1] gila-monster-diabetes — Ludah kadal Gila monster jadi obat diabetes (exenatide) | Ludah kadal beracun ini… jadi obat diabetes.
-- [ ] [P2] ice-stupa — Gletser buatan "ice stupa" di Ladakh menyimpan air untuk musim tanam | Di Himalaya, warga bikin gunung es sendiri… buat nyiram ladang.
-- [x] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
 - [ ] [P2] katak-tes-hamil — Tes kehamilan zaman dulu pakai katak cakar Afrika (uji Hogben) | Dulu, untuk tahu hamil atau nggak… dokter pakai katak.
+- [x] [P1] gila-monster-diabetes — Ludah kadal Gila monster jadi obat diabetes (exenatide) | Ludah kadal beracun ini… jadi obat diabetes.
+- [ ] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
+- [x] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
+- [ ] [P2] ice-stupa — Gletser buatan "ice stupa" di Ladakh menyimpan air untuk musim tanam | Di Himalaya, warga bikin gunung es sendiri… buat nyiram ladang.
 - [x] [P1] sapi-berjendela — Sapi berlubang (fistula rumen) untuk riset & cangkok mikroba perut | Sapi ini punya jendela di perutnya… dan dokter hewan bisa masukin tangan.
 - [ ] [P2] beton-bakteri — Beton yang menambal retaknya sendiri pakai bakteri (Delft) | Beton ini kalau retak… nambal sendiri pakai bakteri.
 - [x] [P1] lendir-siput-skincare — Lendir siput (snail mucin) dipanen jadi skincare | Krim wajah mahal ini isinya… lendir siput.
