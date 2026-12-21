@@ -77,7 +77,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P1] sarang-walet — Sarang burung walet dari air liur, dipanen & dibersihkan di Indonesia | Makanan semahal emas ini… terbuat dari ludah burung.
 - [ ] [P2] telur-vaksin-flu — Vaksin flu ditumbuhkan di dalam telur ayam | Vaksin flu yang disuntikkan ke kamu… ditumbuhkan di dalam telur ayam.
 - [x] [P1] bisa-ular-obat — Obat darah tinggi (captopril) berawal dari bisa ular jararaca Brasil | Obat darah tinggi yang diminum jutaan orang… berawal dari bisa ular.
-- [ ] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
+- [x] [P2] lebah-pagar-gajah — Pagar sarang lebah mengusir gajah dari ladang (Kenya) | Gajah seberat 5 ton ini… kabur gara-gara lebah.
 - [x] [P1] kecoa-obat — Peternakan kecoa miliaran ekor di Xichang untuk obat luka | Di Tiongkok, miliaran kecoa sengaja diternak… buat dijadikan obat.
 - [ ] [P2] katak-tes-hamil — Tes kehamilan zaman dulu pakai katak cakar Afrika (uji Hogben) | Dulu, untuk tahu hamil atau nggak… dokter pakai katak.
 - [x] [P1] gila-monster-diabetes — Ludah kadal Gila monster jadi obat diabetes (exenatide) | Ludah kadal beracun ini… jadi obat diabetes.
