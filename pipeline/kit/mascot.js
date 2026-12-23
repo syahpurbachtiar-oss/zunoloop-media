@@ -147,13 +147,17 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
   /* ---------- rambut / hijab ---------- */
   function hair(s, H) {
     const hm = hairMat(s.hair), R = H.R, h = H.head;
-    if (s.hairStyle === 'side' || s.hairStyle === 'short') {
+    if (s.hairStyle === 'side' || s.hairStyle === 'short' || s.hairStyle === 'bob') {
       // massa rambut atas (sedikit tebal & bervolume), belakang, samping menutupi pelipis
       mk(new THREE.SphereGeometry(R * 1.07, 56, 36, 0, Math.PI * 2, 0, Math.PI * .5), hm, h, [0, R * .3, -R * .1], [-.32, 0, 0], [1.0, 1.0, 1.05]);
       mk(new THREE.SphereGeometry(R * 1.04, 48, 28, Math.PI * .2, Math.PI * .6, Math.PI * .35, Math.PI * .42), hm, h, [0, R * .04, -R * .05], [0, Math.PI, 0]);
       for (const sd of [-1, 1]) mk(sph(R * .42, 24, 18), hm, h, [sd * R * .8, R * .32, R * .02], [0, 0, sd * .2], [.42, .85, 1.25]);
-      if (s.hairStyle === 'side') { // poni tebal menyapu dari belahan kiri ke kanan
-        mk(sph(R * .62, 32, 20), hm, h, [R * .1, R * .72, R * .52], [.7, .1, -.25], [1.6, .5, .95]);
+      if (s.hairStyle === 'bob') { // rambut perempuan sebahu: massa belakang + helai samping membingkai pipi
+        mk(sph(R, 40, 28), hm, h, [0, -R * .3, -R * .42], null, [1.1, 1.22, .72]);
+        for (const sd of [-1, 1]) mk(sph(R * .5, 28, 20), hm, h, [sd * R * .98, -R * .28, -R * .02], [0, 0, sd * .06], [.5, 1.85, 1.05]);
+      }
+      if (s.hairStyle === 'side' || s.hairStyle === 'bob') { // poni tebal menyapu dari belahan kiri ke kanan
+        mk(sph(R * (s.hairStyle === 'bob' ? .66 : .62), 32, 20), hm, h, [R * .1, R * .72, R * .52], [.7, .1, -.25], [1.6, .5, .95]);
         mk(sph(R * .45, 28, 18), hm, h, [-R * .5, R * .86, R * .36], [.4, 0, .3], [1.1, .6, 1.1]);
         mk(sph(R * .36, 24, 16), hm, h, [R * .66, R * .56, R * .5], [.7, 0, -.65], [1.25, .45, .85]);
       } else { mk(sph(R * .55, 28, 18), hm, h, [0, R * .6, R * .5], [.6, 0, 0], [1.7, .45, .85]); }
@@ -250,7 +254,11 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
       for (const sd of [-1, 1]) mk(new RBG(.9 * k, 4.2 * k, .4 * k, 2, .3 * k), rib, torso, [sd * 4.4 * k, 7.5 * k, torD / 2 + .05], [0, 0, sd * .35]);
     }
     if (s.zip) { mk(new THREE.BoxGeometry(.4 * k, torH - 1 * k, .25 * k), plain(0xd9dde2, .3, .8), torso, [0, torH / 2 + 1.5 * k, torD / 2 + .1]);
-      for (let i = 1; i < 4; i++) mk(new THREE.BoxGeometry(torW * 1.01, .25 * k, torD * 1.01), cloth(s.top, 'puffer'), torso, [0, i * torH / 4 + 1.5 * k, 0]); }
+      { const w = torW * 1.012 / 2, d = torD * 1.012 / 2, r = Math.min(w, d) * .8, sh = new THREE.Shape(); // jahitan puffer mengikuti sudut badan yang bulat (dulu kotak bersudut tajam → menonjol seperti duri dari samping)
+        sh.moveTo(-w + r, -d); sh.lineTo(w - r, -d); sh.absarc(w - r, -d + r, r, -Math.PI / 2, 0, false); sh.lineTo(w, d - r); sh.absarc(w - r, d - r, r, 0, Math.PI / 2, false);
+        sh.lineTo(-w + r, d); sh.absarc(-w + r, d - r, r, Math.PI / 2, Math.PI, false); sh.lineTo(-w, -d + r); sh.absarc(-w + r, -d + r, r, Math.PI, Math.PI * 1.5, false);
+        const sg = new THREE.ExtrudeGeometry(sh, { depth: .25 * k, bevelEnabled: false, curveSegments: 10 }).rotateX(-Math.PI / 2);
+        for (let i = 1; i < 4; i++) mk(sg, cloth(s.top, 'puffer'), torso, [0, i * torH / 4 + 1.375 * k, 0]); } }
     if (s.emblem) mk(new THREE.CircleGeometry(2.3 * k, 32), EMBLEM, torso, [-4.1 * k, torH * .72 + 1 * k, torD / 2 + .08]);
     if (s.print) mk(new THREE.PlaneGeometry(9 * k, 9 * k), s.print, torso, [0, torH * .5 + 1 * k, torD / 2 + .06]);
     if (s.bag) { mk(new RBG(6 * k, 5 * k, 2 * k, 4, .8 * k), plain(0xf1e6d3, .55), torso, [-5.5 * k, 3.5 * k, torD / 2 + 1 * k]);
@@ -376,6 +384,9 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
     // Anak kecil: kaos putih kerah oranye gambar dino, celana krem, sandal biru.
     adik: mkChar({ scale: .58, heightM: 1.0, headK: 1.3, legK: 20, torK: 16, skin: 0xbe8862, hair: 0x15110e, hairStyle: 'short', top: 0xf7f5f0, rib: 0xe8892e,
       print: dino('#c7782f', '#f1c48c'), pants: 0xcdb48c, shoe: 0x3a86d6, sole: 0x8a6a4a, shoeType: 'sandal', shortSleeve: true }),
+    // Perempuan dewasa generik (pasien/warga): rambut cokelat sebahu, baju merah muda tua. Bukan anggota keluarga.
+    wanita: mkChar({ scale: .94, heightM: 1.62, skin: 0xe2b79a, hair: 0x6e4f3c, brow: 0x6e4f3c, hairStyle: 'bob', top: 0xc97f8c, rib: 0xa96472,
+      pants: 0x4a5568, pantsKind: 'denim', shoe: 0xf2f2f2, sole: 0xd9d9d9, shoeType: 'sneaker' }),
     // Orang dewasa generik (penerima pesan, petugas, teknisi, orang asing/penyadap): topi + hoodie abu, sneaker.
     orang: mkChar({ scale: .98, heightM: 1.68, skin: 0xb98463, hair: 0x1a1512, hairStyle: 'cap', capColor: 0x2c3e66, top: 0x6b7280, rib: 0x4b5260,
       pants: 0x2b3038, pantsKind: 'denim', shoe: 0xf2f2f2, sole: 0xd9d9d9, shoeType: 'sneaker' }),

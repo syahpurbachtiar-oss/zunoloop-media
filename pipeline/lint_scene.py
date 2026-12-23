@@ -106,15 +106,20 @@ if re.search(r"(?<![a-z])(elang|burung|unggas|ayam|merpati)|bird|swallow|eagle|h
 if re.search(r"FX\.karaoke\((?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))+\)", code) or re.search(r"\bkY\s*=", code):
     F("R33", "FX.karaoke dipanggil dengan posisi y / variabel kY — subtitle wajib di posisi tetap sepanjang video. Bentrok wajah → geser kamera/maskot, bukan subtitle")
 
+# Cm() sudah berisi m() (kasus ginjal-babi 24 Des: label & selang terlempar jauh karena skala ganda)
+if re.search(r"\bCm\(\s*m\(", code): F("R28", "Cm(m(...)) = skala ganda; Cm() sudah berisi m(), tulis Cm(x,y,z) dalam meter")
+
 # R12/R16 riset
 if not rs: F("R12", "research.md tidak ada")
 else:
     if not re.search(r"\|\s*lokasi\s*\|", rs, re.I): F("R12", "tabel fakta research.md tidak punya kolom 'lokasi'")
     if not re.search(r"fakta visual", rs, re.I): F("R16", "research.md tidak punya tabel 'fakta visual' (warna/material/ukuran asli benda utama)")
-    locs = set()
+    locs = set(); li = None  # kolom lokasi dicari dari judul tabel (dulu selalu kolom ke-3 → tabel bernomor terbaca salah kolom)
     for row in re.findall(r"^\|([^\n]*)\|\s*$", rs, re.M):
-        cells = [c.strip() for c in row.split("|")]
-        if len(cells) >= 4 and cells[0] not in ("fakta", "benda", "---", "") and not set(cells[0]) <= set("-: "): locs.add(cells[2].lower())
+        cells = [c.strip() for c in row.split("|")]; low = [c.lower() for c in cells]
+        if "lokasi" in low: li = low.index("lokasi"); continue
+        if "benda" in low: li = None
+        if li is not None and len(cells) > li and not set(cells[0]) <= set("-: "): locs.add(low[li])
     locs -= {"lokasi", "", "—", "-"}
     if len(locs) > 2: C("R12", f"tabel fakta memuat beberapa lokasi {sorted(locs)} — pastikan semuanya fasilitas yang sama dengan judul")
 
