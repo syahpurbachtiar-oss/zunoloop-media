@@ -9,6 +9,7 @@
 // Ekspresi: normal, happy, shock, worried, think, wink
 // Kepala: C.ayah.head (Object3D) — pakai head.localToWorld(new THREE.Vector3(0, 12, 0)) untuk posisi emote.
 
+import { makeHands } from './hand.js';
 export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menatap kamera kecuali c.gaze diisi
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const mk = (g, mat, parent, pos, rot, sc) => { const o = new THREE.Mesh(g, mat); o.castShadow = o.receiveShadow = true;
@@ -180,38 +181,8 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
     }
   }
 
-  /* ---------- tangan dengan jari ---------- */
-  // tangan v2: jari & ibu jari bersendi (pangkal + ruas ujung) supaya bisa menggenggam HP secara natural tanpa menembus
-  function hand(skin, k, parent, sd) {
-    const g = new THREE.Group(); parent.add(g);
-    mk(new RBG(3.4 * k, 3.8 * k, 1.8 * k, 4, .8 * k), skin, g, [0, -1.6 * k, 0]);
-    const fingers = [];
-    for (let i = 0; i < 4; i++) { const len = (i === 0 || i === 3 ? .8 : 1) * k;
-      const base = new THREE.Group(); base.position.set((-1.2 + i * .8) * k, -3.4 * k, .1 * k); g.add(base);
-      mk(cap(.42 * k, 1.0 * len), skin, base, [0, -.75 * len, 0]);
-      const tip = new THREE.Group(); tip.position.y = -1.5 * len; base.add(tip); mk(cap(.4 * k, .7 * len), skin, tip, [0, -.55 * len, 0]);
-      fingers.push({ base, tip }); }
-    const tb = new THREE.Group(); tb.position.set(sd * -1.55 * k, -1.0 * k, .55 * k); g.add(tb);
-    mk(cap(.5 * k, .9 * k), skin, tb, [0, -.7 * k, 0]);
-    const tt = new THREE.Group(); tt.position.y = -1.4 * k; tb.add(tt); mk(cap(.46 * k, .65 * k), skin, tt, [0, -.55 * k, 0]);
-    g.userData = { fingers, tb, tt, sd, k };
-    setGrip(g, false);
-    return g;
-  }
-  // grip=false: santai. grip=true: memegang HP yang bertumpu di telapak (punggung HP z≈1.2k): jari lurus di belakang HP,
-  // ibu jari menyusuri tepi kiri HP lalu ruas ujungnya melengkung lembut ke depan (di depan layar, tidak menembus).
-  function setGrip(g, grip) { const { fingers, tb, tt, sd } = g.userData;
-    fingers.forEach((f, i) => { f.base.rotation.set(grip ? .08 : .2, 0, 0); f.tip.rotation.set(grip ? .1 : .25, 0, 0); });
-    if (grip) { tb.position.x = sd * -1.95 * g.userData.k; tb.rotation.set(-.55, 0, sd * .12); tt.rotation.set(-.5, 0, sd * .28); }
-    else { tb.position.x = sd * -1.55 * g.userData.k; tb.rotation.set(0, 0, sd * .7); tt.rotation.set(0, 0, sd * .25); } }
-
-  // genggam (revisi Ari 16 Nov 2026: benda yang dipegang harus benar-benar digenggam, bukan melayang di antara tangan)
-  // jari melengkung ±90° ke arah -z (sisi telapak), ibu jari menutup dari depan → membentuk lubang genggam di (0, -4,0k, -1,25k)
-  function setFist(g, on) { const { fingers, tb, tt, sd, k } = g.userData;
-    if (!on) return setGrip(g, false);
-    fingers.forEach(f => { f.base.rotation.set(1.45, 0, 0); f.tip.rotation.set(1.35, 0, 0); });
-    tb.position.x = sd * -1.7 * k; tb.rotation.set(1.05, 0, sd * .55); tt.rotation.set(.6, 0, sd * .5); }
-  const GRIP = k => [0, -4.0 * k, -1.25 * k]; // pusat lubang genggam (lokal tangan); sumbu genggam = sumbu X tangan
+  // tangan anatomis (R36): bentuk, sudut sendi, dan genggaman ada di kit/hand.js
+  const HANDS = makeHands(THREE);
 
   /* ---------- builder karakter ---------- */
   function build(s) {
@@ -267,17 +238,17 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
     const neck = new THREE.Group(); neck.position.y = torH + 1.2 * k; torso.add(neck);
     mk(taper(2.1 * k, 2.4 * k, 3.2 * k), skin, neck, [0, 1 * k, 0]);
     const headPivot = new THREE.Group(); headPivot.position.y = 2.6 * k; neck.add(headPivot);
-    const H = buildHead(s, k, headPivot); H.head.position.y = H.R * 1.0; hair(s, H);
+    const H = buildHead(s, k, headPivot); H.head.position.y = H.R * 1.0; H.R0 = H.R / k; H.chin = 5.3 - .1 * H.R0; H.face = .93 * H.R0; /* letak muka relatif bahu (satuan k) untuk pose tangan ke muka */ hair(s, H);
     if (s.hairStyle === 'hijab') { const hj = H.drape; mk(new THREE.CylinderGeometry(H.R * .95, torW * .62, 8 * k, 32, 1, true), hj, neck, [0, .2 * k, .3 * k]);
       mk(new RBG(torW * .95, 7 * k, torD * 1.08, 5, 3 * k), hj, torso, [0, torH - 1.6 * k, .4 * k]); }
     const arms = [-1, 1].map(sd => { const sh = new THREE.Group(); sh.position.set(sd * (torW / 2 + 1.4 * k), torH - 1.5 * k, 0); torso.add(sh);
-      const ua = 8.6 * k; mk(taper(2.6 * k, 2.3 * k, ua), s.shortSleeve ? top : sleeve, sh, [0, -ua / 2, 0]);
+      const ua = 8.6 * k; mk(taper(2.55 * k, 2.3 * k, ua), s.shortSleeve ? top : sleeve, sh, [0, -ua / 2, 0]); mk(sph(2.56 * k, 26, 20), s.shortSleeve ? top : sleeve, sh); /* bahu bulat menyambung, tanpa tepi terpotong */
       if (s.shortSleeve) mk(taper(2.0 * k, 1.9 * k, ua * .5), skin, sh, [0, -ua * .78, 0]);
       const el = new THREE.Group(); el.position.y = -ua; sh.add(el); mk(sph(2.3 * k, 18, 14), s.shortSleeve ? skin : sleeve, el);
-      const fa = 7.8 * k; mk(taper(2.25 * k, 1.9 * k, fa), s.shortSleeve ? skin : sleeve, el, [0, -fa / 2, 0]);
-      if (!s.shortSleeve) mk(taper(2.1 * k, 2.1 * k, 1.6 * k), rib, el, [0, -fa + .6 * k, 0]);
+      const fa = 7.8 * k; mk(s.shortSleeve ? taper(2.1 * k, .82 * k, fa) : taper(2.2 * k, 1.75 * k, fa), s.shortSleeve ? skin : sleeve, el, [0, -fa / 2, 0], null, s.shortSleeve ? [1, 1, .9] : null);
+      if (!s.shortSleeve) { mk(taper(1.95 * k, 1.72 * k, 1.8 * k), rib, el, [0, -fa + .75 * k, 0]); mk(new THREE.TorusGeometry(1.55 * k, .2 * k, 10, 30), rib, el, [0, -fa - .12 * k, 0], [Math.PI / 2, 0, 0]); }
       if (s.shortSleeve && s.rib) mk(new THREE.TorusGeometry(2.5 * k, .35 * k, 8, 24), rib, sh, [0, -ua * .5, 0], [Math.PI / 2, 0, 0]);
-      const wr = new THREE.Group(); wr.position.y = -fa; el.add(wr); const hd = hand(skin, k, wr, sd);
+      const wr = new THREE.Group(); wr.position.y = -fa; el.add(wr); const hd = HANDS.build(s.hand || 'pria', skin, k, wr, sd);
       return { sh, el, wr, sd, hand: hd }; });
     return { root, body, hips, torso, neck, head: headPivot, H, legs, arms, k, legLen };
   }
@@ -306,18 +277,48 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
     drop: { R: [1.85, .08, .1], L: [.06, .12, .2], torso: [.06, 0, 0], head: [.3, 0, 0] },
     cycle: { R: [1.2, .12, .5], L: [1.2, .12, .5], torso: [.32, 0, 0], head: [-.22, 0, 0], cycle: 1 },                 // menggenjot sepeda (statis): duduk di sadel (pinggul di sadel diatur scene), tangan di setang, kaki IK ke pedal (R31)                      // menjulurkan benda di tangan kanan ke atas wadah lalu melepasnya (buang ke tong)
   };
+  // Pose dengan sasaran tangan (IK): W = pergelangan relatif bahu (satuan k; x ke luar badan, y ke atas, z ke depan), pole = arah siku,
+  // f = arah jari, p = arah telapak, s = bentuk tangan (kit/hand.js). Fungsi (c)=> dipakai bila perlu ukuran kepala.
+  const TURUN = { W: [1.5, -15.7, 1.7], pole: [.3, 0, -1], f: [0, -1, .14], p: [-.9, 0, -.42], s: 'relax' };
+  const IKP = {
+    idle: { R: TURUN, L: TURUN },
+    wave: { R: { W: [6.6, 6.6, 5.2], pole: [.7, -1, -.25], f: [.05, 1, .04], p: [-.08, 0, 1], s: 'open' }, L: TURUN },
+    point: { R: { W: [.4, -1.2, 15.2], pole: [.5, -1, 0], f: [-.04, .02, 1], p: [-.75, -.65, 0], s: 'point' }, L: TURUN },
+    think: { R: c => ({ W: [-7.6, c.H.chin - (c.H.drape ? 3.4 : 4.6), c.H.face + (c.H.drape ? 4.6 : .6)], pole: [.35, -1, .15], f: [-.12, 1, -.18], p: [-.25, .1, -1], s: 'chin' }), L: { W: [-7.2, -9.6, 7.6], pole: [.8, -.8, -.35], f: [-1, .1, .08], p: [.05, .15, -1], s: 'relax' } },
+    shock: { R: c => ({ W: [c.H.R0 - 7.4, c.H.chin - 1.2, c.H.face - 1.6], pole: [.6, -1, -.2], f: [-.1, 1, -.12], p: [-.85, 0, -.5], s: 'claw' }) },
+    celebrate: { R: { W: [5.2, 12.6, 1.6], pole: [1, -.3, -.5], f: [-.06, 1, .05], p: [-.55, 0, .85], s: 'fist' }, L: { W: [3.6, -5.2, 9.2], pole: [.7, -1, -.4], f: [-.1, .85, .5], p: [-.95, .1, -.2], s: 'fist' } },
+    facepalm: { R: c => ({ W: [-7.4, c.H.chin + 3.0, c.H.face + 4.4], pole: [.6, -1, .3], f: [-.3, 1, -.1], p: [0, -.05, -1], s: 'flat' }), L: TURUN },
+    present: { R: { W: [2.4, -7.4, 10.4], pole: [.35, -1, -.7], f: [.35, .16, 1], p: [-.12, 1, -.1], s: 'flat' } },
+    show: { R: { W: [-.8, -5.4, 11.2], pole: [.6, -1, -.4], f: [-.16, .1, 1], p: [-1, -.05, 0], s: 'relax' }, L: TURUN },
+    work: { R: { W: [-1.2, -8.6, 10.2], pole: [.75, -1, -.4], f: [-.28, -.12, 1], p: [-.5, -1, -.1], s: 'relax' } },
+    crouch: { R: { W: [-.6, -8.8, 10.8], pole: [.7, -1, -.2], f: [-.1, -.35, 1], p: [-.35, -1, -.2], s: 'relax' } },
+  };
+  // bentuk & putaran pergelangan untuk pose bersudut tetap: [bentuk, putaran lengan bawah] — 1,25 rad = jempol di atas/depan (netral), 0 = telapak ke bawah
+  const TWIST = { hold: ['flat', 1.25], work: ['relax', .55], show: ['relax', 1.25], pour: ['relax', 1.25], drop: ['relax', .6], push: ['fist', .35], carry: ['relax', 1.25], walk: ['relax', 1.2], climb: ['claw', .15], ski: ['fist', 1.25], cycle: ['fist', .3] };
+  const v3 = a => V(a[0], a[1], a[2]), qx = new THREE.Quaternion(), basis = (x, y, z) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+  /** pasang lengan: bahu & siku dari sasaran pergelangan, lalu pergelangan dari arah jari + telapak (dibatasi rentang gerak manusia) */
+  function armIK(c, a, T) { const k = c.k, A = 8.6 * k, B = 7.8 * k, sd = a.sd, m = q => V(q[0] * sd, q[1], q[2]); const W = m(T.W).multiplyScalar(k); let D = W.length(); if (D > (A + B) * .992) { W.multiplyScalar((A + B) * .992 / D); D = (A + B) * .992; }
+    const n = W.clone().normalize(), pl = m(T.pole); pl.addScaledVector(n, -pl.dot(n)).normalize(); const x = (A * A - B * B + D * D) / (2 * D), E = n.clone().multiplyScalar(x).addScaledVector(pl, Math.sqrt(Math.max(0, A * A - x * x))), up = E.clone().normalize(), lo = W.clone().sub(E).normalize();
+    const Y = up.clone().negate(), Z = lo.clone().addScaledVector(up, -lo.dot(up)); if (Z.lengthSq() < 1e-6) Z.set(0, 0, 1).addScaledVector(up, -up.z); Z.normalize(); a.sh.quaternion.copy(basis(Y.clone().cross(Z), Y, Z)); const e = Math.acos(cl(up.dot(lo), -1, 1)); a.el.rotation.set(-e, 0, 0);
+    turn(a, a.sh.quaternion.clone().multiply(a.el.quaternion), m(T.f), m(T.p)); }
+  function turn(a, qF, f, p) { const Y = f.clone().normalize().negate(), Z = p.clone().negate(); Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const q = qF.clone().invert().multiply(basis(Y.clone().cross(Z), Y, Z)), e = new THREE.Euler().setFromQuaternion(q, 'YXZ');
+    let y = e.y * a.sd; if (y < -.45) y += 2 * Math.PI; e.y = a.sd * cl(y, -.2, 3.35); e.x = cl(e.x, -1.1, 1.1); e.z = cl(e.z, -.42, .42); a.wr.quaternion.setFromEuler(e); }
+  const mixT = (A, B, e) => ({ W: A.W.map((v, i) => v + (B.W[i] - v) * e), pole: A.pole.map((v, i) => v + (B.pole[i] - v) * e), f: slerp(A.f, B.f, e), p: slerp(A.p, B.p, e) });
+  const slerp = (a, b, e) => { const A = v3(a).normalize(), B = v3(b).normalize(); if (e <= 0) return a; if (e >= 1) return b; if (A.dot(B) < -.98) B.x += .25; const q = qx.setFromUnitVectors(A, B.normalize()).clone(), v = A.applyQuaternion(new THREE.Quaternion().slerp(q, e)); return [v.x, v.y, v.z]; };
   const lerp = (a, b, p) => a + (b - a) * p, cl = (v, a, b) => v < a ? a : v > b ? b : v, eo = x => 1 - Math.pow(1 - x, 3);
 
   function apply(c, name, u, ex) {
     const P = POSE[name] || POSE.idle, I = POSE.idle, e = eo(cl(u / .35, 0, 1));
     c.arms.forEach(a => { const tg = P[a.sd > 0 ? 'R' : 'L'], s0 = I[a.sd > 0 ? 'R' : 'L'];
-      a.sh.rotation.set(-lerp(s0[0], tg[0], e), 0, a.sd * lerp(s0[1], tg[1], e)); a.el.rotation.set(-lerp(s0[2], tg[2], e), 0, 0); });
+      a.sh.rotation.set(-lerp(s0[0], tg[0], e), 0, a.sd * lerp(s0[1], tg[1], e)); a.el.rotation.set(-lerp(s0[2], tg[2], e), 0, 0);
+      const ik = IKP[name], side = ik && (ik[a.sd > 0 ? 'R' : 'L'] || ik.R);
+      if (side) { let T = typeof side === 'function' ? side(c) : side; if (name === 'wave' && a.sd > 0) { const w = Math.sin(u * 8.5); T = { ...T, W: [T.W[0] + w * 1.5, T.W[1] - Math.abs(w) * .25, T.W[2]], f: [w * .34, 1, .04] }; } armIK(c, a, e < 1 ? mixT(TURUN, T, e) : T); if (!c.held || !c.held[a.sd]) a.hand.userData.shape('relax', T.s, Math.round(e * 12) / 12); }
+      else { const t = TWIST[name] || ['relax', 1.25]; a.wr.rotation.set(0, a.sd * t[1], 0); if (!c.held || !c.held[a.sd]) a.hand.userData.shape(t[0]); } });
     const br = Math.sin(u * 2.4) * .012;
     const [tx, ty, tz] = (P.torso || [0, 0, 0]).map(v => v * e); c.torso.rotation.set(tx + br, ty, tz);
     const [hx, hy, hz] = (P.head || [0, 0, 0]).map(v => v * e); c.head.rotation.set(hx + Math.sin(u * 1.3) * .025, hy + Math.sin(u * .9) * .05, hz);
     c.body.position.y = 0; c.hips.position.y = c.legLen; c.legs.forEach(l => { l.p.rotation.set(0, 0, 0); l.knee.rotation.set(0, 0, 0); l.foot.rotation.set(0, 0, 0); });
-    if (name === 'wave') c.arms[1].el.rotation.z = Math.sin(u * 10) * .45 * e;
-    if (name === 'celebrate') { c.body.position.y = Math.abs(Math.sin(u * 7)) * 4 * c.k; c.arms[1].sh.rotation.z += Math.sin(u * 14) * .1; }
+    if (name === 'celebrate') { c.body.position.y = Math.abs(Math.sin(u * 7)) * 4 * c.k; }
     if (name === 'shock') c.body.position.y = Math.max(0, Math.sin(cl(u / .25, 0, 1) * Math.PI)) * 2.5 * c.k;
     // jongkok alami (revisi Ari 26 Nov 2026): paha condong ke depan-bawah, lutut sedikit membuka ke samping, betis miring ±40°,
     // telapak rata di tanah (pergelangan menekuk 0,7 rad — dalam batas sendi), pinggul tepat setinggi rantai kaki (tidak melayang/tembus)
@@ -350,13 +351,35 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
     setExpr(c.H, ex || 'normal', blink, u);
   }
 
-  const mkChar = s => { const c = build(s); c.gaze = null; c.grip = (side, on) => setGrip(c.arms[side].hand, on); c.act = (name, u, ex) => { c.pose = name; c.arms.forEach(q => q.wr.rotation.set(0, 0, 0)); apply(c, name, u, ex); }; c.held = {};
+  const mkChar = s => { const c = build(s); c.gaze = null; c.grip = (side, on) => c.arms[side].hand.userData.shape(on ? 'flat' : 'relax');
+    c.shape = (side, bentuk) => c.arms.find(q => q.sd === side).hand.userData.shape(bentuk); /* 'relax' 'open' 'flat' 'point' 'fist' 'chin' 'claw' atau {f,t} */
+    c.act = (name, u, ex) => { c.pose = name; c.arms.forEach(q => q.wr.rotation.set(0, 0, 0)); apply(c, name, u, ex); }; c.held = {};
     // c.hold(sisi, benda): sisi +1 = tangan kanan, -1 = kiri. Benda dibuat dengan TITIK GENGGAM di origin dan sumbu pegangan sepanjang X lokal
     // (botol: badan botol sepanjang X; jerigen: gagang sepanjang X, badan di -Y). Benda jadi anak tangan → ikut tangan persis (tidak melayang).
     // c.hold(sisi, null) melepas. Tuang/miring: putar pergelangan lewat c.wrist(sisi, rx, ry, rz) SETELAH c.act().
     c.hold = (side, obj) => { const a = c.arms.find(q => q.sd === side), h = a.hand, prev = c.held[side];
-      if (prev && prev !== obj) h.remove(prev); c.held[side] = obj || null; if (!obj) { setFist(h, false); return; }
-      setFist(h, true); if (obj.parent !== h) h.add(obj); obj.position.set(...GRIP(c.k)); };
+      if (prev && prev !== obj) h.remove(prev); c.held[side] = obj || null; if (!obj) { h.userData.shape('relax'); return; }
+      if (obj.parent !== h) h.add(obj); obj.position.set(...h.userData.hold(obj)); };
+    // c.palm(sisi, benda): benda bertumpu di telapak yang menghadap ke atas (panggil setelah c.act). +Y benda = atas, +X benda = ke ujung jari.
+    c.palm = (side, obj, along) => { const a = c.arms.find(q => q.sd === side); armIK(c, a, { W: [1.8, -7.6, 11.4], pole: [.5, -1, -.6], f: [.12, .02, 1], p: [0, 1, 0] }); c.held[side] = obj; if (obj.parent !== a.hand) a.hand.add(obj); a.hand.userData.palm(obj, along); };
+    // c.tray(sisi, kotak): benda BERSISI DATAR ditumpu telapak rata (c.palm = telapak cekung, untuk benda kecil/bulat). Origin kotak = tengah dasarnya.
+    c.tray = (side, obj, along) => { c.palm(side, obj, along); c.arms.find(q => q.sd === side).hand.userData.tray(obj, along); };
+    // c.phone(sisi, hp): HP tegak dibaca pemegangnya. Benda HP: X = panjang (atas = -X untuk sisi 1, +X untuk sisi -1), +Y = layar, origin di tengah. Jari melingkari tepi jauh, jempol di tepi dekat.
+    c.phone = (side, obj, T = {}) => { obj.rotation.set(-Math.PI / 2, 0, 0); c.hold(side, obj); armIK(c, c.arms.find(q => q.sd === side), { W: [.4, -4.4, 10.6], pole: [.8, -1, -.3], f: [-.92, .30, .30], p: [-.20, .32, -1], ...T }); };
+    // c.press(sisi, titikDunia, normalKeluarDunia, arahJariDunia, kutub): telapak rata menempel pas pada bidang (sisi kotak, meja, kaca); tidak menembus
+    c.press = (side, pt, normal, fingers, pole = [.9, -1, -.4]) => { const a = c.arms.find(q => q.sd === side), k = c.k; c.root.updateMatrixWorld(true); const qT = c.torso.getWorldQuaternion(new THREE.Quaternion()).invert(), mir = v => { v.x *= side; return v; };
+      const h = a.hand.userData.flush(), n = mir(normal.clone().normalize().applyQuaternion(qT)), f = mir(fingers.clone().applyQuaternion(qT)); f.addScaledVector(n, -f.dot(n)).normalize(); const W = mir(c.torso.worldToLocal(pt.clone()).sub(a.sh.position)).divideScalar(k).addScaledVector(n, h / k).addScaledVector(f, -4.2);
+      armIK(c, a, { W: W.toArray(), pole, f: f.toArray(), p: n.clone().negate().toArray() }); };
+    // c.pen(sisi, alat, jariJariBatang): alat suntik/pena/sikat dijepit ujung jari; +X alat = ujung kerja, origin = titik jepit
+    c.pen = (side, obj, rad) => { const a = c.arms.find(q => q.sd === side); c.held[side] = obj; if (obj.parent !== a.hand) a.hand.add(obj); return a.hand.userData.pen(obj, rad); };
+    // c.tool(sisi, alat, ujungLokal, titikDunia, arahDunia, T): arahkan ujung alat yang SUDAH dipegang (c.pen/c.hold) tepat ke titik, alat menunjuk arahDunia (= +X alat).
+    // Mengembalikan jarak sisa ujung ke titik (satuan dunia). Hitung sekali saat awal, simpan rotasi sh/el/wr, lalu pasang ulang tiap frame.
+    c.tool = (side, obj, tip, target, dir, T = {}) => { const a = c.arms.find(q => q.sd === side), k = c.k, qT = new THREE.Quaternion(), loc = p => { const v = c.torso.worldToLocal(p.clone()).sub(a.sh.position).divideScalar(k); v.x *= side; return v; }; c.root.updateMatrixWorld(true); c.torso.getWorldQuaternion(qT).invert();
+      const D = dir.clone().normalize().applyQuaternion(qT), dl = V(1, 0, 0).applyQuaternion(obj.quaternion), q0 = new THREE.Quaternion().setFromUnitVectors(dl, D), pole = T.pole || [.7, -1, -.4], tg = loc(target), mir = v => [v.x * side, v.y, v.z]; let W = [tg.x, tg.y + 3, tg.z - 5], best = [1e9];
+      const go = ph => { const R = new THREE.Quaternion().setFromAxisAngle(D, ph).multiply(q0); armIK(c, a, { W, pole, f: mir(V(0, -1, 0).applyQuaternion(R)), p: mir(V(0, 0, -1).applyQuaternion(R)) }); c.root.updateMatrixWorld(true); const w = V(1, 0, 0).transformDirection(obj.matrixWorld).normalize(), e = new THREE.Euler().setFromQuaternion(a.wr.quaternion, 'YXZ'); return w.angleTo(dir.clone().normalize()) * 4 + Math.abs(e.x) * .5 + Math.abs(e.z); };
+      for (let it = 0; it < 9; it++) { if (it < 4) { best = [1e9]; for (let i = 0; i < 48; i++) { const x = go(i / 24 * Math.PI); if (x < best[0]) best = [x, i / 24 * Math.PI]; } } go(best[1]); const d = tg.clone().sub(loc(obj.localToWorld(tip.clone()))); W = [W[0] + d.x, W[1] + d.y, W[2] + d.z]; }
+      go(best[1]); return obj.localToWorld(tip.clone()).distanceTo(target); };
+    c.reach = (side, T) => armIK(c, c.arms.find(q => q.sd === side), T); // pose lengan bebas dengan sasaran tangan
     c.wrist = (side, rx = 0, ry = 0, rz = 0) => { c.arms.find(q => q.sd === side).wr.rotation.set(rx, ry, rz); };
     // c.aim(sisi, arahLokal, arahDunia): putar pergelangan (batas ±1,6 rad, sendi wajar) supaya arahLokal benda yang digenggam
     // menghadap arahDunia — mis. mulut botol ke depan-bawah saat menuang, atau badan jerigen tegak lurus ke bawah saat dijinjing.
@@ -365,10 +388,10 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
       c.root.updateMatrixWorld(true); const qp = new THREE.Quaternion(); a.wr.parent.getWorldQuaternion(qp);
       const qh = a.hand.quaternion.clone().multiply(obj.quaternion), tgt = worldDir.clone().normalize(), e = new THREE.Euler(), q = new THREE.Quaternion(), d = new THREE.Vector3();
       const score = (x, y, z) => { e.set(x, y, z); q.copy(qp).multiply(new THREE.Quaternion().setFromEuler(e)).multiply(qh); d.copy(localDir).applyQuaternion(q);
-        return -d.dot(tgt) + .03 * (Math.abs(x) + Math.abs(y) + Math.abs(z)); };
-      let best = [0, 0, 0], bs = score(0, 0, 0);
-      for (let x = -1.6; x <= 1.61; x += .2) for (let y = -1.6; y <= 1.61; y += .2) for (let z = -1.6; z <= 1.61; z += .2) { const v = score(x, y, z); if (v < bs) { bs = v; best = [x, y, z]; } }
-      for (let st = .1; st > .01; st /= 2) for (let it = 0; it < 6; it++) for (let i = 0; i < 3; i++) for (const sg of [-1, 1]) { const b = best.slice(); b[i] = Math.max(-1.6, Math.min(1.6, b[i] + sg * st)); const v = score(...b); if (v < bs) { bs = v; best = b; } }
+        return -d.dot(tgt) + .03 * (Math.abs(x) + Math.abs(y * side - 1.1) + 1.6 * Math.abs(z)) + .5 * (Math.max(0, Math.abs(x) - 1.15) + Math.max(0, Math.abs(z) - .5)); };
+      let best = [0, 1.1 * side, 0], bs = score(...best);
+      for (let x = -1.6; x <= 1.61; x += .2) for (let y_ = -.2; y_ <= 3.21; y_ += .2) for (let z = -1.0; z <= 1.01; z += .2) { const y = y_ * side, v = score(x, y, z); if (v < bs) { bs = v; best = [x, y, z]; } }
+      for (let st = .1; st > .01; st /= 2) for (let it = 0; it < 6; it++) for (let i = 0; i < 3; i++) for (const sg of [-1, 1]) { const b = best.slice(); b[i] = i === 1 ? side * Math.max(-.2, Math.min(3.3, (b[i] + sg * st) * side)) : Math.max(-1.6, Math.min(1.6, b[i] + sg * st)); const v = score(...b); if (v < bs) { bs = v; best = b; } }
       a.wr.rotation.set(...best); c.root.updateMatrixWorld(true); return 1 + bs; }; c.act('idle', 0, 'normal');
     c.root.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(c.root); c.height = b.max.y - b.min.y; c.heightM = s.heightM; return c; };
   const cast = {
@@ -376,16 +399,16 @@ export function makeCast(THREE, RBG, cam) { // cam opsional: mata otomatis menat
     ayah: mkChar({ scale: 1, heightM: 1.70, skin: 0xc68d63, hair: 0x15110e, hairStyle: 'side', top: 0x6f95cf, sleeve: 0xf1e5c6, rib: 0xf1e5c6, varsity: true,
       shirt: 0xbcd8f4, emblem: true, pants: 0x85888c, pantsKind: 'denim', shoe: 0x6a46c8, sole: 0x3b2a6b, shoeType: 'boot' }),
     // Istri: hijab hitam, jaket puffer teal, atasan pink, legging hitam, bot karet merah, tas selempang krem.
-    ibu: mkChar({ scale: .88, heightM: 1.55, skin: 0xe0ad8a, hair: 0x18181b, hairStyle: 'hijab', top: 0x2fbfb8, topKind: 'puffer', zip: true, shirt: 0xf3b7c6,
+    ibu: mkChar({ hand: 'wanita', scale: .88, heightM: 1.55, skin: 0xe0ad8a, hair: 0x18181b, hairStyle: 'hijab', top: 0x2fbfb8, topKind: 'puffer', zip: true, shirt: 0xf3b7c6,
       pants: 0x1d1d22, shoe: 0xd6302d, sole: 0xb02421, shoeType: 'boot', bag: true }),
     // Anak besar: kaos hijau muda gambar dino, jeans, sandal biru.
-    kakak: mkChar({ scale: .7, heightM: 1.25, headK: 1.18, legK: 22, torK: 17, skin: 0xb8805b, hair: 0x15110e, hairStyle: 'short', top: 0xd3e6b9, rib: 0x6f9a63,
+    kakak: mkChar({ hand: 'anak', scale: .7, heightM: 1.25, headK: 1.18, legK: 22, torK: 17, skin: 0xb8805b, hair: 0x15110e, hairStyle: 'short', top: 0xd3e6b9, rib: 0x6f9a63,
       print: dino('#5f9a5c', '#a9d39a'), pants: 0x2e5189, pantsKind: 'denim', shoe: 0x3a86d6, sole: 0x8a6a4a, shoeType: 'sandal', shortSleeve: true }),
     // Anak kecil: kaos putih kerah oranye gambar dino, celana krem, sandal biru.
-    adik: mkChar({ scale: .58, heightM: 1.0, headK: 1.3, legK: 20, torK: 16, skin: 0xbe8862, hair: 0x15110e, hairStyle: 'short', top: 0xf7f5f0, rib: 0xe8892e,
+    adik: mkChar({ hand: 'anak', scale: .58, heightM: 1.0, headK: 1.3, legK: 20, torK: 16, skin: 0xbe8862, hair: 0x15110e, hairStyle: 'short', top: 0xf7f5f0, rib: 0xe8892e,
       print: dino('#c7782f', '#f1c48c'), pants: 0xcdb48c, shoe: 0x3a86d6, sole: 0x8a6a4a, shoeType: 'sandal', shortSleeve: true }),
     // Perempuan dewasa generik (pasien/warga): rambut cokelat sebahu, baju merah muda tua. Bukan anggota keluarga.
-    wanita: mkChar({ scale: .94, heightM: 1.62, skin: 0xe2b79a, hair: 0x6e4f3c, brow: 0x6e4f3c, hairStyle: 'bob', top: 0xc97f8c, rib: 0xa96472,
+    wanita: mkChar({ hand: 'wanita', scale: .94, heightM: 1.62, skin: 0xe2b79a, hair: 0x6e4f3c, brow: 0x6e4f3c, hairStyle: 'bob', top: 0xc97f8c, rib: 0xa96472,
       pants: 0x4a5568, pantsKind: 'denim', shoe: 0xf2f2f2, sole: 0xd9d9d9, shoeType: 'sneaker' }),
     // Orang dewasa generik (penerima pesan, petugas, teknisi, orang asing/penyadap): topi + hoodie abu, sneaker.
     orang: mkChar({ scale: .98, heightM: 1.68, skin: 0xb98463, hair: 0x1a1512, hairStyle: 'cap', capColor: 0x2c3e66, top: 0x6b7280, rib: 0x4b5260,

@@ -199,6 +199,10 @@ const PARC=new THREE.Group();lab.add(PARC);{const c=new THREE.Group();c.position
  const t=ctex(420,260,(x,w,h)=>{x.fillStyle='#faf5e6';x.fillRect(0,0,w,h);x.fillStyle='#2c2822';x.textAlign='center';x.textBaseline='middle';x.font='bold 50px '+FONT;x.fillText('LAB TES',w/2,h*.26);x.fillText('KEHAMILAN',w/2,h*.5);x.font='bold 44px '+FONT;x.fillText('WATFORD',w/2,h*.78)});const p=mk(new THREE.PlaneGeometry(m(.124),m(.0768)),Ms({map:t,roughness:.8}),c,[-.028,-.018,.0795]);p.castShadow=false;
  mk(new THREE.PlaneGeometry(m(.024),m(.03)),Ms({color:0xa8323a,roughness:.7}),c,[.076,.045,.0795]).castShadow=false;
  const h=mk(new THREE.TorusGeometry(m(.03),m(.0035),10,30,PI),TWINE,PARC,[0,-.03,0]);h.castShadow=false}/* titik genggam = gagang tali di origin */
+/* paket ditumpu telapak: dasar kotak (18 cm di bawah gagang) = titik tumpu */
+const PTR=new THREE.Group();lab.add(PTR);function antar(c){PTR.add(PARC);PARC.position.set(0,m(.18),0);PARC.quaternion.setFromAxisAngle(V(0,1,0),PI/2);PTR.quaternion.identity();c.tray(1,PTR,.5);
+ c.reach(1,{W:[-4.6,-7.4,11.2],pole:[.8,-1,-.4],f:[-.30,.02,1],p:[0,1,0]});c.root.updateMatrixWorld(true); /* tangan kiri menumpu dasar, tangan kanan menahan sisi kotak */
+ const o=PARC.localToWorld(V(0,-m(.10),0)),s=[-1,1].map(q=>PARC.localToWorld(V(q*m(.103),-m(.10),0))).sort((x,y)=>c.torso.worldToLocal(x.clone()).x-c.torso.worldToLocal(y.clone()).x)[0];c.press(-1,s,s.clone().sub(o),V(0,.15,1))}
 COL.item(PARC,[-m(.05),-m(.105),0],[m(.05),-m(.105),0],m(.06),'paket pos');COL.item(URB,[0,m(.036),0],[0,m(.11),0],m(.032),'botol sampel');
 // paket pecah
 const BRK=new THREE.Group();lab.add(BRK);BRK.position.set(m(.05),m(TOPY),m(.1));
@@ -324,23 +328,22 @@ function armTo(c,sd,tg,elb){const a=c.arms.find(q=>q.sd===sd);const h=V(0,0,0);c
  ev(...bp);return best}
 
 
-/* katak duduk di telapak tangan terbuka (anak tangan → ikut tangan persis) */
-function palm(c,t){const a=c.arms.find(q=>q.sd===1),k=c.k;a.sh.rotation.set(-.62,0,.16);a.el.rotation.set(-1.12,0,0);a.wr.rotation.set(.17,PI,0);if(HFR.parent!==a.hand)a.hand.add(HFR);HFR.position.set(0,-2.7*k,-1.0*k);HFR.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0,-1,0),V(0,0,-1),V(1,0,0)));
- breathe(HF,t);HF.userData.legs.forEach(l=>{l.hip.rotation.y=-.36;l.knee.rotation.y=-2.58;l.ank.rotation.y=2.3})}
+/* katak duduk di telapak tangan terbuka (c.palm: ikut tangan persis) */
+function palm(c,t){c.palm(1,HFR,.40);breathe(HF,t);HF.userData.legs.forEach(l=>{l.hip.rotation.y=-.36;l.knee.rotation.y=-2.58;l.ank.rotation.y=2.3})}
 const HFR=new THREE.Group();lab.add(HFR);const HF=frog(HFR);
 COL.item(HFR,[-m(.03),m(.016),0],[m(.035),m(.016),0],m(.0145),'katak di tangan');
 for(const J of[J1,J2,J3])COL.item(J.F,[-m(.03),m(.016),0],[m(.035),m(.016),0],m(.0145),'katak di stoples');
 /* pose menyuntik (dihitung sekali saat awal → sama di semua worker) */
 const FTP=[.05,TOPY+.0125,.1],FTR=2.75;FT.position.copy(Cm(...FTP));FT.rotation.y=FTR;
-const INJ=(()=>{lab.add(WAN.root);at(WAN,.02,-.50,0);WAN.act('work',.5,'neutral');WAN.hold(1,SYR);lab.updateMatrixWorld(true);const leg=FT.userData.legs.map(l=>l.hip.localToWorld(Cm(.026,.0075,0))).sort((a,b)=>a.x-b.x)[0];
- const a=WAN.arms.find(q=>q.sd===1);const h=leg.clone().add(Cm(-.06,.07,-.05));const d=V(.62,-.62,.48).normalize();let e=0;for(let i=0;i<7;i++){armTo(WAN,1,h);WAN.aim(1,V(1,0,0),d);lab.updateMatrixWorld(true);const tp=SYR.localToWorld(Cm(...TIP));e=tp.distanceTo(leg)/U;h.add(leg.clone().sub(tp))}
- const R_=[a.sh,a.el,a.wr].map(o=>o.rotation.clone());const b=WAN.arms.find(q=>q.sd===-1);armTo(WAN,-1,Cm(-.19,TOPY+.05,.03));b.wr.rotation.set(.25,PI,0);const L_=[b.sh,b.el,b.wr].map(o=>o.rotation.clone());WAN.hold(1,null);window.__inj=e;return {R_,L_}})();
-function inject(){WAN.act('work',.5,'neutral');WAN.hold(1,SYR);for(const [sd,k] of[[1,'R_'],[-1,'L_']]){const a=WAN.arms.find(q=>q.sd===sd);[a.sh,a.el,a.wr].forEach((o,i)=>o.rotation.copy(INJ[k][i]))}}
+const INJ=(()=>{lab.add(WAN.root);at(WAN,.02,-.50,0);WAN.act('work',.5,'neutral');lab.updateMatrixWorld(true);const leg=FT.userData.legs.map(l=>l.hip.localToWorld(Cm(.026,.0075,0))).sort((a,b)=>a.x-b.x)[0];
+ WAN.pen(1,SYR,m(.0085));const e=WAN.tool(1,SYR,Cm(...TIP),leg,V(-.35,-.62,.62))/U;const g=o=>WAN.arms.map(a=>[a.sh,a.el,a.wr].map(q=>q.rotation.clone()));
+ const L=WAN.arms.find(q=>q.sd===-1),s0=WAN.torso.worldToLocal(Cm(-.17,TOPY+.075,-.02)).sub(L.sh.position).divideScalar(WAN.k);WAN.reach(-1,{W:[-s0.x,s0.y,s0.z],pole:[.9,-.6,-.4],f:[-.25,-.30,1],p:[-.1,-1,-.3]});const r=g();WAN.hold(1,null);window.__inj=e;console.log('INJ sisa mm',(e*1000).toFixed(2));return r})();
+function inject(){WAN.act('work',.5,'neutral');WAN.shape(-1,'flat');WAN.pen(1,SYR,m(.0085));WAN.arms.forEach((a,k)=>[a.sh,a.el,a.wr].forEach((o,i)=>o.rotation.copy(INJ[k][i])))}
 
 /* ================= reset ================= */
 const PROPS=[RUL,URB,BRK,KG,TRY,TOW,FT,RACK,TPK,...CARD];
-function reset(t){[A,ORG,IBU,WAN].forEach(c=>{c.hold(1,null);c.hold(-1,null)});outfit('pos');
- PROPS.forEach(o=>o.visible=false);PARC.visible=false;SYR.visible=false;HFR.visible=false;if(PARC.parent!==lab)lab.add(PARC);if(SYR.parent!==lab)lab.add(SYR);if(HFR.parent!==lab)lab.add(HFR);
+function reset(t){[A,ORG,IBU,WAN].forEach(c=>{c.hold(1,null);c.hold(-1,null)});SYR.quaternion.identity();HFR.quaternion.identity();PARC.quaternion.identity();outfit('pos');
+ PROPS.forEach(o=>o.visible=false);PARC.visible=false;SYR.visible=false;HFR.visible=false;if(PARC.parent!==lab)lab.add(PARC);if(PTR.parent!==lab)lab.add(PTR);if(SYR.parent!==lab)lab.add(SYR);if(HFR.parent!==lab)lab.add(HFR);
  for(const J of[J1,J2,J3]){J.g.visible=true;J.F.position.set(0,m(PLY+.0004),0);J.F.rotation.set(0,0,0);fpose(J.F,0);breathe(J.F,t,1);J.F.traverse(o=>{if(o.isMesh&&o.material===FXR)o.material=FSK});J.eg.im.visible=true}
  J1.g.position.set(0,m(TOPY),m(.16));J2.g.visible=false;J1.F.rotation.y=.35;eggs(J1,0,NOEGG);EGIN.im.visible=false;
  night(0);setClk(10.15);AF.forEach((f,i)=>{breathe(f,t,i*1.7);fpose(f,0);f.visible=true});swim(t);SYR.userData.set(1);STK.userData.ln.forEach(o=>o.scale.set(1,1,1));
@@ -364,8 +367,8 @@ S(0,0,{set:'lab',who:['wanita'],near:.01,st:(u,T,t)=>{reset(t);hookState(u,t)},c
 S(1,0,{set:'apo',who:['ibu'],st:(u,T,t)=>{reset(t);at(IBU,-.20,-.35,.25);IBU.act('think',u+.4,'sad')},cam:(u)=>P(.36,1.55,2.4-u*.03,.24,1.10,-1.0,52),fx:(u)=>{FX.emote('?',IBU.H.head.localToWorld(V(IBU.H.R*1.4,IBU.H.R*1.0,0)),u-.6)}});
 S(1,.55,{set:'apo',who:['ibu'],st:(u,T,t)=>{reset(t);at(IBU,-.20,-.35,.25);IBU.act('think',u+2.8,'sad')},cam:(u)=>P(-.02,1.42,.98-u*.03,-.10,1.13,-.35,48)});
 // K3 paket sampel lewat pos ke Watford
-S(2,0,{set:'lab',who:['orang','wanita'],st:(u,T,t)=>{reset(t);J1.g.visible=false;PARC.visible=true;at(ORG,-.30,.50,.22);ORG.act('show',t,'happy');ORG.hold(1,PARC);ORG.aim(1,V(0,-1,0),V(0,-1,0));at(WAN,.42,-.62,0);WAN.act('idle',t+1,'happy')},cam:(u)=>P(.10,1.42,2.8-u*.02,-.04,.95,0,50),fx:(u)=>{if(u>.8)FX.label('Kencing pasien',W_(PARC,.03,-.05,.07),u-1.0,150,-60)}});
-S(2,.48,{set:'lab',who:['orang'],near:.01,st:(u,T,t)=>{reset(t);J1.g.visible=false;PARC.visible=true;at(ORG,-.30,.50,.22);ORG.act('show',t,'happy');ORG.hold(1,PARC);ORG.aim(1,V(0,-1,0),V(0,-1,0))},cam:(u)=>{const c=W_(PARC,-.02,-.115,.05);return [c.clone().add(Cm(-.12+u*.012,.10,.62)),c.clone().add(Cm(0,-.045,0)),40]}});
+S(2,0,{set:'lab',who:['orang','wanita'],st:(u,T,t)=>{reset(t);J1.g.visible=false;PARC.visible=true;at(ORG,-.30,.50,.22);ORG.act('show',t,'happy');antar(ORG);at(WAN,.42,-.62,0);WAN.act('idle',t+1,'happy')},cam:(u)=>P(.10,1.42,2.8-u*.02,-.04,.95,0,50),fx:(u)=>{}});
+S(2,.48,{set:'lab',who:['orang'],near:.01,st:(u,T,t)=>{reset(t);J1.g.visible=false;PARC.visible=true;at(ORG,-.30,.50,.22);ORG.act('show',t,'happy');antar(ORG)},cam:(u)=>{const c=W_(PARC,-.02,-.115,.05);return [c.clone().add(Cm(-.12+u*.012,.10,.62)),c.clone().add(Cm(0,-.045,0)),40]}});
 // K4 botol pecah di jalan
 S(3,0,{set:'lab',near:.01,st:(u,T,t)=>{reset(t);J1.g.visible=false;BRK.visible=true;BRK.userData.pud.forEach((o,i)=>o.scale.setScalar(Math.max(.02,eo(cl((t-ST[3]-.2-i*.4)/2.6,0,1)))))},cam:(u)=>P(.24-u*.006,1.52,.52-u*.008,.085,.90,.135,42),fx:(u)=>{if(u>.7&&0)FX.label('Sampel tumpah',W_(BRK,.17,.002,.085),u-1.2,-60,-250)}});
 S(3,.5,{set:'lab',near:.01,st:(u,T,t)=>{reset(t);J1.g.visible=false;BRK.visible=true;BRK.userData.pud.forEach((o,i)=>o.scale.setScalar(Math.max(.02,eo(cl((t-ST[3]-.2-i*.4)/2.6,0,1)))))},cam:(u)=>P(.52-u*.01,1.16,.52,.13,.915,.13,38)});

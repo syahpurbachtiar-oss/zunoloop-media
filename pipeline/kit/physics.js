@@ -35,6 +35,11 @@ export function checkCast(THREE, C, scene, groundFn, opt = {}) {
     const t = c.torso.getWorldPosition(new THREE.Vector3()), h = c.head.getWorldPosition(new THREE.Vector3());
     if (![t.x, t.y, t.z, h.x, h.y, h.z].every(Number.isFinite)) { viol.push(`anatomi-nan-${k}`); continue; }
     if (h.distanceTo(t) / U > .9) viol.push(`kepala-lepas-${k}`);
+    // R36 tangan: pergelangan dalam rentang gerak manusia, jari tidak menembus muka/badan sendiri
+    for (const a of c.arms) { const hd = a.hand, S = hd.userData.S; if (!S) continue; const e = new THREE.Euler().setFromQuaternion(a.wr.quaternion, 'YXZ'); let tw = e.y * a.sd; if (tw < -1.2) tw += 2 * Math.PI;
+      if (Math.abs(e.x) > 1.25 || Math.abs(e.z) > .75) viol.push(`pergelangan-patah-${k}`); if (tw > 3.6) viol.push(`lengan-terpelintir-${k}`);
+      const R = c.H.R, pts = hd.userData.points(); for (const p of pts) { const q = c.H.head.worldToLocal(hd.localToWorld(p.clone())); if (Math.hypot(q.x / (.94 * R), (q.y + .02 * R) / (1.05 * R), q.z / (.9 * R)) < .90) { viol.push(`tangan-tembus-muka-${k}`); break; } }
+      for (const p of pts) { const q = c.torso.worldToLocal(hd.localToWorld(p.clone())); if (Math.abs(q.x) < 6.2 * c.k && Math.abs(q.z) < 3.4 * c.k && q.y > 3 * c.k && q.y < 17 * c.k) { viol.push(`tangan-tembus-badan-${k}`); break; } } }
     for (const a of c.arms) { const p = a.hand.getWorldPosition(new THREE.Vector3()); if (p.distanceTo(t) / U > 1.1) viol.push(`tangan-lepas-${k}`); }
     // 4) pose wajar & proporsional (revisi Ari 26 Nov 2026: "kalau jongkok ya jongkok yang natural" — kaki jongkok tampak seperti lepas sepatu).
     //    Sendi dalam batas anatomi; pergelangan kaki ≤0,75 rad (batas tekuk telapak saat jongkok); telapak yang menapak rata di pose diam;
@@ -48,7 +53,8 @@ export function checkCast(THREE, C, scene, groundFn, opt = {}) {
         if (ys.angleTo(yf) > .75) viol.push(`pergelangan-tertekuk-${k}`);
         box.setFromObject(l.foot); box.getCenter(v); fm.add(v); nf++;
         if (still && (box.min.y - groundFn(v.x, v.z)) / U < .04 && yf.angleTo(up) > .3) viol.push(`telapak-miring-${k}`); }
-      for (const a of c.arms) { const ex = a.el.rotation.x, sx = a.sh.rotation.x; if (ex < -2.7 || ex > .15) viol.push(`sendi-siku-${k}`); if (sx < -3.3 || sx > 1.3) viol.push(`sendi-bahu-${k}`); }
+      for (const a of c.arms) { const ex = a.el.rotation.x, _ = 0; if (ex < -2.7 || ex > .15) viol.push(`sendi-siku-${k}`); // bahu: arah lengan atas, bukan angka Euler (lengan IK memutar sumbu lengan) — tidak boleh menjulur jauh ke belakang badan
+        const ua = up.clone().negate().applyQuaternion(a.sh.quaternion); if (ua.z < -.87) viol.push(`sendi-bahu-${k}`); }
       if (still && nf) { fm.divideScalar(nf); const hp = c.hips.getWorldPosition(new THREE.Vector3()); if (Math.hypot(hp.x - fm.x, hp.z - fm.z) / U > .35) viol.push(`tidak-seimbang-${k}`); }
     }
   }

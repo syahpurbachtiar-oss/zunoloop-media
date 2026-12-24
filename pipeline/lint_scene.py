@@ -106,6 +106,11 @@ if re.search(r"(?<![a-z])(elang|burung|unggas|ayam|merpati)|bird|swallow|eagle|h
 if re.search(r"FX\.karaoke\((?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))*?,(?:[^()]|\([^()]*\))+\)", code) or re.search(r"\bkY\s*=", code):
     F("R33", "FX.karaoke dipanggil dengan posisi y / variabel kY — subtitle wajib di posisi tetap sepanjang video. Bentrok wajah → geser kamera/maskot, bukan subtitle")
 
+# R36 tangan & jari realistis (kasus katak-tes-hamil 25 Des: sudut pergelangan & letak benda ditebak manual → pegangan terlihat palsu)
+if "R36-ok" not in s:
+    if re.search(r"\.hand\.add\(", code): F("R36", "benda ditempel manual ke tangan (.hand.add) — pakai c.hold / c.pen / c.palm / c.tray supaya jari & kulit pas di permukaan benda")
+    if re.search(r"\bwr\.rotation\.(set\(|[xyz]\s*=)", code): F("R36", "sudut pergelangan ditulis manual — pakai c.reach / c.press / c.tool / c.aim (batas sendi manusia dihitung otomatis)")
+
 # Cm() sudah berisi m() (kasus ginjal-babi 24 Des: label & selang terlempar jauh karena skala ganda)
 if re.search(r"\bCm\(\s*m\(", code): F("R28", "Cm(m(...)) = skala ganda; Cm() sudah berisi m(), tulis Cm(x,y,z) dalam meter")
 

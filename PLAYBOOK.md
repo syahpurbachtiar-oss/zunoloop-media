@@ -72,8 +72,8 @@ Adegan 3D: K1–K2 tampilkan "bahan jijik/awal" (P1) atau aksi sehari-hari si ay
 - **SAFE ZONE teks**: y < 300 px (nama akun/"Audio asli"), y > 1500 px (caption/deskripsi aplikasi), dan x > 960 px (tombol like/share) tidak boleh berisi teks penting.
 - **TIDAK ADA YANG TUMPANG TINDIH (revisi Ari 11 Nov 2026)**: teks apa pun (boom/SELAMAT!, ULANG, chip, label, subtitle) TIDAK boleh menutupi wajah karakter, emblem/dada jaket, layar HP, atau part yang dibahas; panah TIDAK boleh menimpa label tahap, label, chip, atau wajah. Caranya: setiap frame, setelah `FX.begin()`, daftarkan area terlindung: `FX.avoidPts(titikWajah, 18, true)`, `FX.avoidPts(titikEmblem, 8, true)`, `FX.avoidPts(sudutLayarHP, 4, true)` (lihat `render()` di `pipeline/examples/gps-einstein/scene.html`). FX lalu otomatis memindahkan/mengecilkan teks ke ruang kosong, memotong panah, dan menggeser subtitle. Kalau teks penting hilang karena tidak ada ruang, mundurkan kamera (beri langit/latar kosong), jangan matikan perlindungan.
 - **Label tahap** kini teks putih + garis tepi gelap + bayangan (terbaca di langit, laut, maupun luar angkasa) — jangan diganti hitam.
-- **Tangan**: jari & ibu jari bersendi; panggil `C.ayah.grip(1,true)` untuk tangan yang memegang HP (ibu jari menyusuri tepi lalu melengkung ke depan layar; jari menopang di belakang). Jari tidak boleh tampak patah/menekuk ke arah tidak wajar.
-- **Memegang HP**: HP bertumpu di telapak (punggung HP di depan telapak, jari & ibu jari di belakang/tepi) — tidak boleh ada jari/tangan masuk ke HP. Close-up layar HP = sudut pandang mata karakter (POV) dengan tangan memegang HP terlihat; sembunyikan lengan lain yang terlalu dekat kamera.
+- **Tangan**: pakai tangan anatomis kit (bagian 4b3, R36). Jari tidak boleh patah/menekuk ke arah tidak wajar; jangan mengatur jari atau pergelangan manual.
+- **Memegang HP**: `c.phone(sisi, hp)` — jari melingkari tepi jauh, jempol di tepi dekat, layar menghadap pemegangnya. Tidak boleh ada jari masuk ke HP. Close-up layar HP = sudut pandang mata karakter (POV) dengan tangan memegang HP terlihat; sembunyikan lengan lain yang terlalu dekat kamera.
 - **Analogi sehari-hari** minimal 1 (mis. "kayak penggaris: tidur gampang ditekuk, berdiri susah banget") dan konteks Indonesia (motor, sawah, gang, dll) bila relevan.
 - **Visual cerah & REALISTIS**: siang hari terang, tapi SEMUA objek (maskot, part, mesin, bangunan, lingkungan) 3D detail ala video mesin cuci: material PBR (logam/plastik/karet/kain/kaca/beton), bevel, baut, sambungan, tekstur. DILARANG gaya low-poly/kotak/kartun datar. Objek lingkungan di `kit-demo` (pohon kerucut, pipa polos, rumah sederhana) hanya placeholder — wajib diganti model detail sesuai topik.
 - **Ending (disepakati 11 Nov 2026)**: adegan "Selamat!" = close-up ayah selebrasi (dada ke atas, wajah utuh) + konfeti + `boom('SELAMAT!')` 1–2 detik → kamera mundur ke shot lebar yang proporsional (ayah boleh kecil di frame) → frame terakhir dibuat menyambung ke frame pembuka K1 (lokasi, angle, pose ayah sama) supaya video berulang mulus. **Revisi Ari 12 Nov 2026:** urutan akhir = close-up "Selamat!" → zoom out → bidikan lebar yang SAMA PERSIS dengan frame pertama setelah sampul (scene t=0: kamera, pose, ekspresi, FOV identik; satu fungsi pose `aK()` + `camA()` dipakai K1 dan K19). Di pose awal/akhir mulut ayah HARUS terlihat jelas (senyum kecil yang terbaca di bidikan lebar), jangan terlihat seperti tak punya mulut. Cek: ambil frame di 0.4 s dan frame terakhir `final.mp4` (ffmpeg `-ss 0.4` dan `-sseof -0.05`), bandingkan dengan Read — hanya subtitle yang boleh beda.
@@ -156,6 +156,34 @@ Aturan sinematografi (video harus atraktif, bukan asal):
 - **(24 Des 2026)** Tokoh nyata perempuan pakai `C.wanita` (perempuan dewasa generik, rambut sebahu), bukan `C.orang`.
 - **Tatapan SEMUA tokoh diisi sebelum `act()`** (19 Des 2026, madu-luka: zfight menandai mata peneliti; amber: qc R30 tidak deterministik): tokoh tanpa `c.gaze` menatap `cam.position` milik frame SEBELUMNYA (kamera baru diatur setelah `st`). Di `render(t)` isi `C.orang.gaze=sh.cam(u,T)[0].clone()` (sama seperti ayah) sebelum `sh.st`, dan di `st` tulis `TW.gaze=...` SEBELUM `TW.act(...)`.
 - **Fakta visual riset wajib terlihat** (19 Des 2026, lendir-siput: tabel fakta visual menyebut sarung tangan karet saat panen, render awal tangan telanjang): sebelum render penuh, cocokkan tiap baris tabel 'fakta visual' dengan pratinjau.
+
+### 4b3. Tangan & jari realistis (R36, 25 Des 2026)
+Acuan: seri horor "Lantai Tiga" (dokumen Project `claude/lantai-tiga/standar-visual.md`), tampilannya disetujui Ari. Bentuk tangan = MakeHuman (CC0) di `kit/hand.js` + `kit/hand_data.js`, dibuat ulang lewat `pipeline/tools/export_hand.py`.
+
+**Pilih fungsi menurut cara orang asli memegang benda itu** (semua dipanggil SETELAH `c.act()` dan posisi `root`):
+| Situasi | Fungsi | Sumbu benda |
+|---|---|---|
+| Botol, gelas, gagang, tongkat, tali jinjing | `c.hold(sisi, benda)` lalu `c.aim(sisi, arahLokal, arahDunia)` | X = sumbu yang digenggam, origin = titik genggam |
+| HP | `c.phone(sisi, hp)` | X = panjang, +Y = layar |
+| Pena, alat suntik, sikat kecil, obeng halus | `c.pen(sisi, alat, jariJariBatang)`; ujung harus kena titik → `c.tool(sisi, alat, ujungLokal, titik, arah)` | +X = ujung kerja, origin = titik jepit |
+| Benda kecil/bulat di telapak | `c.palm(sisi, benda, along)` | +Y = atas |
+| Kotak/nampan ditumpu | `c.tray(sisi, benda, along)` + tangan lain `c.press(...)` | origin = tengah dasar |
+| Telapak menempel bidang (sisi kotak, meja, kaca) | `c.press(sisi, titik, normalKeluar, arahJari)` | – |
+| Pose lengan bebas | `c.reach(sisi, {W, pole, f, p})`: W pergelangan dari bahu, f arah jari, p arah telapak | – |
+| Bentuk jari | `c.shape(sisi, 'relax'/'open'/'flat'/'tray'/'point'/'fist'/'chin'/'claw')` | – |
+
+`c.tool` menghitung banyak percobaan: panggil sekali saat awal, simpan rotasi sh/el/wr, pasang ulang tiap frame (contoh `INJ` di `examples/katak-tes-hamil`).
+
+**Parameter baku**
+- Panjang tangan ±62% tinggi muka (rentang 62–82%). Tangan pria, wanita, anak beda bentuk.
+- Jari menutup sampai MENYENTUH permukaan, tidak menembus, tidak menggantung. Saat rileks, jari makin menekuk ke arah kelingking.
+- Kepalan: empat jari terlipat sejajar, jempol melintang di DEPAN telunjuk + jari tengah.
+- Genggaman: empat jari dari satu sisi, jempol dari sisi lawan.
+- Pergelangan menekuk maksimal ±70° dan miring ±43°; putaran telapak dibagi ke lengan bawah, bukan di pergelangan saja.
+- Benda selebar telapak atau lebih (paket, nampan, panci) dibawa DUA tangan.
+- Dada-dada: telapak ke penonton, siku tetap, yang mengayun lengan bawah.
+
+**Cek wajib tiap shot bertangan**: pratinjau, lalu lihat dari dekat 3 sisi. Tanya: jempol di sisi yang benar? ujung jari ada yang muncul menembus benda? pergelangan patah? benda ditahan sesuatu, atau melayang?
 
 ### 4c. Cek visual (QC)
 `python3 -I pipeline/render.py $W shot <satu waktu tengah tiap adegan>` lalu Read `$W/contact.png`. Ambil frame di tengah SETIAP shot (bukan hanya tiap kalimat). Checklist per frame:
