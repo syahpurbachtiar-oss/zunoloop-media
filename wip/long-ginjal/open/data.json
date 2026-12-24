@@ -1,0 +1,74 @@
+{
+ "lines": [
+  "Hari ini kamu bangun, minum teh manis. Siangnya mi instan plus es kopi susu. Sorenya pegal, terus minum obat warung.",
+  "Normal, kan? Semua orang juga gitu.",
+  "Nah, ada dua organ seukuran kepalan tangan yang harus beresin semua itu. Tiap hari. Tanpa libur. Tanpa THR.",
+  "Namanya ginjal.",
+  "Tips menjaga ginjal udah banyak. Tapi nggak ada yang berani jawab kebalikannya. Jadi… kalau disengaja, gimana sih cara tercepat buat ngerusak ginjal?",
+  "Oke, sebelum ngerusak, kita kenalan dulu sama korbannya.",
+  "Bayangin ginjal itu laundry. Cabangnya dua, buka dua puluh empat jam. Yang dicuci bukan baju, tapi darahmu."
+ ],
+ "starts": [
+  0.35,
+  8.872,
+  11.269,
+  18.883,
+  20.483,
+  33.681,
+  37.239
+ ],
+ "durs": [
+  8.242,
+  2.117,
+  7.334,
+  1.15,
+  8.598,
+  3.277,
+  6.768
+ ],
+ "total": 45.407,
+ "ph": [
+  [
+   2.0,
+   3.42,
+   6.2,
+   7.32,
+   8.59
+  ],
+  [
+   9.86,
+   10.99
+  ],
+  [
+   11.91,
+   16.04,
+   16.86,
+   17.74
+  ],
+  [
+   20.03
+  ],
+  [
+   20.61,
+   22.45,
+   22.67,
+   24.77,
+   25.62,
+   26.81,
+   29.08
+  ],
+  [
+   34.36,
+   35.16,
+   36.96
+  ],
+  [
+   37.66,
+   39.26,
+   40.23,
+   41.55,
+   42.91,
+   44.01
+  ]
+ ]
+}
