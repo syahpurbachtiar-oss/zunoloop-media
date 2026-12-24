@@ -8,6 +8,7 @@ Ari menyerahkan keputusan strategi untuk menaikkan followers, komentar, like ke 
 **Boleh langsung:** urutan antrean `topics.md` (tanpa menghapus topik / mengubah `[-]`), dokumen strategi & analitik, eksperimen di luar PLAYBOOK lewat alat yang ada, daftar aksi manual Ari.
 
 ## Batas alat
+- **24 Des (keputusan Ari): analisis hanya dari Buffer; vidIQ & Supermetrics tidak dipakai lagi.** Followers/subscriber tidak ada di Buffer → dicatat hanya bila Ari memberi angkanya; selain itu "tidak dilacak".
 - Buffer gratis: first comment ditolak; tidak ada followers, sumber trafik, kurva retensi. Balas/pin komentar, live, duet: manual.
 - vidIQ 150 kredit/bulan, **habis 8 Des (0), reset 26 Des**; 24 Des: muncul 10 kredit add-on (5 dipakai untuk TT profile, 5 disimpan); dipakai juga chat lain. Channel YouTube & akun sosial belum terhubung di vidIQ (cek 13 Des: `vidiq_user_channels` kosong).
 - **Supermetrics YouTube (YT2):** trial habis 10 Des; masih ada 1 kueri AI gratis per hari (dipakai untuk subscriber). IG belum terhubung.
