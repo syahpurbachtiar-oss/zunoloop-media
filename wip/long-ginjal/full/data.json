@@ -1,0 +1,654 @@
+{
+ "T": {
+  "A1": {
+   "t": 0.35,
+   "e": 8.592,
+   "ph": [
+    2.0,
+    3.42,
+    6.2,
+    7.32
+   ],
+   "l": "Hari ini kamu bangun, minum teh manis. Siangnya mi instan plus es kopi susu. Sorenya pegal, terus minum obat warung."
+  },
+  "A2": {
+   "t": 8.872,
+   "e": 10.989,
+   "ph": [
+    9.86
+   ],
+   "l": "Normal, kan? Semua orang juga gitu."
+  },
+  "A3": {
+   "t": 11.269,
+   "e": 18.603,
+   "ph": [
+    11.91,
+    16.04,
+    16.86
+   ],
+   "l": "Nah, ada dua organ seukuran kepalan tangan yang harus beresin semua itu. Tiap hari. Tanpa libur. Tanpa THR."
+  },
+  "A4": {
+   "t": 18.883,
+   "e": 20.033,
+   "ph": [],
+   "l": "Namanya ginjal."
+  },
+  "A5": {
+   "t": 20.483,
+   "e": 29.081,
+   "ph": [
+    20.61,
+    22.45,
+    22.67,
+    24.77,
+    25.62,
+    26.81
+   ],
+   "l": "Tips menjaga ginjal udah banyak. Tapi nggak ada yang berani jawab kebalikannya. Jadi… kalau disengaja, gimana sih cara tercepat buat ngerusak ginjal?"
+  },
+  "A6": {
+   "t": 33.681,
+   "e": 36.959,
+   "ph": [
+    34.36,
+    35.16
+   ],
+   "l": "Oke, sebelum ngerusak, kita kenalan dulu sama korbannya."
+  },
+  "A7": {
+   "t": 37.239,
+   "e": 44.007,
+   "ph": [
+    37.66,
+    39.26,
+    40.23,
+    41.55,
+    42.91
+   ],
+   "l": "Bayangin ginjal itu laundry. Cabangnya dua, buka dua puluh empat jam. Yang dicuci bukan baju, tapi darahmu."
+  },
+  "A8": {
+   "t": 44.287,
+   "e": 48.315,
+   "ph": [
+    44.61,
+    47.3
+   ],
+   "l": "Di tiap cabang ada sekitar satu juta pegawai mungil. Namanya nefron."
+  },
+  "A9": {
+   "t": 48.595,
+   "e": 57.093,
+   "ph": [
+    48.81,
+    49.96,
+    50.8,
+    51.58,
+    54.48,
+    55.77,
+    56.41
+   ],
+   "l": "Kerjanya gini: darah masuk, disaring. Yang masih kepakai, kayak air dan gula, dibalikin. Yang kotor dibuang. Jadilah… pipis."
+  },
+  "A10": {
+   "t": 57.373,
+   "e": 65.398,
+   "ph": [
+    57.63,
+    60.93,
+    63.03
+   ],
+   "l": "Dalam sehari, laundry ini nyaring sekitar seratus empat puluh liter. Itu kira-kira tujuh galon air minum. Yang jadi pipis cuma satu sampai dua liter."
+  },
+  "A11": {
+   "t": 65.678,
+   "e": 72.969,
+   "ph": [
+    66.06,
+    68.72,
+    69.51,
+    71.61,
+    72.33
+   ],
+   "l": "Sambil nyuci, mereka juga ikut ngatur tekanan darah, jaga tulang, sampai nyuruh tubuh bikin sel darah merah. Gajinya? Nggak ada."
+  },
+  "A12": {
+   "t": 73.249,
+   "e": 77.353,
+   "ph": [
+    75.44
+   ],
+   "l": "Tapi laundry ini punya satu kelemahan. Pegawainya nggak bisa direkrut lagi."
+  },
+  "A13": {
+   "t": 77.633,
+   "e": 82.877,
+   "ph": [
+    77.84,
+    80.39,
+    82.09
+   ],
+   "l": "Nefron kamu dibikin waktu kamu masih di dalam kandungan. Habis itu, lowongannya ditutup. Selamanya."
+  },
+  "A14": {
+   "t": 83.157,
+   "e": 87.774,
+   "ph": [
+    83.47,
+    85.81
+   ],
+   "l": "Kalau ada yang tumbang, sisanya harus lembur. Kelamaan lembur, mereka ikut tumbang."
+  },
+  "A15": {
+   "t": 88.054,
+   "e": 93.415,
+   "ph": [
+    88.19,
+    89.78
+   ],
+   "l": "Artinya tugas kita simpel: bikin pegawai laundry ini tumbang secepat mungkin. Ayo, cetak notanya."
+  },
+  "B1": {
+   "t": 100.815,
+   "e": 107.616,
+   "ph": [
+    101.06,
+    103.91,
+    105.59
+   ],
+   "l": "Cara pertama ada di kulkas minimarket. Ambil minuman manis. Habisin. Besok ulang lagi."
+  },
+  "B2": {
+   "t": 107.896,
+   "e": 116.144,
+   "ph": [
+    108.03,
+    111.22,
+    113.24,
+    114.68
+   ],
+   "l": "Kemenkes nyaranin gula paling banyak lima puluh gram sehari, kira-kira empat sendok makan. Kita nggak usah ngitung. Namanya juga mau ngerusak."
+  },
+  "B3": {
+   "t": 116.424,
+   "e": 131.778,
+   "ph": [
+    119.95,
+    121.73,
+    124.14,
+    126.25,
+    128.44,
+    130.14
+   ],
+   "l": "Kebanyakan gula terus-terusan bisa berujung diabetes. Kalau gula darahnya tinggi terus, laundry kita kayak disuruh nyuci sirup. Saringan halusnya kerja kelewat keras, lama-lama rusak dan bocor. Protein yang harusnya disimpan malah ikut kebuang ke pipis."
+  },
+  "B4": {
+   "t": 132.058,
+   "e": 138.483,
+   "ph": [
+    133.3,
+    134.96,
+    136.51,
+    137.16,
+    137.95
+   ],
+   "l": "Biar makin mantap, tambahin mi instan. Bumbunya tuang semua. Kecap, saus, kerupuk."
+  },
+  "B5": {
+   "t": 138.763,
+   "e": 146.137,
+   "ph": [
+    141.41,
+    144.14
+   ],
+   "l": "Kebanyakan garam bikin tekanan darah naik. Padahal batasnya cuma satu sendok teh sehari, udah termasuk yang ngumpet di makanan."
+  },
+  "B6": {
+   "t": 146.417,
+   "e": 155.532,
+   "ph": [
+    148.96,
+    149.97,
+    151.35,
+    152.67
+   ],
+   "l": "Sekarang bayangin keran di laundry dibuka pol, siang malam, bertahun-tahun. Pipa kecilnya rusak, menyempit, dan pegawai di ujung nggak kebagian darah."
+  },
+  "B7": {
+   "t": 155.812,
+   "e": 165.189,
+   "ph": [
+    156.7,
+    159.06,
+    160.07,
+    161.05,
+    162.98,
+    164.1
+   ],
+   "l": "Yang serem, ginjal itu ikut ngatur tekanan darah. Ginjal rusak, tekanan naik. Tekanan naik, ginjal makin rusak. Muter terus, kayak mesin cuci."
+  },
+  "B8": {
+   "t": 165.469,
+   "e": 173.416,
+   "ph": [
+    169.13,
+    170.61,
+    172.25
+   ],
+   "l": "Diabetes dan darah tinggi ini dua penyebab utama gagal ginjal. Masalahnya cuma satu: butuh bertahun-tahun. Kita kan maunya cepat."
+  },
+  "C1": {
+   "t": 181.616,
+   "e": 185.495,
+   "ph": [
+    182.25,
+    183.57,
+    184.13
+   ],
+   "l": "Oke, kita butuh yang lebih ngebut. Buka kotak obat."
+  },
+  "C2": {
+   "t": 185.775,
+   "e": 192.051,
+   "ph": [],
+   "l": "Obat pereda nyeri kayak ibuprofen itu berguna kalau dipakai sesuai aturan. Tapi kita kan lagi nggak suka aturan."
+  },
+  "C3": {
+   "t": 192.331,
+   "e": 201.25,
+   "ph": [
+    192.59,
+    195.62,
+    197.91,
+    200.23
+   ],
+   "l": "Jadi minumnya terus-terusan, berbulan-bulan, tanpa tanya dokter atau apoteker. Terus pas lagi diare dan kurang cairan, minum lagi."
+  },
+  "C4": {
+   "t": 201.53,
+   "e": 209.346,
+   "ph": [
+    201.96,
+    204.31,
+    206.15,
+    207.92
+   ],
+   "l": "Padahal waktu tubuh kekurangan cairan, ginjal punya jurus darurat. Pintu masuknya dibuka lebar, biar darah tetap ngalir."
+  },
+  "C5": {
+   "t": 209.626,
+   "e": 215.34,
+   "ph": [
+    209.92,
+    212.62
+   ],
+   "l": "Nah, obat golongan ini bisa nahan pintu itu. Aliran darahnya seret, dan laundry-nya mendadak kering."
+  },
+  "C6": {
+   "t": 215.62,
+   "e": 220.104,
+   "ph": [
+    215.76,
+    217.86
+   ],
+   "l": "Kerusakannya bukan hitungan tahun lagi. Bisa dalam hitungan jam sampai hari."
+  },
+  "C7": {
+   "t": 227.704,
+   "e": 230.809,
+   "ph": [
+    228.13
+   ],
+   "l": "\"Ah, aku mah anti obat. Aku pilih yang alami.\""
+  },
+  "C8": {
+   "t": 231.089,
+   "e": 235.057,
+   "ph": [
+    231.42,
+    232.22
+   ],
+   "l": "Bagus. Cari jamu pegal linu yang sekali minum langsung cespleng."
+  },
+  "C9": {
+   "t": 235.337,
+   "e": 244.839,
+   "ph": [
+    235.46,
+    237.06,
+    241.8,
+    243.72
+   ],
+   "l": "November 2026, BPOM ngumumin tiga puluh sembilan produk herbal ilegal yang diam-diam dicampur obat kimia. Jadi kita nggak tahu nelen apa, dan dosisnya berapa."
+  },
+  "C10": {
+   "t": 245.119,
+   "e": 255.216,
+   "ph": [
+    245.44,
+    248.09,
+    249.38,
+    251.65,
+    253.49
+   ],
+   "l": "Yang beneran dari tanaman pun belum tentu aman. Awal sembilan puluhan, satu klinik pelangsing di Brussels, Belgia, ngasih pil herbal ke pasiennya. Ternyata tanamannya ketuker."
+  },
+  "C11": {
+   "t": 255.496,
+   "e": 261.215,
+   "ph": [
+    255.8,
+    257.65,
+    259.6
+   ],
+   "l": "Isinya jadi asam aristolokat, racun alami yang ngerusak ginjal. Korbannya lebih dari seratus orang."
+  },
+  "C12": {
+   "t": 261.495,
+   "e": 265.934,
+   "ph": [
+    261.88,
+    263.85,
+    264.72
+   ],
+   "l": "Yang terakhir ada di halaman rumah: belimbing. Iya, belimbing."
+  },
+  "C13": {
+   "t": 266.214,
+   "e": 273.083,
+   "ph": [
+    266.5,
+    267.89,
+    270.39
+   ],
+   "l": "Buah ini tinggi oksalat. Kalau dijus banyak-banyak terus diminum pas perut kosong, oksalatnya bisa jadi kristal yang nyumbat saluran ginjal."
+  },
+  "C14": {
+   "t": 273.363,
+   "e": 278.364,
+   "ph": [
+    273.59,
+    274.67
+   ],
+   "l": "Kasusnya jarang. Tapi buat orang yang ginjalnya udah sakit, makan separuh buah aja bisa bahaya."
+  },
+  "C15": {
+   "t": 278.644,
+   "e": 280.041,
+   "ph": [],
+   "l": "Alami belum tentu ramah."
+  },
+  "D1": {
+   "t": 288.241,
+   "e": 291.77,
+   "ph": [
+    289.26
+   ],
+   "l": "Cara keempat kelihatannya sehat: olahraga."
+  },
+  "D2": {
+   "t": 292.05,
+   "e": 299.868,
+   "ph": [
+    292.35,
+    293.9,
+    297.94
+   ],
+   "l": "Tapi jangan yang normal. Udah setahun rebahan, langsung ikut latihan paling berat. Siang bolong. Nggak minum."
+  },
+  "D3": {
+   "t": 300.148,
+   "e": 307.982,
+   "ph": [
+    301.75
+   ],
+   "l": "Kalau dipaksa kelewatan, sel otot bisa pecah dan isinya tumpah ke darah. Salah satunya protein bernama mioglobin."
+  },
+  "D4": {
+   "t": 308.262,
+   "e": 315.025,
+   "ph": [
+    309.59,
+    312.44
+   ],
+   "l": "Buat laundry kita, ini kayak ada yang nyuci karpet penuh lumpur. Saluran mampet, pegawainya tumbang massal."
+  },
+  "D5": {
+   "t": 315.305,
+   "e": 322.836,
+   "ph": [
+    317.29,
+    319.2
+   ],
+   "l": "Namanya rabdomiolisis. Tandanya otot sakit banget, badan lemas, dan pipis berubah warna kayak teh atau cola."
+  },
+  "D6": {
+   "t": 323.116,
+   "e": 330.932,
+   "ph": [
+    324.31,
+    326.24,
+    327.84
+   ],
+   "l": "Kalau kejadian, itu bukan waktunya bikin konten. Langsung ke IGD. Kalau cepat ditangani, ginjalnya masih bisa diselamatin."
+  },
+  "D7": {
+   "t": 338.732,
+   "e": 343.336,
+   "ph": [
+    340.87
+   ],
+   "l": "Kalau semua cara di Bumi masih kurang, tinggal satu lagi. Keluar dari Bumi."
+  },
+  "D8": {
+   "t": 343.616,
+   "e": 355.487,
+   "ph": [
+    346.15,
+    350.12
+   ],
+   "l": "Tim peneliti dari University College London ngecek data ginjal manusia dan hewan yang pernah ke luar angkasa. Ternyata cara ginjalnya ngolah garam berubah, dan itu bisa bikin batu ginjal lebih gampang muncul."
+  },
+  "D9": {
+   "t": 355.767,
+   "e": 362.358,
+   "ph": [
+    360.33
+   ],
+   "l": "Terus mereka ngasih tikus radiasi yang setara perjalanan bolak-balik ke Mars. Hasilnya, kerusakan permanen."
+  },
+  "D10": {
+   "t": 362.638,
+   "e": 368.91,
+   "ph": [
+    364.48
+   ],
+   "l": "Salah satu penelitinya bilang, astronaut mungkin aja sampai ke Mars. Tapi pulangnya bisa jadi butuh cuci darah."
+  },
+  "D11": {
+   "t": 369.19,
+   "e": 372.078,
+   "ph": [],
+   "l": "Dan setahu kami, di Mars belum ada BPJS."
+  },
+  "E1": {
+   "t": 375.078,
+   "e": 385.238,
+   "ph": [
+    376.81,
+    380.95,
+    382.09,
+    384.07
+   ],
+   "l": "Tapi ada yang aneh. Dari semua cara tadi, yang paling banyak ngerusak ginjal bukan Mars. Bukan belimbing. Tapi nota nomor satu. Yang paling lambat."
+  },
+  "E2": {
+   "t": 385.518,
+   "e": 387.552,
+   "ph": [],
+   "l": "Soalnya ginjal itu terlalu sopan."
+  },
+  "E3": {
+   "t": 387.832,
+   "e": 394.201,
+   "ph": [
+    391.18
+   ],
+   "l": "Waktu pegawainya tumbang, sisanya diam-diam lembur. Cucian tetap beres. Kamu nggak ngerasa apa-apa."
+  },
+  "E4": {
+   "t": 394.481,
+   "e": 400.561,
+   "ph": [],
+   "l": "Di Amerika, sekitar sembilan dari sepuluh orang dewasa dengan penyakit ginjal kronis nggak tahu kalau mereka sakit."
+  },
+  "E5": {
+   "t": 400.841,
+   "e": 408.664,
+   "ph": [
+    402.78
+   ],
+   "l": "Di Indonesia, kata Kemenkes, sepuluh tahun lalu pasiennya kebanyakan di atas lima puluh tahun. Sekarang yang umur tiga puluhan makin sering."
+  },
+  "E6": {
+   "t": 408.944,
+   "e": 418.511,
+   "ph": [
+    411.94
+   ],
+   "l": "Biaya BPJS buat gagal ginjal juga naik, dari dua koma tiga triliun rupiah di 2019 jadi lebih dari tiga belas triliun di 2025."
+  },
+  "E7": {
+   "t": 418.791,
+   "e": 423.796,
+   "ph": [],
+   "l": "Jadi cara paling ampuh ngerusak ginjal itu… cara yang nggak pernah kamu sadari."
+  },
+  "E8": {
+   "t": 425.596,
+   "e": 428.112,
+   "ph": [
+    426.08
+   ],
+   "l": "Terus kalau terlanjur rusak, bisa dibalikin nggak?"
+  },
+  "E9": {
+   "t": 428.392,
+   "e": 435.709,
+   "ph": [
+    428.56,
+    429.79,
+    431.16
+   ],
+   "l": "Tergantung. Kalau rusaknya mendadak, kayak gara-gara obat atau otot tadi, masih ada peluang pulih asal cepat ditangani."
+  },
+  "E10": {
+   "t": 435.989,
+   "e": 443.61,
+   "ph": [
+    438.42,
+    441.07,
+    442.7
+   ],
+   "l": "Tapi kalau pelan dan bertahun-tahun, nefron yang hilang nggak tumbuh lagi. Yang bisa dilakuin, jaga sisanya."
+  },
+  "E11": {
+   "t": 443.89,
+   "e": 455.331,
+   "ph": [
+    444.12,
+    446.82,
+    448.42
+   ],
+   "l": "Untungnya ada obat yang bisa memperlambat. Asal-usulnya unik: dari zat di kulit akar pohon apel. Ilmuwan ngembangin itu jadi obat yang bikin ginjal ngebuang kelebihan gula lewat pipis."
+  },
+  "E12": {
+   "t": 455.611,
+   "e": 460.665,
+   "ph": [],
+   "l": "Di satu uji klinis besar, risiko ginjalnya makin parah turun sekitar tiga puluh sembilan persen."
+  },
+  "E13": {
+   "t": 460.945,
+   "e": 465.21,
+   "ph": [
+    462.75
+   ],
+   "l": "Kalau laundry-nya beneran tutup, pilihannya tinggal cuci darah atau cangkok ginjal."
+  },
+  "E14": {
+   "t": 465.49,
+   "e": 473.59,
+   "ph": [
+    468.62,
+    470.86
+   ],
+   "l": "Cuci darah itu biasanya dua sampai tiga kali seminggu, sekitar empat jam sekali datang. Itu pun cuma gantiin sebagian kerja ginjal."
+  },
+  "E15": {
+   "t": 473.87,
+   "e": 477.391,
+   "ph": [
+    474.39
+   ],
+   "l": "Kerjaan yang selama ini… dikerjain gratis."
+  },
+  "F1": {
+   "t": 479.391,
+   "e": 483.266,
+   "ph": [],
+   "l": "Oke, sekarang kita tahu cara ngejaga ginjal. Tinggal dibalik."
+  },
+  "F2": {
+   "t": 483.546,
+   "e": 498.648,
+   "ph": [
+    483.68,
+    486.55,
+    488.4,
+    490.41,
+    493.16,
+    494.88,
+    495.73,
+    497.39
+   ],
+   "l": "Jangan jadiin minuman manis pengganti air putih. Jangan tuang semua bumbunya. Jangan minum obat kayak permen. Jangan percaya jamu yang terlalu cespleng. Jangan balas dendam ke gym. Dan tolong, jangan pindah ke Mars."
+  },
+  "F3": {
+   "t": 498.928,
+   "e": 503.087,
+   "ph": [
+    499.89,
+    500.87
+   ],
+   "l": "Terus, cek. Gula darah, tekanan darah, dan tes ginjal lewat darah dan pipis."
+  },
+  "F4": {
+   "t": 503.367,
+   "e": 509.847,
+   "ph": [
+    503.69,
+    505.95,
+    507.48
+   ],
+   "l": "Soalnya ginjal nggak bakal komplain. Dia bakal kerja terus, sampai suatu hari laundry-nya nggak buka lagi."
+  },
+  "F5": {
+   "t": 510.127,
+   "e": 514.475,
+   "ph": [
+    510.32,
+    510.67
+   ],
+   "l": "Jadi mumpung dua cabang ini masih buka… jangan ditambahin cuciannya."
+  }
+ },
+ "total": 526.075,
+ "starts": [],
+ "durs": [],
+ "lines": [
+  "x"
+ ]
+}
