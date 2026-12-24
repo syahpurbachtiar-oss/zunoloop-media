@@ -88,7 +88,7 @@ export function makeHands(THREE) {
     const C = pad.map((x, i) => x + s_[i] * (rad + D.r[5] * 1.1)), goal = C.map((x, i) => x + s_[i] * (rad + D.r[2] * 1.05) - d[i] * .02); d = n(sub(C, web)); let best = [1e9]; const cost = t => { const k = fk(D, { f: S.f, t }), p = k.T[3].map((x, i) => x * .75 + k.Q[3][i] * .25); return len(sub(p, goal)) + Math.max(0, t[2] - 40) * .002; };
     for (let o = -66; o <= 20; o += 12) for (let b = -30; b <= 40; b += 12) for (const m of [-10, 15, 40]) for (const i of [-10, 20, 50]) { const x = cost([o, b, m, i]); if (x < best[0]) best = [x, o, b, m, i]; }
     for (const st of [6, 3, 1]) for (let go = 1; go;) { go = 0; for (let q = 1; q < 5; q++) for (const s of [st, -st]) { const t = best.slice(1), lim = [[-70, 30], [-35, 45], [-15, 60], [-20, 70]][q - 1]; t[q - 1] = cl(t[q - 1] + s, ...lim); const x = cost(t); if (x < best[0] - 1e-5) { best = [x, ...t]; go = 1; } } }
-    S.t = best.slice(1); return { S, C, d, sisa: best[0] }; }
+    S.t = best.slice(1); return { S, C, d, s: s_, sisa: best[0] }; }
   const PEN = {}, FIST = {}, HOLD = new WeakMap();
   const fist = v => FIST[v] || (FIST[v] = close(v, 1, null, 1).S);
   function build(v, skin, k, parent, sd) { const g = new THREE.Group(); parent.add(g); const mat = skin.clone(); mat.vertexColors = true; const o = new THREE.Mesh(geometry(v, sd, SHAPES.relax), mat); o.castShadow = o.receiveShadow = true; o.scale.setScalar(LEN * k); g.add(o); const D = data(v), sc = LEN * k;
@@ -101,7 +101,7 @@ export function makeHands(THREE) {
       flush() { set(SHAPES.tray); const p = geometry(v, sd, SHAPES.tray).attributes.position; let z = 0; for (let i = 0; i < p.count; i++) if (p.getY(i) < -.06) z = Math.min(z, p.getZ(i)); return -z * sc; },
       tray(obj, along = .5) { this.palm(obj, along); obj.position.z = -this.flush(); },
       // pegang seperti pena: sumbu +X benda = ujung kerja, dijepit di titik origin benda; radM = jari-jari batang (satuan dunia)
-      pen(obj, rad) { const id = v + (rad / sc).toFixed(3), h = PEN[id] || (PEN[id] = pen(v, rad / sc)); set(h.S); obj.position.set(h.C[0] * sd * sc, h.C[1] * sc, h.C[2] * sc); obj.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(h.d[0] * sd, h.d[1], h.d[2])); return h.sisa; },
+      pen(obj, rad) { const id = v + (rad / sc).toFixed(3), h = PEN[id] || (PEN[id] = pen(v, rad / sc)); set(h.S); obj.position.set(h.C[0] * sd * sc, h.C[1] * sc, h.C[2] * sc); obj.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(h.d[0] * sd, h.d[1], h.d[2])); obj.userData.jepit = new THREE.Vector3(h.s[0] * sd, h.s[1], h.s[2]).applyQuaternion(obj.quaternion.clone().invert()).normalize(); return h.sisa; }, // jepit = arah jari→jempol (lokal benda): normal lembaran tipis
       // genggam benda: posisi benda & bentuk jari dihitung dari permukaannya (sekali per benda, disimpan)
       hold(obj) { const q = obj.quaternion, id = [v, sd, k, ...[q.x, q.y, q.z, q.w, obj.scale.x].map(a => a.toFixed(3))].join(); let m = HOLD.get(obj); if (!m) HOLD.set(obj, m = {}); if (!m[id]) m[id] = close(v, sd, obj, sc); const h = m[id]; set(h.S); return [0, h.c[1] * sc, h.c[2] * sc]; } }; return g; }
   return { build, SHAPES, fk: (v, S) => fk(data(v), S), data, close, geometry };

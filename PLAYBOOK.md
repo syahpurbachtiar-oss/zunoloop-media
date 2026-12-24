@@ -169,10 +169,19 @@ Acuan: seri horor "Lantai Tiga" (dokumen Project `claude/lantai-tiga/standar-vis
 | Benda kecil/bulat di telapak | `c.palm(sisi, benda, along)` | +Y = atas |
 | Kotak/nampan ditumpu | `c.tray(sisi, benda, along)` + tangan lain `c.press(...)` | origin = tengah dasar |
 | Telapak menempel bidang (sisi kotak, meja, kaca) | `c.press(sisi, titik, normalKeluar, arahJari)` | – |
+| Menunjuk ke benda/layar | `c.pointAt(sisi, titikDunia)` — jangan `act('point')` saja kalau yang ditunjuk ada di samping/belakang | – |
+| Minum, menuang, payung, barbel | `c.hold` lalu `c.tool(sisi, benda, ujungLokal, titik, arah, {axis, muka:[normalLokal, arahDunia, bobot]})`: `axis` = sumbu benda yang diarahkan (jempol sisi 1 ada di −X, jadi mulut botol/ujung payung = −X), `muka` = sisi yang harus menghadap kamera | X = sumbu genggam |
 | Pose lengan bebas | `c.reach(sisi, {W, pole, f, p})`: W pergelangan dari bahu, f arah jari, p arah telapak | – |
 | Bentuk jari | `c.shape(sisi, 'relax'/'open'/'flat'/'tray'/'point'/'fist'/'chin'/'claw')` | – |
 
 `c.tool` menghitung banyak percobaan: panggil sekali saat awal, simpan rotasi sh/el/wr, pasang ulang tiap frame (contoh `INJ` di `examples/katak-tes-hamil`).
+
+**Pelajaran video ginjal (25 Des 2026)**
+- Mulut botol harus di bibir: sasaran `c.H.mouth.getWorldPosition()`, tutup botol dilepas, arah dari pantat botol ke mulut turun ke dalam. Cek jarak sisa yang dikembalikan `c.tool` ≈ 0; kalau tidak, ganti arah/kutub atau dekatkan badan.
+- Benda besar (stoples, mangkuk, kotak): cari titik sentuh dengan raycast dari sisi tangan, lalu `c.press` di titik itu. Jangan taruh tangan di koordinat kira-kira.
+- Hitungan `c.tool`/`c.press` dilakukan sekali dari badan diam (`act('idle',1)`) SEBELUM `act` frame itu, simpan kuaternion sh/el/wr, pasang tiap frame. Kalau dihitung dari pose yang sedang bergerak, dua browser render memberi hasil beda (kedip). Contoh `siap()/pasang()/kena()` di `pipeline/examples/long-ginjal/2kit.js`.
+- Sakit perut/lapar: dua telapak menempel perut, satu di atas satu di bawah; bukan jari saling bersilang.
+- Pose IK memakai kuaternion; menimpa `sh.rotation`/`el.rotation` setelah `act` membuat pergelangan salah arah. Pakai `c.reach`.
 
 **Parameter baku**
 - Panjang tangan ±62% tinggi muka (rentang 62–82%). Tangan pria, wanita, anak beda bentuk.
