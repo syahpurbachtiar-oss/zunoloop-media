@@ -176,6 +176,14 @@ Acuan: seri horor "Lantai Tiga" (dokumen Project `claude/lantai-tiga/standar-vis
 
 `c.tool` menghitung banyak percobaan: panggil sekali saat awal, simpan rotasi sh/el/wr, pasang ulang tiap frame (contoh `INJ` di `examples/katak-tes-hamil`).
 
+**Cara tercepat: mulai dari `examples/long-diabetes/` (25 Des 2026)**
+- Waktu tiap kata dihitung otomatis: `tl.py` lalu `kata.py`. Di adegan pakai `w('B2','enam')` (kata ke-n: argumen ketiga), jangan ketik detik. Kalau suara diganti, semua adegan ikut bergeser sendiri.
+- Adegan ditulis berurutan dengan `N(waktuSelesai,{…})`; kartu dengan `kartu(i,waktuSelesai)`. Celah antaradegan tidak mungkin terjadi.
+- `sound.py` juga memakai `w()`, jadi efek suara ikut pas.
+- Suara: kalau `gemini-2.5-flash-preview-tts` habis jatah, `gemini-3.8-flash-tts` suara Puck masih bisa (balasannya sudah berupa berkas WAV: buang 44 byte pertama).
+- Teks di atas jalan merah: kuning atau putih, jangan merah muda. Batang perbandingan paling tinggi ±1,3 supaya angka muat di atasnya.
+- Benda yang dipakai beberapa adegan (kalender, meja, alat ukur) wajib disetel ulang posisi, putaran, dan skalanya di tiap adegan.
+
 **Video panjang berikutnya: mulai dari `examples/long-jantung/` (25 Des 2026)**
 - Urutan kerja yang terbukti: naskah → suara per grup (±5 grup) → `tl.py` → set & tokoh inti dulu (`pA1_tokoh`, `pA2_set`) → adegan per bagian + lembar → `lembar2.py` (3–4 titik tiap adegan) → `det.py` → render penuh → `sound.py`.
 - `det.py` membandingkan titik tengah semua adegan dengan urutan maju dan mundur. Beda >8 = ada keadaan yang bocor antaradegan (skala, warna, `visible`, posisi). Perbaiki di fungsi reset/pose bersama, jangan di satu adegan saja.

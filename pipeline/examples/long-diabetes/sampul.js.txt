@@ -1,0 +1,13 @@
+/* ================= sampul ================= */
+const pegTehC=LZ(()=>{const g=new THREE.Group();const o=gelasG(g,.62);o.isi(.88);o.g.rotation.z=-PI/2;o.g.position.set(m(.02),0,0);return g});
+const covG=prp(stu,g=>({L:[...Array(9)].map((_,i)=>gulaG(g,1))}));
+window.__cov=()=>{const t=1.0;for(const c of Object.values(CAST))if(c.root.parent)c.root.parent.remove(c.root);stu.add(A.root);dokter(false);BUN.forEach(b=>b.o.visible=false);A.root.userData.k0=A.root.userData.k0||A.root.scale.x;A.root.scale.setScalar(A.root.userData.k0);A.root.rotation.set(0,0,0);[1,-1].forEach(s=>A.hold(s,null));
+ stuC(0xff5a7a,1);const [a,b]=show(stu,PS,covG,gelasB[0]);cam.position.copy(Cm(0,1.25,3.0));cam.fov=36;cam.updateProjectionMatrix();cam.lookAt(Cm(0,.93,0));cam.updateMatrixWorld(true);
+ at(A,1.30,-.02,-.35);A.gaze=Cm(.4,1.0,.3);A.act('idle',1,'wink');A.hold(-1,pegTehC());A.tool(-1,pegTehC(),O0,Cm(.95,1.06,.40),V(-.52,.85,.08),{axis:X1});A.head.rotation.z=.1;
+ gelasB[0]().g.visible=false;
+ const n=pk(.46,.22,.24,1.10);n.g.position.y=m(-.10);n.f.set('shock',t,-.10,.30);n.arm(2.4,2.2);n.drops(.35,true);n.g.rotation.z=.04;n.tp.visible=false;n.f.brows.forEach((b,i)=>{b.position.y=m(.015+.075*1.95);b.rotation.z=(i?-1:1)*.25});
+ b.L.forEach((q,i)=>{q.reset();q.g.scale.setScalar(i<3?.55:.42);const P_=[[-.05,-.02,.98],[.26,-.02,1.05],[.57,-.02,1.0],[.20,.93,.55],[.40,1.20,.50],[.06,1.36,.45],[9,0,0],[9,0,0],[9,0,0]][i];q.g.position.set(...P_.map(m));q.f.set('happy',t+i*.7+.6);q.arm(1.5+.2*(i%3),1.5);q.g.rotation.set(0,.3*(hash(i)-.5),i<3?0:1.2*(hash(i+2)-.5))});
+ X.clearRect(0,0,W,H);R.render(stu,cam);
+ const g=(s,x,y,sz,c,rot)=>{X.save();X.translate(x,y);X.rotate(rot);X.font=`900 ${sz}px ${FONT}`;X.textAlign='left';X.textBaseline='middle';X.lineJoin='round';X.strokeStyle='#14213d';X.lineWidth=sz*.22;X.strokeText(s,0,0);X.fillStyle=c;X.fillText(s,0,0);X.restore()};
+ g('CARA',60,185,165,'#fff',-.03);g('TERCEPAT',60,360,165,'#fff',-.03);g('KENA',60,565,165,'#ffe14a',-.03);g('DIABETES',60,770,172,'#ffe14a',-.03);
+ CX.drawImage(canvas,0,0);CX.drawImage(OV,0,0);return CP.toDataURL('image/png').slice(22)};
