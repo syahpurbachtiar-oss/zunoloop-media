@@ -176,6 +176,13 @@ Acuan: seri horor "Lantai Tiga" (dokumen Project `claude/lantai-tiga/standar-vis
 
 `c.tool` menghitung banyak percobaan: panggil sekali saat awal, simpan rotasi sh/el/wr, pasang ulang tiap frame (contoh `INJ` di `examples/katak-tes-hamil`).
 
+**Video panjang berikutnya: mulai dari `examples/long-jantung/` (25 Des 2026)**
+- Urutan kerja yang terbukti: naskah → suara per grup (±5 grup) → `tl.py` → set & tokoh inti dulu (`pA1_tokoh`, `pA2_set`) → adegan per bagian + lembar → `lembar2.py` (3–4 titik tiap adegan) → `det.py` → render penuh → `sound.py`.
+- `det.py` membandingkan titik tengah semua adegan dengan urutan maju dan mundur. Beda >8 = ada keadaan yang bocor antaradegan (skala, warna, `visible`, posisi). Perbaiki di fungsi reset/pose bersama, jangan di satu adegan saja.
+- `beat(t,hz)`: hz harus tetap selama satu adegan. Kalau detaknya melambat, kirim fase yang sudah diintegralkan (`beat(1.2*u-.06*u*u,1)`), kalau tidak gambar bergetar.
+- Objek kerumunan (`crowd`) wajib diisi `at()` di SETIAP adegan yang memakai set itu.
+- Kuota suara gratis: 10 permintaan per hari per key; jangan ganti kalimat setelah kuota habis. Ragu kata terdengar apa: minta 2 model transkrip + lihat spektrogram.
+
 **Pelajaran video ginjal (25 Des 2026)**
 - Mulut botol harus di bibir: sasaran `c.H.mouth.getWorldPosition()`, tutup botol dilepas, arah dari pantat botol ke mulut turun ke dalam. Cek jarak sisa yang dikembalikan `c.tool` ≈ 0; kalau tidak, ganti arah/kutub atau dekatkan badan.
 - Benda besar (stoples, mangkuk, kotak): cari titik sentuh dengan raycast dari sisi tangan, lalu `c.press` di titik itu. Jangan taruh tangan di koordinat kira-kira.

@@ -1,0 +1,12 @@
+/* ================= sampul ================= */
+const pegRk=LZ(()=>{const g=new THREE.Group();const r=rokok(g,.95,.062);r.g.position.x=m(.42);return g});
+const covA=prp(stu,g=>({sm:asapS(g,26,0xffffff)}));
+window.__cov=()=>{const t=1.0;for(const c of Object.values(CAST))if(c.root.parent)c.root.parent.remove(c.root);stu.add(A.root);dokter(false);A.root.userData.k0=A.root.userData.k0||A.root.scale.x;A.root.scale.setScalar(A.root.userData.k0);A.root.rotation.set(0,0,0);[1,-1].forEach(s=>A.hold(s,null));
+ stuC(0x2fc47a,1);const [k,sm]=show(stu,JT,covA);cam.position.copy(Cm(0,1.25,3.0));cam.fov=36;cam.updateProjectionMatrix();cam.lookAt(Cm(0,.93,0));cam.updateMatrixWorld(true);
+ at(A,1.24,.0,-.35);A.gaze=Cm(.4,1.0,.3);A.act('idle',1,'wink');A.hold(-1,pegRk());A.tool(-1,pegRk(),O0,Cm(.80,1.30,.36),V(-.94,.10,.30),{axis:X1});A.head.rotation.z=.1;
+ const n=jt(.45,.24,.06,.90);n.g.position.y=m(-.13);n.mat.emissive=new THREE.Color(0xff2a10);n.mat.emissiveIntensity=.18;n.f.set('shock',t,.05,.45);n.arm(2.4,2.2);n.drops(.35,true);n.g.rotation.z=.05;
+ A.root.updateMatrixWorld(true);const e=pegRk().localToWorld(Cm(.95,0,0));sm.sm(3.1,e.x/m(1),e.y/m(1)+.02,e.z/m(1),.55,1.25);sm.g.traverse(o=>{if(o.isSprite)o.material.opacity=Math.min(1,o.material.opacity*1.6)});
+ X.clearRect(0,0,W,H);R.render(stu,cam);
+ const g=(s,x,y,sz,c,rot)=>{X.save();X.translate(x,y);X.rotate(rot);X.font=`900 ${sz}px ${FONT}`;X.textAlign='left';X.textBaseline='middle';X.lineJoin='round';X.strokeStyle='#14213d';X.lineWidth=sz*.22;X.strokeText(s,0,0);X.fillStyle=c;X.fillText(s,0,0);X.restore()};
+ g('CARA',60,185,165,'#fff',-.03);g('TERCEPAT',60,360,165,'#fff',-.03);g('SERANGAN',60,585,166,'#ffe14a',-.03);g('JANTUNG',60,800,190,'#ffe14a',-.03);
+ CX.drawImage(canvas,0,0);CX.drawImage(OV,0,0);return CP.toDataURL('image/png').slice(22)};

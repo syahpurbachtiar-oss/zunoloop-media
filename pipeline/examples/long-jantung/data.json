@@ -1,0 +1,644 @@
+{
+ "T": {
+  "A1": {
+   "t": 0.35,
+   "e": 10.099,
+   "ph": [
+    0.53,
+    2.07,
+    3.22,
+    4.52,
+    6.18
+   ],
+   "l": "Jam tujuh pagi. Kopi hitam, gorengan tiga, rokok sebatang. Siangnya dikejar bos. Malamnya begadang nonton bola."
+  },
+  "A2": {
+   "t": 10.379,
+   "e": 13.199,
+   "ph": [
+    11.78
+   ],
+   "l": "Hidup normal, kan? Tetangga juga gitu."
+  },
+  "A3": {
+   "t": 13.479,
+   "e": 22.262,
+   "ph": [
+    13.91,
+    14.99,
+    16.1,
+    19.23
+   ],
+   "l": "Sementara itu, di dalam dada, ada yang kerja terus sejak sebelum kamu lahir. Seratus ribu kali sehari. Nggak pernah cuti."
+  },
+  "A4": {
+   "t": 22.542,
+   "e": 24.328,
+   "ph": [],
+   "l": "Namanya jantung."
+  },
+  "A5": {
+   "t": 24.608,
+   "e": 33.632,
+   "ph": [
+    25.03,
+    27.58,
+    28.97
+   ],
+   "l": "Cara ngejaga jantung udah banyak yang bahas. Tapi kebalikannya? Jadi… kalau disengaja, gimana sih cara tercepat buat kena serangan jantung?"
+  },
+  "A6": {
+   "t": 38.432,
+   "e": 42.253,
+   "ph": [
+    38.62,
+    39.27,
+    40.25
+   ],
+   "l": "Oke, sebelum dirusak, kita kenalan dulu sama korbannya."
+  },
+  "A7": {
+   "t": 42.533,
+   "e": 51.406,
+   "ph": [
+    42.93,
+    45.02,
+    46.97
+   ],
+   "l": "Bayangin tubuhmu itu kota. Pembuluh darahnya jalan raya. Dan sel darah merah itu kurir motor, yang nganter oksigen ke semua rumah."
+  },
+  "A8": {
+   "t": 51.686,
+   "e": 58.195,
+   "ph": [
+    52.13,
+    54.23
+   ],
+   "l": "Jantung itu kantor pusatnya. Tiap hari dia ngirim sekitar tujuh ribu liter darah ke seluruh kota."
+  },
+  "A9": {
+   "t": 58.475,
+   "e": 66.0,
+   "ph": [
+    58.98,
+    59.87,
+    62.32,
+    63.9
+   ],
+   "l": "Lucunya, kantor pusat ini juga butuh dikirimin. Dalamnya penuh darah, tapi ototnya nggak bisa asal ambil."
+  },
+  "A10": {
+   "t": 66.28,
+   "e": 74.698,
+   "ph": [
+    66.62,
+    70.15
+   ],
+   "l": "Jatahnya cuma lewat beberapa jalan kecil yang nempel di luar. Namanya arteri koroner. Lebarnya cuma tiga sampai empat milimeter."
+  },
+  "A11": {
+   "t": 74.978,
+   "e": 84.546,
+   "ph": [
+    75.41,
+    77.76,
+    80.32,
+    82.07
+   ],
+   "l": "Selama jalan itu lancar, aman. Tapi kalau satu jalan aja mampet total, otot di ujungnya kelaparan, terus mati. Itulah serangan jantung."
+  },
+  "A12": {
+   "t": 84.826,
+   "e": 91.714,
+   "ph": [
+    85.3,
+    87.18,
+    89.92,
+    90.41
+   ],
+   "l": "Artinya tugas kita simpel: bikin jalan ke kantor pusat macet total. Ayo, keluarin surat tilangnya."
+  },
+  "B1": {
+   "t": 98.314,
+   "e": 105.719,
+   "ph": [
+    98.51,
+    99.53,
+    100.51,
+    100.83,
+    101.91,
+    104.46
+   ],
+   "l": "Cara pertama paling populer. Di Indonesia, pelakunya sekitar tujuh puluh juta orang. Merokok."
+  },
+  "B2": {
+   "t": 105.999,
+   "e": 114.841,
+   "ph": [
+    106.41,
+    108.64,
+    110.86,
+    112.09,
+    113.07
+   ],
+   "l": "Racun dari asapnya masuk ke darah, terus ngerusak lapisan dalam jalan. Yang tadinya licin, jadi kasar dan gampang lengket."
+  },
+  "B3": {
+   "t": 115.121,
+   "e": 125.325,
+   "ph": [
+    115.46,
+    116.27,
+    118.09,
+    119.95,
+    122.08,
+    123.45
+   ],
+   "l": "Sekalian, ada karbon monoksida. Gas ini nyerobot jok kurir, tempat yang harusnya buat oksigen. Kurirnya tetap jalan, tapi paketnya kosong."
+  },
+  "B4": {
+   "t": 125.605,
+   "e": 129.511,
+   "ph": [
+    126.42,
+    127.64
+   ],
+   "l": "Terus ada yang bilang: ah, aku mah cuma sebatang sehari."
+  },
+  "B5": {
+   "t": 129.791,
+   "e": 142.428,
+   "ph": [
+    130.16,
+    130.6,
+    131.99,
+    135.19,
+    136.07
+   ],
+   "l": "Nah, ini jebakannya. Peneliti di Inggris ngumpulin seratus empat puluh satu studi. Hasilnya, sebatang sehari itu udah nyumbang kira-kira separuh tambahan risiko dari orang yang ngerokok dua puluh batang."
+  },
+  "B6": {
+   "t": 142.708,
+   "e": 150.428,
+   "ph": [
+    143.65,
+    145.85,
+    148.34
+   ],
+   "l": "Jadi turun dari sebungkus ke sebatang, risikonya nggak ikut turun jadi seperdua puluh. Jantung nggak kenal diskon."
+  },
+  "B7": {
+   "t": 157.028,
+   "e": 160.632,
+   "ph": [
+    157.89,
+    159.23
+   ],
+   "l": "Jalannya udah kasar. Sekarang kita kasih sampah."
+  },
+  "B8": {
+   "t": 160.912,
+   "e": 166.899,
+   "ph": [
+    161.04,
+    161.3,
+    162.47,
+    163.56,
+    164.77,
+    165.54
+   ],
+   "l": "Goreng tempenya. Goreng tahunya. Goreng pisangnya. Kalau bisa, es batunya juga."
+  },
+  "B9": {
+   "t": 167.179,
+   "e": 175.557,
+   "ph": [
+    167.64,
+    171.6,
+    174.1
+   ],
+   "l": "Kebanyakan lemak jenuh dan lemak trans bikin kolesterol jahat di darah naik. Kolesterol ini nyelip ke balik aspal yang rusak, terus numpuk di situ."
+  },
+  "B10": {
+   "t": 175.837,
+   "e": 186.036,
+   "ph": [
+    176.36,
+    177.83,
+    179.56,
+    181.89,
+    182.35,
+    184.13,
+    185.14
+   ],
+   "l": "Petugas kebersihan datang. Namanya sel darah putih. Dia nelen kolesterolnya sampai kekenyangan, terus… tumbang di tempat. Datang temannya. Tumbang juga."
+  },
+  "B11": {
+   "t": 186.316,
+   "e": 195.601,
+   "ph": [
+    186.75,
+    188.29,
+    189.87,
+    191.02,
+    192.45,
+    193.69
+   ],
+   "l": "Lama-lama jadi gundukan. Dokter nyebutnya plak. Kalau di jalan beneran, ini kayak lapak liar. Awalnya satu tenda, tahu-tahu udah sekompleks."
+  },
+  "B12": {
+   "t": 195.881,
+   "e": 208.243,
+   "ph": [
+    196.65,
+    198.67,
+    201.94,
+    203.92,
+    205.72,
+    206.43,
+    206.58
+   ],
+   "l": "Yang paling nakal itu lemak trans. WHO pernah ngetes seratus tiga puluh sampel makanan di Indonesia. Sebelas di antaranya lewat batas. Dan isinya bukan cuma gorengan. Ada biskuit, martabak, sampai roti maryam."
+  },
+  "C1": {
+   "t": 214.843,
+   "e": 218.097,
+   "ph": [
+    216.76,
+    216.9,
+    217.15
+   ],
+   "l": "Cara ketiga nggak butuh modal. Cukup nggak tidur."
+  },
+  "C2": {
+   "t": 218.377,
+   "e": 228.189,
+   "ph": [
+    218.52,
+    222.7
+   ],
+   "l": "Data dari empat ratus enam puluh ribu orang lebih di Inggris nunjukin, yang tidurnya kurang dari enam jam, risiko serangan jantungnya sekitar dua puluh persen lebih tinggi."
+  },
+  "C3": {
+   "t": 228.469,
+   "e": 236.977,
+   "ph": [
+    229.3,
+    230.42,
+    232.4,
+    233.98,
+    235.33
+   ],
+   "l": "Soalnya pas kita tidur, tekanan darah mestinya ikut turun. Jalannya sepi. Kalau kita melek terus, jalannya nggak pernah istirahat."
+  },
+  "C4": {
+   "t": 237.257,
+   "e": 248.375,
+   "ph": [
+    238.36,
+    239.8,
+    241.89,
+    244.41
+   ],
+   "l": "Kalau masih kurang, tambah lembur. WHO dan ILO ngitung, kerja lima puluh lima jam seminggu atau lebih, risiko meninggal karena penyakit jantungnya naik sekitar tujuh belas persen."
+  },
+  "C5": {
+   "t": 248.655,
+   "e": 255.049,
+   "ph": [
+    250.87,
+    252.53
+   ],
+   "l": "Stres bikin tubuh siaga terus. Jantung dipaksa ngebut, dan jalan yang udah rusak digeber tiap malam."
+  },
+  "C6": {
+   "t": 255.329,
+   "e": 257.457,
+   "ph": [],
+   "l": "Bonusnya? Gajinya tetap segitu."
+  },
+  "C7": {
+   "t": 264.357,
+   "e": 271.459,
+   "ph": [
+    266.68,
+    268.74
+   ],
+   "l": "Dari tadi kita cuma ngerusak jalannya. Sekarang kita cari pemicunya. Dan ini favorit semua orang: nonton bola."
+  },
+  "C8": {
+   "t": 271.739,
+   "e": 282.874,
+   "ph": [
+    275.18,
+    277.71,
+    279.03,
+    282.57
+   ],
+   "l": "Piala Dunia dua ribu enam, Jerman jadi tuan rumah. Dokter di sekitar kota Munich nyatet, tiap Jerman main, kasus darurat jantung naik jadi lebih dari dua setengah kali lipat."
+  },
+  "C9": {
+   "t": 283.154,
+   "e": 285.781,
+   "ph": [
+    283.46,
+    284.91,
+    285.42
+   ],
+   "l": "Kalau yang main negara lain? Nggak naik."
+  },
+  "C10": {
+   "t": 286.061,
+   "e": 296.251,
+   "ph": [
+    286.43,
+    288.96,
+    290.74,
+    291.92,
+    293.34,
+    295.2
+   ],
+   "l": "Soalnya waktu kita tegang atau marah, darah kebanjiran adrenalin. Jantung ngebut, tekanan darah melonjak. Lapak liar yang tadinya diam, bisa jebol."
+  },
+  "C11": {
+   "t": 296.531,
+   "e": 303.782,
+   "ph": [
+    296.91,
+    298.14,
+    299.33,
+    300.61,
+    302.05
+   ],
+   "l": "Begitu plaknya pecah, trombosit panik. Dikira ada luka. Mereka rame-rame nambal, sampai jalannya ikut ketutup."
+  },
+  "C12": {
+   "t": 304.062,
+   "e": 307.47,
+   "ph": [
+    304.24,
+    305.5,
+    306.36
+   ],
+   "l": "Niatnya nolongin. Hasilnya, macet total."
+  },
+  "C13": {
+   "t": 307.75,
+   "e": 316.754,
+   "ph": [
+    308.18,
+    308.83,
+    310.64,
+    312.94,
+    315.42
+   ],
+   "l": "Tenang, kamu tetap boleh nonton bola. Di studi lain efeknya jauh lebih kecil. Yang bahaya itu jalan yang udah rusak duluan. Bolanya cuma nyenggol."
+  },
+  "D1": {
+   "t": 323.354,
+   "e": 332.506,
+   "ph": [
+    323.56,
+    325.82,
+    326.98,
+    328.93
+   ],
+   "l": "Sekarang semuanya udah siap. Jalannya macet, ototnya mulai kelaparan. Tinggal cara terakhir, dan ini yang paling Indonesia."
+  },
+  "D2": {
+   "t": 332.786,
+   "e": 340.613,
+   "ph": [
+    332.92,
+    334.99,
+    338.41,
+    339.51
+   ],
+   "l": "Dada rasanya kayak ditindih. Nyerinya nyebar ke lengan, leher, atau rahang. Keringat dingin, mual, sesak."
+  },
+  "D3": {
+   "t": 340.893,
+   "e": 344.441,
+   "ph": [
+    342.32
+   ],
+   "l": "Terus kita bilang: ah, masuk angin. Ambil koin. Kerok."
+  },
+  "D4": {
+   "t": 344.721,
+   "e": 355.183,
+   "ph": [
+    344.9,
+    345.29,
+    346.08,
+    347.59,
+    349.38,
+    353.02
+   ],
+   "l": "Ini bukan bercanda. Di satu penelitian di Malang, dua puluh delapan persen pasien serangan jantung dikerok dulu. Dan separuhnya nggak langsung ke rumah sakit."
+  },
+  "D5": {
+   "t": 355.463,
+   "e": 359.218,
+   "ph": [
+    355.61
+   ],
+   "l": "Kerokan nggak bikin jalannya kebuka. Yang habis cuma waktunya."
+  },
+  "D6": {
+   "t": 359.498,
+   "e": 363.998,
+   "ph": [
+    359.65,
+    362.01
+   ],
+   "l": "Padahal makin lama jalannya ketutup, makin banyak otot jantung yang mati."
+  },
+  "D7": {
+   "t": 364.898,
+   "e": 368.31,
+   "ph": [
+    365.24,
+    367.15
+   ],
+   "l": "Jadi dari semua cara tadi, mana yang paling cepat?"
+  },
+  "D8": {
+   "t": 368.59,
+   "e": 376.177,
+   "ph": [
+    368.89,
+    370.74
+   ],
+   "l": "Jawabannya agak ngeselin. Serangannya memang datang dalam hitungan menit. Tapi jalannya udah rusak dari puluhan tahun sebelumnya."
+  },
+  "D9": {
+   "t": 376.457,
+   "e": 386.056,
+   "ph": [
+    376.66,
+    382.66
+   ],
+   "l": "Tahun seribu sembilan ratus lima puluh tiga, dokter militer Amerika meriksa jantung tiga ratus tentara yang gugur di Korea. Rata-rata umurnya dua puluh dua tahun. Kelihatannya sehat semua."
+  },
+  "D10": {
+   "t": 386.556,
+   "e": 390.858,
+   "ph": [
+    386.68
+   ],
+   "l": "Ternyata, tujuh puluh tujuh persennya udah punya tanda kerusakan di arteri koroner."
+  },
+  "D11": {
+   "t": 391.558,
+   "e": 401.1,
+   "ph": [
+    391.92,
+    394.25,
+    397.8
+   ],
+   "l": "Dan seringnya, nggak ada peringatan. Banyak serangan jantung justru datang dari plak yang belum nutup jalan. Makanya ada yang semalam masih futsal, paginya masuk IGD."
+  },
+  "D12": {
+   "t": 401.38,
+   "e": 408.25,
+   "ph": [
+    401.67
+   ],
+   "l": "Di Indonesia, penyakit jantung jadi penyakit paling mahal di BPJS. Tujuh belas koma empat triliun rupiah, cuma di tahun dua ribu dua puluh lima."
+  },
+  "E1": {
+   "t": 409.25,
+   "e": 411.834,
+   "ph": [],
+   "l": "Terus kalau udah kejadian, bisa dibenerin nggak?"
+  },
+  "E2": {
+   "t": 412.114,
+   "e": 420.995,
+   "ph": [
+    413.46,
+    415.22,
+    417.14,
+    418.98
+   ],
+   "l": "Jalannya bisa. Dokter masukin selang kecil, seringnya dari pergelangan tangan, nyusurin jalan sampai ke titik macet, terus masang ring biar kebuka lagi."
+  },
+  "E3": {
+   "t": 421.275,
+   "e": 429.195,
+   "ph": [
+    421.57,
+    423.36,
+    426.42
+   ],
+   "l": "Tapi ototnya beda cerita. Otot jantung yang udah mati hampir nggak bisa tumbuh lagi. Gantinya cuma bekas luka, yang nggak bisa ikut mompa."
+  },
+  "E4": {
+   "t": 429.475,
+   "e": 437.596,
+   "ph": [
+    431.74,
+    434.93,
+    436.14,
+    437.14
+   ],
+   "l": "Yang bikin iri itu ikan zebra. Di laboratorium, seperlima bilik jantungnya dipotong. Dua bulan kemudian, tumbuh lagi. Utuh."
+  },
+  "E5": {
+   "t": 438.096,
+   "e": 442.824,
+   "ph": [
+    440.45,
+    441.47
+   ],
+   "l": "Ilmuwan masih nyari tahu cara nirunya. Sampai ketemu, modal kita cuma satu: cepat."
+  },
+  "E6": {
+   "t": 443.104,
+   "e": 452.316,
+   "ph": [
+    443.25,
+    444.28,
+    447.64,
+    449.27,
+    451.23
+   ],
+   "l": "Jadi kalau dada kayak ditindih dan nggak hilang dalam beberapa menit, telepon satu satu sembilan, atau minta diantar ke IGD. Jangan nyetir sendiri."
+  },
+  "E7": {
+   "t": 453.516,
+   "e": 456.858,
+   "ph": [
+    456.12
+   ],
+   "l": "Oke, sekarang kita tahu cara ngejaga jantung. Tinggal dibalik."
+  },
+  "E8": {
+   "t": 457.138,
+   "e": 469.114,
+   "ph": [
+    458.16,
+    459.71,
+    461.29,
+    462.95,
+    464.7,
+    466.61,
+    467.96
+   ],
+   "l": "Jangan ngerokok, walaupun cuma sebatang. Jangan goreng semuanya. Jangan bangga begadang. Boleh teriak pas nonton bola, asal jalannya udah diservis. Dan kalau dada sakit, tolong, jangan dikerok."
+  },
+  "E9": {
+   "t": 469.394,
+   "e": 477.308,
+   "ph": [
+    470.41,
+    472.83,
+    475.37
+   ],
+   "l": "Kabar baiknya, satu studi di lima puluh dua negara nemuin, sekitar sembilan puluh persen risiko serangan jantung datang dari hal-hal yang bisa kita ubah."
+  },
+  "E10": {
+   "t": 477.588,
+   "e": 483.006,
+   "ph": [
+    479.05,
+    481.75
+   ],
+   "l": "Berhenti ngerokok aja, setahun kemudian risikonya tinggal kira-kira separuh dibanding yang masih ngerokok."
+  },
+  "E11": {
+   "t": 483.286,
+   "e": 486.102,
+   "ph": [
+    484.49,
+    485.41
+   ],
+   "l": "Terus, cek. Tekanan darah, gula darah, dan kolesterol."
+  },
+  "E12": {
+   "t": 486.382,
+   "e": 492.365,
+   "ph": [
+    486.53,
+    487.86,
+    490.6
+   ],
+   "l": "Soalnya jantung udah kerja sejak sebelum kamu lahir, dan nggak pernah sekali pun minta cuti."
+  },
+  "E13": {
+   "t": 492.965,
+   "e": 495.592,
+   "ph": [
+    493.22
+   ],
+   "l": "Jadi minimal… jalannya jangan dibikin macet."
+  }
+ },
+ "total": 506.992,
+ "starts": [],
+ "durs": [],
+ "lines": [
+  "x"
+ ]
+}
