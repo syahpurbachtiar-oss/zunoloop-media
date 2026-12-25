@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 24 Des 2026 (review mingguan #6 = 21 Des; berikutnya Senin 28 Des)._
+_Diperbarui 25 Des 2026 (review mingguan #6 = 21 Des; berikutnya Senin 28 Des)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 654 (24 Des, following 968; 8 Des 658 → −4 walau ±5.600 views) · YT 53 (24 Des, nilai 21 Des; deret Supermetrics sering direvisi) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 654 (24 Des, following 968; 8 Des 658 → −4 walau ±5.600 views) · YT 53 (25 Des, nilai 22 Des; deret Supermetrics sering direvisi) · IG 6 (7 Des).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -59,7 +59,8 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 20 Des | eskalator (P2) | 68,4 s | **481** / 21% (±34 j) | 1.130 (±26 j; 2 komentar) | 249 / 32% (±26 j) |
 | 21 Des | mrt-presisi (P2) | 70,3 s | **548** / 22% | 1.394 | **1.242 / 48%** (terbit 22:03 shareNow) |
 | 22 Des | flush-gedung-50 (P2) | 69,5 s | **508** / 28% (±22 j) | YT 23 Des | **1.223 / 86%** (6 save; ±25 j) |
-| 23 Des | kontainer-pelabuhan (P2) | 80,6 s | belum terupdate | YT 24 Des | 159 / 40% (±1,5 j) |
+| 23 Des | kontainer-pelabuhan (P2) | 80,6 s | 175 / 20% (±21 j) | YT 24 Des | **1.226 / 64%** (6 save; ±25 j) |
+| 24 Des | paket-sortir (P2) | 69,0 s | belum terupdate | YT 25 Des | 123 / 25% (±1,5 j) |
 | 22 Des | long-teknologi (YT panjang) | – | – | **ERROR (jeda < 24 j, sesuai prediksi)** | – |
 
 ## Pola
@@ -80,9 +81,11 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 - **23 Des: "kabin berpenumpang"** — MRT IG 1.242 (infra pertama ≥ 1.000 sejak 16 Des). lift/pesawat/kereta/MRT = 4/4 IG ≥ 1.000 & TT ≥ 400; infra lain IG 155–570 (eskalator 251). TT lantai ≥ 400 selesai berhasil (4/5); 6/7 Short 15–21 Des ≥ 400. Long 22 Des error → jeda 24 j YT 1/1 tepat.
 - **24 Des: TT views 3×, followers tetap** — 654 vs 658 (8 Des), ≈ −0,7/1.000 views TT; konversi = masalah utama target 1.000. flush-gedung-50 IG 1.223 / ret. 86% / 6 save = infra ke-5 ≥ 1.000, tanpa kabin (toilet = dekat tubuh); 4/5 infra IG ≥ 1.000 ret. IG ≥ 48%. YT kini 1 Short/hari berjarak 24 j s.d. 2 Jan; MRT +3 sub.
 - **24 Des — bedah Buffer 46 Short (8 Nov–22 Des, 103.549 views):** IG ditentukan retensi (median 44% untuk ≥ 1.000 vs 29%; 0 video ≥ 1.000 di bawah 35%) · TT ditentukan periode akun (median 677 → 135 → 494), bukan topik · YT rata 1.000–1.450 (outlier laut/kapal ±2.200) · durasi tak berpengaruh · share/save hanya medis/tubuh + copenhill · komentar 0,28 & like 23,4 per 1.000 views. Terbanyak total: copenhill 4.886, belatung 4.882, air-laut 4.527. Sejak 24 Des sumber data hanya Buffer (followers dari Ari).
+- **25 Des: kontainer-pelabuhan IG 1.226 / ret. 64%** (159 di ±1,5 j) = infra ke-6 IG ≥ 1.000, ke-2 tanpa kabin → IG ditentukan retensi, bukan kelompok topik (6/6 infra ≥ 1.000 ret. ≥ 35%). TT kontainer 175 (±21 j): TT & IG memilih video berbeda. Story IG flush 8 views (IG 6 followers) → Story dihentikan. YT kanal 0,83 sub/1.000 views (12–22 Des).
 - **Komentar hampir nol** sejak 22 Nov (22 Des: YT eskalator 2) (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 25 Des: 7 Short 17–23 Des TT 438 / median 511 (8,4×; 5/7 ≥ 400) · YT 5 Short 1.321 (9,7×; total −5%) · IG 693 / median 393 (19,3×; 3/7 ≥ 1.000); ret. TT 21,4%. vs 10–16 Des: TT +28%, YT/Short +15%, IG −42%. Sub YT 0,83/1.000 (12–22 Des).
 - 24 Des: 7 Short 16–22 Des TT 480 / median 508 (9,2×; 6/7 ≥ 400) · YT 4 Short 1.336 (9,8×; total −33%) · IG 695 / median 393 (19,3×; 3/7 ≥ 1.000); ret. TT 22,8%. vs 9–15 Des: TT +63%, YT/Short +18%, IG −33%. Sub YT ±0,9/1.000 (13–21 Des); TT ≈ −0,7/1.000 (8–23 Des).
 - 23 Des: 7 Short 15–21 Des TT 472 / median 493 (9,1×) · YT 5 Short 1.312 (9,6×; total −17%) · IG 560 / median 290 (15,6×); ret. TT 21,4%. vs 8–14 Des: TT +88%, YT/Short +16%, IG −45%. Sub YT ±0,7/1.000 (13–20 Des).
 - 22 Des: 7 Short 14–20 Des TT 419 / median 481 (8,1×) · YT 5 Short 1.331 (9,8×; total −13%) · IG 464 / median 290 (12,9×); ret. TT 20,7%, IG 43,5%. vs 7–13 Des: TT +69%, YT/Short +22%, IG −59%. Sub YT ±0,9/1.000 (13–19 Des).
