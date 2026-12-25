@@ -176,6 +176,14 @@ Acuan: seri horor "Lantai Tiga" (dokumen Project `claude/lantai-tiga/standar-vis
 
 `c.tool` menghitung banyak percobaan: panggil sekali saat awal, simpan rotasi sh/el/wr, pasang ulang tiap frame (contoh `INJ` di `examples/katak-tes-hamil`).
 
+**Topik di luar tubuh: contoh `examples/long-miskin/` (25 Des 2026)**
+- Ari: topik video panjang jangan organ semua. Selang-seling tema tubuh dengan tema lain. Tema uang terbukti rame di Kok Bisa? (dua video 1,56–1,89 juta views).
+- Adegan bisa digarap sebelum suara ada: `tl0.py` membuat perkiraan waktu tiap kata dari naskah. Begitu suara jadi, jalankan `tl.py` + `kata.py`, semua adegan bergeser sendiri.
+- Kuota suara kebuka jam 15.00 WIB. Rekam per grup di bawah ±200 kata; grup 250 kata hasilnya makin keras dan jedanya hilang di ujung.
+- `potong.py` memotong per kalimat lebih teliti dari `gemini_cut.py` (menghitung tanda baca). Angka rasio di luar 0,8–1,25 = cek ulang.
+- Tokoh `tandonG`: isi(level), bocor(n), hl[i].set(lubang, tambal), halus (menetes). Set `rmh` = rumah dengan tandon di atap, keran gaji, empat keran wajib. Properti uang: `koinU`, `hpB` + `layar`, `kalB`, `jasG`, `mobilG`.
+- Alis tokoh utama untuk `worried` di `kit/mascot.js` miring ke dalam, jadi kelihatan marah. Di video ini dibalik (`-.26`) lewat salinan kit lokal; kit bersama belum diubah.
+
 **Cara tercepat: mulai dari `examples/long-diabetes/` (25 Des 2026)**
 - Waktu tiap kata dihitung otomatis: `tl.py` lalu `kata.py`. Di adegan pakai `w('B2','enam')` (kata ke-n: argumen ketiga), jangan ketik detik. Kalau suara diganti, semua adegan ikut bergeser sendiri.
 - Adegan ditulis berurutan dengan `N(waktuSelesai,{…})`; kartu dengan `kartu(i,waktuSelesai)`. Celah antaradegan tidak mungkin terjadi.

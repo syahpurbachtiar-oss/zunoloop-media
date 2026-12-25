@@ -1,0 +1,11 @@
+/* ================= sampul ================= */
+window.__cov=()=>{const t=1.0;for(const c of Object.values(CAST))if(c.root.parent)c.root.parent.remove(c.root);stu.add(A.root);dokter(false);BUN.forEach(b=>b.o.visible=false);A.root.userData.k0=A.root.userData.k0||A.root.scale.x;A.root.scale.setScalar(A.root.userData.k0);A.root.rotation.set(0,0,0);[1,-1].forEach(s=>A.hold(s,null));
+ stuC(0xe8402f,1);const [a,b,c]=show(stu,TS,BRS,KF);cam.position.copy(Cm(0,1.25,3.0));cam.fov=36;cam.updateProjectionMatrix();cam.lookAt(Cm(0,.93,0));cam.updateMatrixWorld(true);
+ at(A,1.36,-.30,-.30);A.gaze=Cm(.4,1.0,.3);A.act('present',1,'wink');A.head.rotation.z=.08;
+ const n=td(.40,.05,.12,1.10);n.isi(.42,t);n.f.set('shock',t,.25,-.05);n.arm(2.3,.3);n.drops(.35,true);n.g.rotation.z=.04;n.f.brows.forEach((q,i)=>q.rotation.z=(i?-1:1)*.25);n.bocor(0,t);n.hl[0].set(true,false,t);n.hl[4].set(true,false,t);n.hl[2].set(true,false,t);n.genang.visible=true;n.genang.scale.setScalar(.72);
+ const q=BRS().n;q.g.position.set(m(1.36),m(.62),m(.16));q.g.rotation.set(0,.10,0);q.g.scale.setScalar(.84);q.putar(.3);q.f.set('happy',1.3,-.4);q.jahat();
+ for(let i=0;i<130;i++){const P_=[[-.12,.30,.7],[-.22,.06,.95],[.12,.05,1.05],[.42,.03,1.10],[-.42,.05,.8],[.74,.04,1.05]][i];P_?c.c.at(i,P_[0],P_[1],P_[2],.4*(i-2),.85,.2*i):c.c.at(i,0,-60,0,0,.001)}c.c.done();
+ X.clearRect(0,0,W,H);R.render(stu,cam);
+ const g=(s,x,y,sz,c_,rot)=>{X.save();X.translate(x,y);X.rotate(rot);X.font=`900 ${sz}px ${FONT}`;X.textAlign='left';X.textBaseline='middle';X.lineJoin='round';X.strokeStyle='#14213d';X.lineWidth=sz*.22;X.strokeText(s,0,0);X.fillStyle=c_;X.fillText(s,0,0);X.restore()};
+ g('CARA',60,185,165,'#fff',-.03);g('TERCEPAT',60,360,165,'#fff',-.03);g('JATUH',60,565,178,'#ffe14a',-.03);g('MISKIN',60,780,215,'#ffe14a',-.03);
+ CX.drawImage(canvas,0,0);CX.drawImage(OV,0,0);return CP.toDataURL('image/png').slice(22)};
