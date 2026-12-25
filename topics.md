@@ -81,7 +81,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P1] kecoa-obat — Peternakan kecoa miliaran ekor di Xichang untuk obat luka | Di Tiongkok, miliaran kecoa sengaja diternak… buat dijadikan obat.
 - [x] [P2] katak-tes-hamil — Tes kehamilan zaman dulu pakai katak cakar Afrika (uji Hogben) | Dulu, untuk tahu hamil atau nggak… dokter pakai katak.
 - [x] [P1] gila-monster-diabetes — Ludah kadal Gila monster jadi obat diabetes (exenatide) | Ludah kadal beracun ini… jadi obat diabetes.
-- [ ] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
+- [x] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
 - [x] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
 - [ ] [P2] kambing-pemadam — Kambing disewa untuk mencegah kebakaran hutan (California) | Pemadam kebakaran ini… kambing.
 - [ ] [P2] ice-stupa — Gletser buatan "ice stupa" di Ladakh menyimpan air untuk musim tanam | Di Himalaya, warga bikin gunung es sendiri… buat nyiram ladang.
