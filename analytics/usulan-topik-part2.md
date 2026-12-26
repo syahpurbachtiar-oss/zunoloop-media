@@ -28,7 +28,7 @@ Metrik sukses: rata-rata 4 video pertama IG ≥ 1.500 & YT ≥ 1.300 pada ±24 j
 
 ## Usulan tambahan 21 Des 2026 (review #6) — topik berskor 3
 
-Alasan: antrean `[ ]` tinggal 14 baris (±sampai pertengahan Feb 2027 setelah stok Buffer s.d. 25 Jan). Data 14–19 Des: TT memilih bahaya fisik yang kelihatan (jakarta 558, handover 489, burung 449, tsunami 468) dan IG memilih orang/makhluk yang bertindak serta medis (belatung 3.528 / 20 share, handover 1.242). Skor = kelihatan bertindak + taruhan + dekat (`ATURAN-AUDIENS.md`). Status: **usulan**, belum masuk topics.md. Fakta wajib dicek web oleh produksi (PLAYBOOK).
+Alasan: antrean `[ ]` tinggal 14 baris (±sampai pertengahan Feb 2027 setelah stok Buffer s.d. 25 Jan). Data 14–19 Des: TT memilih bahaya fisik yang kelihatan (jakarta 558, handover 489, burung 449, tsunami 468) dan IG memilih orang/makhluk yang bertindak serta medis (belatung 3.528 / 20 share, handover 1.242). Skor = kelihatan bertindak + taruhan + dekat (`ATURAN-AUDIENS.md`). Status: **disetujui Ari 26 Des 2026, sudah masuk topics.md** (posisi 1–6 `[ ]`, selang-seling P1/P2). Fakta wajib dicek web oleh produksi (PLAYBOOK).
 
 ```
 - [ ] [P1] serum-darah-kuda — Serum antibisa ular dibuat dari plasma darah kuda yang disuntik bisa sedikit-sedikit | Obat gigitan ular yang menyelamatkan nyawamu… dibuat dari darah kuda.

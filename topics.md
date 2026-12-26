@@ -83,6 +83,12 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P1] gila-monster-diabetes — Ludah kadal Gila monster jadi obat diabetes (exenatide) | Ludah kadal beracun ini… jadi obat diabetes.
 - [x] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
 - [x] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
+- [ ] [P1] serum-darah-kuda — Serum antibisa ular dibuat dari plasma darah kuda yang disuntik bisa sedikit-sedikit | Obat gigitan ular yang menyelamatkan nyawamu… dibuat dari darah kuda.
+- [ ] [P2] pesawat-kena-petir — Pesawat tersambar petir tapi penumpang aman (badan logam = sangkar Faraday) | Pesawat ini disambar petir… dan penumpangnya nggak kenapa-kenapa.
+- [ ] [P1] penisilin-jamur-roti — Penisilin berawal dari jamur yang mengotori cawan bakteri (Fleming, 1928) | Obat yang menyelamatkan ratusan juta orang… berawal dari jamur kotor di cawan.
+- [ ] [P2] kereta-rem-gempa — Sistem deteksi gempa yang menghentikan kereta cepat sebelum guncangan besar tiba | Gempa belum terasa… tapi kereta cepat ini sudah ngerem duluan.
+- [ ] [P1] ludah-kelelawar-vampir — Enzim penghancur gumpalan darah dari ludah kelelawar vampir (desmoteplase, uji stroke) | Ludah kelelawar penghisap darah ini… diteliti buat obat stroke.
+- [ ] [P2] airbag-30-milidetik — Kantong udara mobil mengembang dalam ±30 milidetik (sensor + ledakan kimia kecil) | Saat mobil tabrakan, kantong ini mengembang… lebih cepat dari kedipan matamu.
 - [ ] [P2] kambing-pemadam — Kambing disewa untuk mencegah kebakaran hutan (California) | Pemadam kebakaran ini… kambing.
 - [ ] [P2] dinding-es-fukushima — Dinding tanah beku 1,5 km di PLTN Fukushima Daiichi | Di Fukushima, tanahnya sengaja dibekukan… jadi tembok es sepanjang 1,5 kilometer.
 - [x] [P1] sapi-berjendela — Sapi berlubang (fistula rumen) untuk riset & cangkok mikroba perut | Sapi ini punya jendela di perutnya… dan dokter hewan bisa masukin tangan.
