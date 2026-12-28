@@ -1,4 +1,10 @@
-# Video panjang ditahan (dibatalkan Ari 24 Des 2026)
+# Video panjang gabungan — ARSIP (sudah tidak ditahan)
+
+**29 Des 2026: Ari minta semua video panjang yang sudah jadi dijadwalkan sampai habis.** Baris-barisnya sudah dipindah ke `antre-buffer.md` (paling atas, ditandai `LONG 16:9, YouTube saja`). Berkas di bawah ini tinggal arsip teks posting; jangan dipakai sebagai antrean lagi.
+
+Sudah terbit lebih dulu: long-sampah (10 Des 2026) dan long-tak-kelihatan (13 Des 2026).
+
+---
 
 Format gabungan Short dihentikan. JANGAN dijadwalkan kecuali Ari meminta. File video tetap ada di `videos/`.
 
