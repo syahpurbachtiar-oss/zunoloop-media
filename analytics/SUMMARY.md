@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 27 Des 2026 (review mingguan #6 = 21 Des; berikutnya Senin 28 Des)._
+_Diperbarui 28 Des 2026 (review mingguan #7 = 28 Des; berikutnya Senin 4 Jan)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 654 (24 Des, following 968; 8 Des 658 → −4 walau ±5.600 views) · YT 55 (27 Des, nilai 24 Des; deret Supermetrics sering direvisi) · IG 6 (7 Des).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini (28 Des): TT 651 (following 968; 24 Des 654, 8 Des 658 → −7 dari ±6.600 views) · YT 56 (nilai 25 Des; deret Supermetrics sering direvisi) · IG 14 (7 Des 6).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -62,9 +62,10 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 23 Des | kontainer-pelabuhan (P2) | 80,6 s | 175 / 20% (±21 j) | YT 24 Des | **1.226 / 64%** (6 save; ±25 j) |
 | 23 Des | kontainer-pelabuhan → TT ±44 j | | 213 / 19% | 1.343 (24 Des, ±29 j) | 1.228 / 64% |
 | 24 Des | paket-sortir (P2) | 69,0 s | 200 / 20% (±43 j) | 1.222 (25 Des, ±34 j) | 233 / 26% (±49 j) |
-| 25 Des | etoll-tanpa-baterai (P2) | 69,4 s | **305** / 22% (±19 j) | YT 27 Des | 281 / 29% (±25 j) |
-| 26 Des | etle-plat (P2) | 65,6 s | belum terupdate | YT 29 Des | 113 / 24% (±1,4 j) |
+| 25 Des | etoll-tanpa-baterai (P2) | 69,4 s | **396** / 22% (±42 j) | YT 27 Des | 281 / 29% (±50 j) |
+| 26 Des | etle-plat (P2) | 65,6 s | 88 / 13% (±18 j) | YT 29 Des | 131 / 22% (±25 j) |
 | 26 Des | maps-macet (YT lebih dulu; TT/IG 29 Des) | 58,7 s | – | 1.167 (±10 j) | – |
+| 27 Des | xray-bandara (P2) | 62,2 s | belum terupdate | YT 30 Des | 122 / 33% (±1,4 j) |
 | 22 Des | long-teknologi (YT panjang) | – | – | **ERROR (jeda < 24 j, sesuai prediksi)** | – |
 
 ## Pola
@@ -88,9 +89,11 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 - **25 Des: kontainer-pelabuhan IG 1.226 / ret. 64%** (159 di ±1,5 j) = infra ke-6 IG ≥ 1.000, ke-2 tanpa kabin → IG ditentukan retensi, bukan kelompok topik (6/6 infra ≥ 1.000 ret. ≥ 35%). TT kontainer 175 (±21 j): TT & IG memilih video berbeda. Story IG flush 8 views (IG 6 followers) → Story dihentikan. YT kanal 0,83 sub/1.000 views (12–22 Des).
 - **26 Des: TT menolak "sistem tak terlihat"** — listrik 183, cdn 195, kontainer 213, paket 162 (+ qris 151) vs 9 video bahaya/gerak sejak 12 Des 430–624. paket-sortir = video pertama sejak cdn yang rendah di TT **dan** IG (162/230; ret. IG 25% di jam pertama). Buffer 25 Des–1 Jan: 8 Short sistem/rumah tangga beruntun → prediksi TT ≤ 2/8 ≥ 400. YT jeda 23 j 59 m 43 d lolos (paket). topics.md: dinding-es-fukushima naik ke-2; hanya 7 `[ ]` tersisa (0 P1).
 - **27 Des: etoll TT 305 di ±19 j** = video sistem tertinggi pada umur itu (paket 162, kontainer 175) → prediksi "8 sistem" terancam; prediksi "taruhan bahaya" selesai 4/5 (kontainer 225 ±67 j). Minggu 19–25 Des: retensi TT 22,3% (+6 poin) tetapi views TT −3%; IG terbelah retensi (≥ 48% → 1.227–1.247; < 35%/loop → 233–281). YT sub/1.000 turun ke 0,73 (13–24 Des). Prediksi baru "TT dini ±20 j".
+- **28 Des (review #7): IG pulih, TT tertahan** — 5 Short matang 21–25 Des vs 14–18 Des: IG +54% (median 394 → 1.229; 3/5 ≥ 1.000; save 2 → 15), TT −4% walau retensi TT 14,8% → 22,0%, YT/Short −5%. Kabin/tubuh (MRT 3.214 total, flush 3.007) vs sistem tak terlihat (paket 1.664; etle TT 88 di ±18 j = hari-1 terendah seri P2). **Konversi follow per 1.000 views: YT 0,80 · IG ±0,5 (6 → 14) · TT −1,1 (658 → 651)** → views TT tidak menjadi followers. Buffer 28 Des–4 Jan = 8 sistem beruntun. P1 `[ ]` habis setelah ludah-kelelawar → 6 usulan Part 2.
 - **Komentar hampir nol** sejak 22 Nov (22 Des: YT eskalator 2) (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- **Review #7 (5 Short matang 21–25 Des vs 14–18 Des):** TT 381 / median 396 vs 396 / 472 (−4%; 7,3×) · YT/Short 1.291 vs 1.354 (−5%; 9,5×) · IG 845 / median 1.229 vs 547 / 394 (+54%; 23,5×; 3/5 vs 1/5 ≥ 1.000); ret. TT 22,0% vs 14,8%. Sub YT 0,73/1.000 (19–25 Des) vs 0,87 (14–18 Des). Terbaik: mrt-presisi (3.214); terburuk matang: paket-sortir (1.664).
 - 27 Des: 7 Short 19–25 Des TT 404 / median 486 (7,8×; 4/7 ≥ 400) · YT 5 Short 1.292 (9,5×; total −19%) · IG 679 / median 281 (18,9×; 3/7 ≥ 1.000); ret. TT 22,3%. vs 12–18 Des: TT −3%, YT/Short −3%, IG −9% (median −51%). Sub YT 0,73/1.000 (13–24 Des).
 - 26 Des: 7 Short 18–24 Des TT 442 / median 512 (8,5×; 5/7 ≥ 400) · YT 5 Short 1.326 (9,8×; total −7%) · IG 693 / median 393 (19,3×; 3/7 ≥ 1.000; 14 save); ret. TT 21,8%. vs 11–17 Des: TT +27%, YT/Short +11%, IG −2% (median −31%). Sub YT 0,82/1.000 (12–23 Des).
 - 25 Des: 7 Short 17–23 Des TT 438 / median 511 (8,4×; 5/7 ≥ 400) · YT 5 Short 1.321 (9,7×; total −5%) · IG 693 / median 393 (19,3×; 3/7 ≥ 1.000); ret. TT 21,4%. vs 10–16 Des: TT +28%, YT/Short +15%, IG −42%. Sub YT 0,83/1.000 (12–22 Des).
@@ -115,4 +118,4 @@ Durasi pendek untuk TT: gagal · baris 1 "Judul?!": gagal · video jawaban komen
 
 ## Syarat naik ke 2 video/hari (dicek Senin)
 (a) views ≥ 2× baseline di ≥ 2 platform · (b) retensi TT ≥ 30% · (c) tak ada produksi gagal/post error minggu itu.
-- Review 16, 23, 30 Nov, 7 Des, 14 Des, 21 Des → **TETAP 1/hari**. 21 Des: a ✔ (TT 7,5×, YT 10,0×, IG 13,8×) · b ✘ 20,8% · c ✘ (3 error YT 16 & 19 Des; produksi 20 Des dilewati menunggu izin P2). Stok Buffer s.d. 25 Jan 2027. 14 Des: a ✔ · b ✘ 22,6% · c ✘ (produksi 12 Des tertunda, key Gemini hilang). Stok produksi s.d. 11 Jan 2027 (±4 minggu).
+- Review 16, 23, 30 Nov, 7 Des, 14 Des, 21 Des, 28 Des → **TETAP 1/hari**. 28 Des: a ✔ (TT 7,3×, YT 9,5×, IG 23,5×) · b ✘ 22,0% · c ✘ (long YT 22 Des error). Stok Buffer TT/IG s.d. 4 Jan; antre-buffer s.d. 3 Feb 2027. 21 Des: a ✔ (TT 7,5×, YT 10,0×, IG 13,8×) · b ✘ 20,8% · c ✘ (3 error YT 16 & 19 Des; produksi 20 Des dilewati menunggu izin P2). Stok Buffer s.d. 25 Jan 2027. 14 Des: a ✔ · b ✘ 22,6% · c ✘ (produksi 12 Des tertunda, key Gemini hilang). Stok produksi s.d. 11 Jan 2027 (±4 minggu).

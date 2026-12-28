@@ -39,3 +39,19 @@ Alasan: antrean `[ ]` tinggal 14 baris (±sampai pertengahan Feb 2027 setelah st
 - [ ] [P2] kereta-rem-gempa — Sistem deteksi gempa yang menghentikan kereta cepat sebelum guncangan besar tiba | Gempa belum terasa… tapi kereta cepat ini sudah ngerem duluan.
 ```
 Catatan: tiga P1 medis mengisi kekosongan P1 (tinggal transplantasi-feses). Tiga P2 = bahaya fisik + penumpang (pola TT ≥ 400 dan IG handover/lift).
+
+## Usulan tambahan 28 Des 2026 (review #7)
+
+Alasan: setelah `ludah-kelelawar-vampir` (produksi malam ini) tidak ada lagi baris [P1] `[ ]`; sisa 11 baris `[ ]` habis ±8 Jan. Data Buffer 21–27 Des: kabin berpenumpang/tubuh (MRT, flush) = TT 513–552 + IG 1.229–1.247; sistem tak terlihat = TT 88–396 + IG 131–281. Makhluk/medis: belatung IG 3.224, 20 share, 23 save; kertas-gajah (kotoran hewan jadi benda) TT 410.
+Status: **usulan, belum masuk topics.md** (analitik hanya boleh mengurutkan). Fakta tiap topik wajib dicek web oleh produksi (PLAYBOOK).
+
+```
+- [ ] [P1] kotoran-panda-tisu — Tisu & kertas dari serat bambu sisa kotoran panda (Sichuan, 2020) | Tisu di tanganmu ini… dibuat dari kotoran panda.
+- [ ] [P1] anjing-endus-kanker — Anjing dilatih mengendus kanker dari sampel kencing/napas (Medical Detection Dogs, Inggris) | Anjing ini cuma mencium sampel kencing… dan bisa menebak ada kanker.
+- [ ] [P1] cacing-tambang-alergi — Cacing tambang sengaja dimasukkan ke relawan dalam uji klinis untuk menjinakkan penyakit celiac (James Cook University) | Peneliti ini sengaja menaruh cacing di usus relawan… demi melawan alergi gluten.
+- [ ] [P1] lendir-hagfish-benang — Lendir ikan hag berisi serat halus super kuat, diteliti jadi benang/kain (Univ. Guelph) | Ikan ini kalau diganggu menyemburkan lendir… yang bisa dipintal jadi benang.
+- [ ] [P2] rem-magnet-roller-coaster — Roller coaster ngerem pakai magnet (arus eddy) tanpa menyentuh rel | Roller coaster ini ngerem dari 100 km/jam… tanpa menyentuh rel.
+- [ ] [P2] kursi-lontar-pilot — Kursi lontar pesawat tempur: roket melontarkan pilot keluar dalam sepersekian detik | Dalam sekejap, pilot ini dilempar keluar dari pesawat… pakai roket di bawah kursinya.
+```
+Skor: kotoran-panda (makhluk + kotoran jadi benda, analog kertas-gajah) · anjing (makhluk bertindak + medis) · cacing (medis + jijik, analog belatung/transplantasi-feses) · hagfish (makhluk bertindak + jijik) · roller coaster & kursi lontar (kabin berpenumpang + bahaya, analog lift/MRT/pesawat).
+Metrik sukses saat tayang: P1 IG ≥ 1.000 & share/save IG ≥ 5; P2 TT ≥ 400 & IG ≥ 1.000.
