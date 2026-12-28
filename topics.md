@@ -87,7 +87,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] kereta-rem-gempa — Sistem deteksi gempa yang menghentikan kereta cepat sebelum guncangan besar tiba | Gempa belum terasa… tapi kereta cepat ini sudah ngerem duluan.
 - [ ] [P2] pesawat-kena-petir — Pesawat tersambar petir tapi penumpang aman (badan logam = sangkar Faraday) | Pesawat ini disambar petir… dan penumpangnya nggak kenapa-kenapa.
 - [x] [P1] penisilin-jamur-roti — Penisilin berawal dari jamur yang mengotori cawan bakteri (Fleming, 1928) | Obat yang menyelamatkan ratusan juta orang… berawal dari jamur kotor di cawan.
-- [ ] [P1] ludah-kelelawar-vampir — Enzim penghancur gumpalan darah dari ludah kelelawar vampir (desmoteplase, uji stroke) | Ludah kelelawar penghisap darah ini… diteliti buat obat stroke.
+- [x] [P1] ludah-kelelawar-vampir — Enzim penghancur gumpalan darah dari ludah kelelawar vampir (desmoteplase, uji stroke) | Ludah kelelawar penghisap darah ini… diteliti buat obat stroke.
 - [ ] [P2] airbag-30-milidetik — Kantong udara mobil mengembang dalam ±30 milidetik (sensor + ledakan kimia kecil) | Saat mobil tabrakan, kantong ini mengembang… lebih cepat dari kedipan matamu.
 - [ ] [P2] kambing-pemadam — Kambing disewa untuk mencegah kebakaran hutan (California) | Pemadam kebakaran ini… kambing.
 - [ ] [P2] dinding-es-fukushima — Dinding tanah beku 1,5 km di PLTN Fukushima Daiichi | Di Fukushima, tanahnya sengaja dibekukan… jadi tembok es sepanjang 1,5 kilometer.
