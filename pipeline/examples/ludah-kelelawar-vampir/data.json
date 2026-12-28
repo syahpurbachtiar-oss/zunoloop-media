@@ -1,0 +1,261 @@
+{
+ "problems": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "stageKeys": [
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*",
+  "*"
+ ],
+ "slug": "ludah-kelelawar-vampir",
+ "hook": "HAMPIR JADI OBAT",
+ "lines": [
+  "Ludah kelelawar vampir ini… hampir jadi obat stroke.",
+  "Beratnya cuma tiga puluh sampai empat puluh gram, tapi dia satu-satunya mamalia yang cuma makan darah.",
+  "Dan dia harus minum darah tiap satu sampai dua hari.",
+  "Malam-malam dia mendekati sapi yang tidur lewat tanah, berlari pakai ibu jari sayapnya.",
+  "Di daun hidungnya ada tiga cekungan berisi sensor panas.",
+  "Proteinnya sama seperti perasa panas di lidah kita, cuma disetel ulang jauh lebih peka.",
+  "Dari dua puluh sentimeter dia sudah tahu di mana darah paling dekat ke kulit.",
+  "Gigi serinya setajam silet, tapi lukanya kecil dan dangkal.",
+  "Dia juga nggak mengisap. Darahnya naik sendiri lewat dua alur di bawah lidahnya.",
+  "Masalahnya, darah membeku dalam hitungan menit. Luka sekecil itu harusnya langsung menutup.",
+  "Makanya ludahnya bukan satu zat, tapi beberapa penghambat beku sekaligus.",
+  "Yang pertama namanya drakulin, mengunci faktor pembekuan sembilan A dan sepuluh A.",
+  "Yang kedua kebalikannya: melarutkan gumpalan yang terlanjur jadi.",
+  "Hasilnya lukanya mengalir dua puluh sampai tiga puluh menit, dan dia minum hampir separuh berat badannya.",
+  "Tahun 1991, DNA empat enzim pelarut gumpalan itu berhasil dibaca.",
+  "Satu jenis dibuat ulang di pabrik, dinamai desmoteplase.",
+  "Di tubuh, dia bikin plasmin, dan plasmin memotong benang fibrin pengikat gumpalan.",
+  "Di atas kertas dia lebih bagus dari obat stroke sekarang: cuma galak kalau ketemu fibrin, seratus ribu kali lipat.",
+  "Bertahan empat jam di darah, bukan lima menit, dan nggak meracuni sel saraf.",
+  "Harapannya, pasien stroke yang telat lewat empat setengah jam masih bisa ditolong sampai sembilan jam.",
+  "Uji tahap dua bagus. Tapi di tahap tiga, bedanya dari plasebo cuma satu setengah persen.",
+  "Desember 2014 pengembangannya dihentikan, dan sampai sekarang obatnya nggak dipakai di rumah sakit mana pun.",
+  "Selamat, kamu udah tahu kenapa obat dari ludah kelelawar nggak pernah sampai ke pasien.",
+  "Folow, besok kita bongkar yang lain… mau apa?"
+ ],
+ "tts": [
+  "Ludah kelelawar vampir ini… hampir jadi obat stroke.",
+  "Beratnya cuma tiga puluh sampai empat puluh gram, tapi dia satu-satunya mamalia yang cuma makan darah.",
+  "Dan dia harus minum darah tiap satu sampai dua hari.",
+  "Malam-malam dia mendekati sapi yang tidur lewat tanah, berlari pakai ibu jari sayapnya.",
+  "Di daun hidungnya ada tiga cekungan berisi sensor panas.",
+  "Proteinnya sama seperti perasa panas di lidah kita, cuma disetel ulang jauh lebih peka.",
+  "Dari dua puluh sentimeter dia sudah tahu di mana darah paling dekat ke kulit.",
+  "Gigi serinya setajam silet, tapi lukanya kecil dan dangkal.",
+  "Dia juga nggak mengisap. Darahnya naik sendiri lewat dua alur di bawah lidahnya.",
+  "Masalahnya, darah membeku dalam hitungan menit. Luka sekecil itu harusnya langsung menutup.",
+  "Makanya ludahnya bukan satu zat, tapi beberapa penghambat beku sekaligus.",
+  "Yang pertama namanya drakulin, mengunci faktor pembekuan sembilan A dan sepuluh A.",
+  "Yang kedua kebalikannya: melarutkan gumpalan yang terlanjur jadi.",
+  "Hasilnya lukanya mengalir dua puluh sampai tiga puluh menit, dan dia minum hampir separuh berat badannya.",
+  "Tahun seribu sembilan ratus sembilan puluh satu, DNA empat enzim pelarut gumpalan itu berhasil dibaca.",
+  "Satu jenis dibuat ulang di pabrik, dinamai desmoteplase.",
+  "Di tubuh, dia bikin plasmin, dan plasmin memotong benang fibrin pengikat gumpalan.",
+  "Di atas kertas dia lebih bagus dari obat stroke sekarang: cuma galak kalau ketemu fibrin, seratus ribu kali lipat.",
+  "Bertahan empat jam di darah, bukan lima menit, dan nggak meracuni sel saraf.",
+  "Harapannya, pasien stroke yang telat lewat empat setengah jam masih bisa ditolong sampai sembilan jam.",
+  "Uji tahap dua bagus. Tapi di tahap tiga, bedanya dari plasebo cuma satu setengah persen.",
+  "Desember dua ribu empat belas pengembangannya dihentikan, dan sampai sekarang obatnya nggak dipakai di rumah sakit mana pun.",
+  "Selamat, kamu udah tahu kenapa obat dari ludah kelelawar nggak pernah sampai ke pasien.",
+  "Folow, besok kita bongkar yang lain… mau apa?"
+ ],
+ "chips": [
+  "",
+  "",
+  "",
+  "AMERIKA LATIN",
+  "SENSOR PANAS",
+  "",
+  "DARI 20 CM",
+  "",
+  "BUKAN MENGISAP",
+  "",
+  "",
+  "DRAKULIN",
+  "",
+  "SEPARUH BERAT BADAN",
+  "1991",
+  "DESMOTEPLASE",
+  "",
+  "100 RIBU KALI",
+  "",
+  "JENDELA 9 JAM",
+  "HASILNYA DATAR",
+  "DIHENTIKAN",
+  "",
+  ""
+ ],
+ "keys": [
+  [
+   "kelelawar"
+  ],
+  [
+   "kelelawar"
+  ],
+  [
+   "kelelawar"
+  ],
+  [
+   "sapi"
+  ],
+  [
+   "hidung"
+  ],
+  [
+   "hidung"
+  ],
+  [
+   "hidung"
+  ],
+  [
+   "luka"
+  ],
+  [
+   "luka"
+  ],
+  [
+   "luka"
+  ],
+  [
+   "makro"
+  ],
+  [
+   "makro"
+  ],
+  [
+   "makro"
+  ],
+  [
+   "luka"
+  ],
+  [
+   "lab"
+  ],
+  [
+   "lab"
+  ],
+  [
+   "makro"
+  ],
+  [
+   "makro"
+  ],
+  [
+   "lab"
+  ],
+  [
+   "otak"
+  ],
+  [
+   "grafik"
+  ],
+  [
+   "grafik"
+  ],
+  [
+   "kelelawar"
+  ],
+  [
+   "kelelawar"
+  ]
+ ],
+ "starts": [
+  0.25,
+  4.641,
+  11.491,
+  14.88,
+  20.172,
+  23.389,
+  28.647,
+  32.717,
+  36.802,
+  41.467,
+  46.975,
+  51.365,
+  56.383,
+  60.311,
+  66.166,
+  72.107,
+  75.718,
+  80.407,
+  87.01,
+  91.492,
+  97.26,
+  103.281,
+  109.335,
+  114.078
+ ],
+ "durs": [
+  4.331,
+  6.79,
+  3.329,
+  5.232,
+  3.157,
+  5.199,
+  4.01,
+  4.025,
+  4.605,
+  5.447,
+  4.331,
+  4.958,
+  3.868,
+  5.795,
+  5.881,
+  3.55,
+  4.63,
+  6.543,
+  4.422,
+  5.708,
+  5.961,
+  5.995,
+  4.682,
+  3.673
+ ],
+ "total": 118.2
+}
