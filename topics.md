@@ -84,7 +84,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] kambing-laba-laba — Kambing hasil rekayasa yang susunya mengandung protein sutra laba-laba (Utah State) | Susu kambing ini bisa dipintal… jadi benang sutra laba-laba.
 - [x] [P1] pewarna-kutu-merah — Pewarna merah karmin dari serangga cochineal (Peru) | Warna merah di yogurt dan lipstikmu… dari serangga yang digiling.
 - [x] [P1] serum-darah-kuda — Serum antibisa ular dibuat dari plasma darah kuda yang disuntik bisa sedikit-sedikit | Obat gigitan ular yang menyelamatkan nyawamu… dibuat dari darah kuda.
-- [ ] [P2] kereta-rem-gempa — Sistem deteksi gempa yang menghentikan kereta cepat sebelum guncangan besar tiba | Gempa belum terasa… tapi kereta cepat ini sudah ngerem duluan.
+- [x] [P2] kereta-rem-gempa — Sistem deteksi gempa yang menghentikan kereta cepat sebelum guncangan besar tiba | Gempa belum terasa… tapi kereta cepat ini sudah ngerem duluan.
 - [ ] [P2] pesawat-kena-petir — Pesawat tersambar petir tapi penumpang aman (badan logam = sangkar Faraday) | Pesawat ini disambar petir… dan penumpangnya nggak kenapa-kenapa.
 - [x] [P1] penisilin-jamur-roti — Penisilin berawal dari jamur yang mengotori cawan bakteri (Fleming, 1928) | Obat yang menyelamatkan ratusan juta orang… berawal dari jamur kotor di cawan.
 - [x] [P1] ludah-kelelawar-vampir — Enzim penghancur gumpalan darah dari ludah kelelawar vampir (desmoteplase, uji stroke) | Ludah kelelawar penghisap darah ini… diteliti buat obat stroke.
