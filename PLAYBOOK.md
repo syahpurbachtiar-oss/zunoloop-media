@@ -217,6 +217,53 @@ Acuan: seri horor "Lantai Tiga" (dokumen Project `claude/lantai-tiga/standar-vis
 
 **Cek wajib tiap shot bertangan**: pratinjau, lalu lihat dari dekat 3 sisi. Tanya: jempol di sisi yang benar? ujung jari ada yang muncul menembus benda? pergelangan patah? benda ditahan sesuatu, atau melayang?
 
+### 4b4. Tampilan realistis: 11 teknik (R38, 29 Des 2026) + makhluk hidup tidak tembus (R37)
+Acuan gaya: Vespa realistis di jalan batu basah (kiriman Ari 29 Des). Contoh lengkap yang sudah lolos: `examples/serum-darah-kuda/`.
+
+| # | Teknik | Di `kit/real.js` |
+|---|---|---|
+| 01 | Procedural noise | variasi warna per bahan, dihitung di shader (`RL.mat(jenis)`), tidak ada warna rata |
+| 02 | Bump mapping | tinggi dari noise yang sama; bulu mengikuti atribut `flow`, kayu mengikuti `axis` |
+| 03 | Roughness map | kekasaran ikut noise; basah = licin (`paving`, `soil`) |
+| 04 | Ambient occlusion | AO dipanggang di model + AO layar (`ao`, `aoR` meter) |
+| 05 | Directional shadow | satu matahari/jendela, peta bayangan rapat di sekitar objek (`shadow:{r,at,size}`) |
+| 06 | Subsurface scattering | kulit, telinga, daun, cairan (`sss`, atribut `thin`) |
+| 07 | Planar reflection | genangan & meja licin (`refl:{y,hide:[lantainya]}`) |
+| 08 | Fresnel rim | tepi bulu/kain/kaca (`rim`) |
+| 09 | Distance fog | `fog:{col,sun,d,h}`; pilih d dari jarak latar, latar jauh tidak boleh jadi putih |
+| 10 | Emissive bloom | lampu/api = MeshBasicMaterial berwarna >1; `bloom`, `thr` |
+| 11 | ACES tone mapping | langkah terakhir di `RL.frame`; renderer `NoToneMapping`, `antialias:false` |
+
+**Pola kode**
+```js
+const RL=makeReal(THREE,R,{W,H,U}); const E=await RL.env('kit/env/sunrise.exr');   // sunrise (luar), hall (lab/ruang), forest (hutan)
+RL.look(scene,{env:E,envI:1.8,sun:[x,y,z],sunCol,sunI,sky,shadow:{r,at,size},fog,refl,exp,bloom,ao,aoR,dof});
+RL.mat('wood'|'paving'|'plaster'|'metal'|'cloth'|'skin'|'leaf'|'straw'|'soil'|'coat'|'strand'|'scale'|'organic'|'glass'|'liquid'|'tile'|'polish'|'plastic',{color,...})
+RL.realize(scene,(mt,obj)=>['jenis',{opsi}]|null)   // menambal bahan lama; panggil sekali setelah set jadi
+RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
+```
+**Model**
+- Hewan utama: dipahat dari anatomi (SDF elipsoid + tabung, `pipeline/tools/realis/`), bukan rakitan tabung/kotak. Kuda siap pakai: `kit/horse.js`. Hewan baru: tulis otot & tulang di berkas seperti `horse.py`, lihat `look.py` dari 3 sisi, baru `export.py`.
+- Orang: `kit/orang.js` (p_diri, p_suntik, p_perah, p_lambai, m_baring). Pose baru lewat `pipeline/tools/realis/orang/petugas.py`; pegangan benda dihitung `cubit()` (ibu jari lawan telunjuk+tengah), target tembus <2 mm.
+- Ular: fungsi `ular()` di contoh (kepala menyatu dengan badan, sisik prosedural).
+- Sentuhan orang-hewan: tentukan titik sentuh di kulit hewan dulu, lalu tempatkan ORANG dari titik itu. Daftarkan `COL.hewan` + `COL.orang`, baca angkanya di `window.__hidup`.
+
+**Jebakan yang sudah pernah kejadian**
+- Bobot tulang 8-bit harus berjumlah tepat 255; kalau tidak, permukaan bergerigi.
+- Peta HDRI: titik matahari sering rusak (biru). `RL.env` sudah meredam; jangan pakai EXRLoader langsung.
+- Kaca jangan punya warna difus (cairan di dalamnya jadi pucat) → jenis `glass`/`liquid`.
+- Sisi teduh terlihat abu-abu → tambah pantulan hangat (HemisphereLight warna tanah) + isian lembut tanpa bayangan.
+- Bayangan daun rapat di badan hewan terlihat seperti belang → arahkan ke lantai depan.
+- Botol yang diisi dari atas harus terbuka; isi suntikan menentukan letak pendorong.
+- Shot bertema dua makhluk: cek `window.__hidup`, bukan cuma `viol`.
+- Shot sentuhan (menyuntik, memegang): kamera dari sisi ibu jari dan titik sentuh di garis tepi badan, supaya jari, alat, dan titik masuknya terlihat jelas. Dari sisi punggung tangan tampak seperti menembus walau angkanya aman.
+- Bulu dari dekat (<1,5 m) memakai helai searah `flow` (otomatis di `coat`); pola titik-titik seperti anyaman = langkah sampel lebih besar dari butir noise.
+- Papan/dinding yang ujungnya segaris dengan kusen = belang berkedip. Beri selisih 1-3 cm, lalu jalankan `zfight.py` SEBELUM render penuh (cukup satu detik contoh per shot: `zfight.py $W t1,t2,...`; tiap detik ±9 detik).
+- Kepala ranjang, tiang, rak: ikuti ujungnya sampai menyentuh sesuatu; jangan ada kaki yang berhenti di udara.
+- Orang bertopi di ruangan: tambah isian lembut dari arah kamera, kalau tidak matanya gelap.
+
+**Kecepatan**: ±2,5-3 detik per frame (2 CPU) → video 105 detik ±2-2,5 jam. Mulai render paling lambat 3 jam sebelum tenggat. Kuda latar pakai `lod:1`. `render.py $W viol` dengan kit/real.js cuma ±40 detik (tidak menggambar), jadi jalankan SEBELUM render penuh juga. Sampul: `cover.py` otomatis memakai crf 25 (crf 19 = 80+ MB, batas GitHub 100 MB).
+
 ### 4c. Cek visual (QC)
 `python3 -I pipeline/render.py $W shot <satu waktu tengah tiap adegan>` lalu Read `$W/contact.png`. Ambil frame di tengah SETIAP shot (bukan hanya tiap kalimat). Checklist per frame:
 - angle sesuai shot list & beda dari shot sebelumnya; tidak ada angle yang bertahan > 4 detik
@@ -235,7 +282,7 @@ Perbaiki sampai lulus semua (maks 5 putaran). Untuk cek gerak kamera, ambil juga
 - **Crop 100% tepi bangunan (revisi Ari 14 Nov: atap rumah copenhill berkedip)**: untuk tiap set luar ruangan, ambil 3 frame berurutan (t, t+1/30, t+2/30) saat kamera bergerak dan crop 100% area atap/tepi/sambungan; belang yang bergeser = permukaan sebidang. Atap/kanopi/papan yang menempel di dinding WAJIB menjorok ≥10 cm (ujung atap tidak boleh sama panjang dengan rumah). Detektor otomatis hanya menangkap frame yang meloncat, bukan belang kecil yang bergeser.
 
 ## 5. Render
-`python3 -I pipeline/render.py $W full` (±40 menit; jalankan di background, cek berkala). Verifikasi `out.mp4`: 1080x1920, durasi = total, ada audio; ambil 6 frame dengan ffmpeg dan lihat.
+`python3 -I pipeline/render.py $W full` (±40 menit untuk gaya lama, ±2-2,5 jam dengan kit/real.js; jalankan di background, cek berkala). Verifikasi `out.mp4`: 1080x1920, durasi = total, ada audio; ambil 6 frame dengan ffmpeg dan lihat.
 ### 5a. GERBANG QC WAJIB sebelum publikasi (revisi Ari 14 Nov 2026 — "jangan lempar ke Buffer sebelum dicek")
 1. Setelah sampul (5b) jadi `final.mp4`: `python3 -I pipeline/qc.py $W` — exit code HARUS 0: kedap-kedip 0 frame, overlay bertabrakan 0 frame, 1080x1920 + audio + durasi pas, frame akhir = frame awal.
 1b. `python3 -I pipeline/zfight.py $W` — exit code HARUS 0: tiap detik frame dirender ulang dengan kamera digeser 2 mm; ubin yang berganti pola = permukaan sebidang (z-fighting, mis. ujung atap rumah copenhill 14 Nov). Temuan disimpan di `$W/qc/zfight_<detik>.png` (kotak merah) — perbaiki geometrinya (menjorok/offset ≥2 cm + polygonOffset), render ulang.

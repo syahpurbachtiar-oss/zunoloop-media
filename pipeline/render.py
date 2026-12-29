@@ -26,7 +26,7 @@ async def vworker(port, frames):  # cek overlay saja (tanpa screenshot) — dipa
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport=VIEW, device_scale_factor=1); await pg.add_init_script(SEED_JS)
-        await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=90000)
+        await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=400000); await pg.evaluate("window.__cekSaja=1")  # kit/real.js: hitung matriks & tabrakan saja, tanpa menggambar
         for name, t in frames:
             v = await pg.evaluate("t=>{window.__render(t);return window.__fxViol||[]}", t)
             if v: VIOL[name] = v
@@ -39,7 +39,7 @@ async def worker(port, frames, outdir):
         pg = await b.new_page(viewport=VIEW, device_scale_factor=1); await pg.add_init_script(SEED_JS)
         pg.on("pageerror", lambda e: print("PAGEERROR", e, flush=True))
         await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1")
-        await pg.wait_for_function("window.__ready===1", timeout=90000)
+        await pg.wait_for_function("window.__ready===1", timeout=400000)
         for name, t in frames:
             f = f"{outdir}/{name}.png"
             if os.path.exists(f): continue
@@ -56,7 +56,7 @@ async def detshots(port, ts):  # satu browser baru, render daftar waktu (urutan 
     from PIL import Image
     async with async_playwright() as p:
         b = await p.chromium.launch(args=ARGS); pg = await b.new_page(viewport=VIEW, device_scale_factor=1); await pg.add_init_script(SEED_JS)
-        await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=120000)
+        await pg.goto(f"http://127.0.0.1:{port}/scene.html?capture=1"); await pg.wait_for_function("window.__ready===1", timeout=400000)
         out = {}
         for t in ts:
             await pg.evaluate("t=>window.__render(t)", t); out[t] = Image.open(io.BytesIO(await pg.screenshot())).convert("RGB")

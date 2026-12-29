@@ -62,7 +62,7 @@ export function makeCollide(THREE, U) {
     return false; }
   function check(sc, cam, opt = {}) {
     const viol = window.__fxViol || (window.__fxViol = []), add = s => { if (!viol.includes(s)) viol.push(s); };
-    sc.updateMatrixWorld(true); const live = I.filter(it => vis(it.obj, sc));
+    sc.updateMatrixWorld(true); hidup(sc); const live = I.filter(it => vis(it.obj, sc));
     const fixDone = sc.userData.__colFix === true;
     for (const it of live) { if (it.fix && fixDone) { for (const v_ of it.res || []) add(v_); continue; } const res = [];
       const so = hitSolid(it, sc); if (so) res.push(`tembus-${it.name}-${so.name}`);
@@ -84,5 +84,18 @@ export function makeCollide(THREE, U) {
       for (const e of ev) { if (ev.some(f => f.k !== e.k && f.c.distanceTo(e.c) < .1 * U)) continue;
         if (onScreen(e.c, cam) && !inIntake(e.c, sc)) add(`${e.k}-${e.it.name}`); } }
   }
-  return { solid, item, intake, check, settle, seg, segDist, hitSolid, S, I, K };
+  // ---- MAKHLUK HIDUP (R37, revisi Ari 29 Des 2026: "orangnya tembus ... pas lagi nyuntikin kudanya") ----
+  // COL.hewan(obj, jarak(v3 dunia[])->meter[], nama)  : bidang jarak hewan (mis. HK.jarak dari kit/horse.js)
+  // COL.orang(obj, ()=>[[v3 dunia, bagian],...], nama) : titik kulit/baju orang yang sebenarnya
+  // COL.item(...).tusuk=true untuk jarum: hanya bagian itu yang boleh masuk kulit
+  const HW = [], OG = []; const hewan = (obj, jarak, name) => HW.push({ obj, jarak, name }), orang = (obj, titik, name) => OG.push({ obj, titik, name });
+  // pembantu: sampel titik dari mesh apa pun (maskot, orang buatan sendiri) dan jarak ke hewan yang belum punya bidang jarak (daftar kapsul lokal, meter)
+  const sampelMesh = (root, lewati = /(?!)/) => () => { const v = new THREE.Vector3(), out = []; root.updateWorldMatrix(true, true); root.traverse(o => { if (!o.isMesh || !o.visible || lewati.test(o.name)) return; const p = o.geometry.attributes.position, st = Math.max(1, Math.floor(p.count / 60)); for (let i = 0; i < p.count; i += st) out.push([v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).clone(), o.name || 'badan']); }); return out; };
+  const jarakKapsul = (obj, daftar) => vs => { const mi = new THREE.Matrix4().copy(obj.matrixWorld).invert(), q = new THREE.Vector3(), a = new THREE.Vector3(), d = new THREE.Vector3(); return vs.map(w => { q.copy(w).applyMatrix4(mi).divideScalar(U); let m = 9; for (const [A, B, r] of daftar) { a.set(...A); d.set(...B).sub(a); const t = Math.min(1, Math.max(0, q.clone().sub(a).dot(d) / Math.max(1e-9, d.lengthSq()))); m = Math.min(m, q.distanceTo(a.addScaledVector(d, t)) - r); } return m; }); };
+  function hidup(sc) { const viol = window.__fxViol || (window.__fxViol = []), add = s => { if (!viol.includes(s)) viol.push(s); }; let min = 9; window.__hidup = [];
+    for (const h of HW) { if (!vis(h.obj, sc)) continue; h.obj.updateWorldMatrix(true, true);
+      for (const o of OG) { if (!vis(o.obj, sc)) continue; const T = o.titik(), D = h.jarak(T.map(t => t[0])); const W = {}; D.forEach((d, i) => { if (d < (W[T[i][1]] ?? 9)) W[T[i][1]] = d; }); for (const [b, d] of Object.entries(W)) { min = Math.min(min, d); if (d < -.003) add(`tembus-${o.name}-${h.name}-${b}`); } window.__hidup.push([o.name, h.name, W]); }
+      for (const it of I) { if (it.tusuk || !vis(it.obj, sc)) continue; const d = Math.min(...h.jarak(pts(it))); if (d < -.004) add(`tembus-${it.name}-${h.name}`); } }
+    return min; }
+  return { hewan, orang, hidup, sampelMesh, jarakKapsul, HW, OG, solid, item, intake, check, settle, seg, segDist, hitSolid, S, I, K };
 }

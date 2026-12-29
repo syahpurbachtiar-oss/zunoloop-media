@@ -111,6 +111,20 @@ if "R36-ok" not in s:
     if re.search(r"\.hand\.add\(", code): F("R36", "benda ditempel manual ke tangan (.hand.add) — pakai c.hold / c.pen / c.palm / c.tray supaya jari & kulit pas di permukaan benda")
     if re.search(r"\bwr\.rotation\.(set\(|[xyz]\s*=)", code): F("R36", "sudut pergelangan ditulis manual — pakai c.reach / c.press / c.tool / c.aim (batas sendi manusia dihitung otomatis)")
 
+# R37 makhluk hidup tidak boleh saling tembus (kasus serum-darah-kuda v1 29 Des: ayah 8 cm di dalam leher kuda saat menyuntik, lolos karena kuda tidak pernah didaftarkan ke pemeriksa)
+HEWAN = r"loadHorse\(|make(Horse|Goat|Cow|Pig|Sheep|Dog|Cat|Elephant|Camel|Deer|Monkey|Rat|Mouse|Kuda|Kambing|Sapi|Babi|Domba|Anjing|Kucing|Gajah|Tikus)\w*\(|AS\.cow\("
+ORANG = r"loadOrang\(|\bA\.root\b|C\.(ibu|kakak|adik|orang|wanita)\b"
+if "R37-ok" not in s and re.search(HEWAN, code) and re.search(ORANG, code):
+    if "COL.hewan(" not in code: F("R37", "ada hewan + orang tetapi hewannya tidak didaftarkan: COL.hewan(obj, titik=>jarak, nama) — pakai HK.jarak (kit/horse.js) atau COL.jarakKapsul(obj,[[a,b,r],…])")
+    if "COL.orang(" not in code: F("R37", "ada hewan + orang tetapi orangnya tidak didaftarkan: COL.orang(root, o.sampel | COL.sampelMesh(root), nama)")
+
+# R38 tampilan realistis: 11 teknik wajib lewat kit/real.js (permintaan Ari 29 Des 2026)
+if "R38-ok" not in s:
+    if "kit/real.js" not in code: F("R38", "scene tidak memakai kit/real.js (11 teknik realistis: noise, bump, roughness, AO, bayangan, SSS, pantulan, rim, kabut, bloom, ACES)")
+    elif "RL.frame(" not in code: F("R38", "render(t) masih memakai R.render(sc,cam) — ganti RL.frame(sc,cam,{focus,dof}) supaya AO/bloom/ACES jalan")
+    elif "RL.look(" not in code: F("R38", "tidak ada RL.look(scene,{env,sun,shadow,fog,refl,…}) — cahaya & lingkungan belum diatur")
+    if re.search(r"RL\.look\(", code) and "RL.realize(" not in code and re.search(r"new THREE\.MeshStandardMaterial", code): C("R38", "ada MeshStandardMaterial polos tanpa RL.realize(scene) — benda itu akan terlihat seperti plastik")
+
 # Cm() sudah berisi m() (kasus ginjal-babi 24 Des: label & selang terlempar jauh karena skala ganda)
 if re.search(r"\bCm\(\s*m\(", code): F("R28", "Cm(m(...)) = skala ganda; Cm() sudah berisi m(), tulis Cm(x,y,z) dalam meter")
 
