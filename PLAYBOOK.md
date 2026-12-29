@@ -244,8 +244,9 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 ```
 **Model**
 - Hewan utama: dipahat dari anatomi (SDF elipsoid + tabung, `pipeline/tools/realis/`), bukan rakitan tabung/kotak. Kuda siap pakai: `kit/horse.js`. Hewan baru: tulis otot & tulang di berkas seperti `horse.py`, lihat `look.py` dari 3 sisi, baru `export.py`.
-- Orang: `kit/orang.js` (p_diri, p_suntik, p_perah, p_lambai, m_baring). Pose baru lewat `pipeline/tools/realis/orang/petugas.py`; pegangan benda dihitung `cubit()` (ibu jari lawan telunjuk+tengah), target tembus <2 mm.
+- Orang: `kit/orang.js` (p_diri, p_suntik, p_perah, p_lambai, m_baring, p_masinis = duduk memegang tuas, m_duduk = penumpang duduk). Pose baru lewat `pipeline/tools/realis/orang/petugas.py`; pegangan benda dihitung `cubit()` (ibu jari lawan telunjuk+tengah), target tembus <2 mm.
 - Ular: fungsi `ular()` di contoh (kepala menyatu dengan badan, sisik prosedural).
+- Pemandangan luar, langit, kereta, jembatan, peta relief, laut, kolam, gardu listrik: ambil dari `examples/kereta-rem-gempa/` (README-nya memuat daftar fungsi). Jangan menulis langit/bukit/laut dari nol lagi.
 - Sentuhan orang-hewan: tentukan titik sentuh di kulit hewan dulu, lalu tempatkan ORANG dari titik itu. Daftarkan `COL.hewan` + `COL.orang`, baca angkanya di `window.__hidup`.
 
 **Jebakan yang sudah pernah kejadian**
@@ -260,6 +261,16 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 - Bulu dari dekat (<1,5 m) memakai helai searah `flow` (otomatis di `coat`); pola titik-titik seperti anyaman = langkah sampel lebih besar dari butir noise.
 - Papan/dinding yang ujungnya segaris dengan kusen = belang berkedip. Beri selisih 1-3 cm, lalu jalankan `zfight.py` SEBELUM render penuh (cukup satu detik contoh per shot: `zfight.py $W t1,t2,...`; tiap detik ±9 detik).
 - Kepala ranjang, tiang, rak: ikuti ujungnya sampai menyentuh sesuatu; jangan ada kaki yang berhenti di udara.
+- `FX.chip(teks,titik,u,'good'|'bad'|'info')`: argumen ke-4 bukan true/false (true/false = tulisan "undefined" di layar).
+- `m_duduk` tanpa sepatu: tempel sepatu dari `p_masinis` (contoh di `_set3.js`), atau jangan perlihatkan kakinya.
+- Label harus menempel ke bagian yang DIAM atau ikut bergerak; titik tetap di benda yang membuka akan menggantung di udara.
+- Layar/monitor yang dibaca penonton: utuh dalam bingkai DAN di atas area subtitle (y < 62% tinggi layar).
+- **Benda melaju cepat wajib motion blur:** tanpa blur, sambungan dinding dan bantalan rel tampak berkedip atau mundur (efek roda berputar terbalik) dan `qc.py` bisa gagal [1c]. Tulis gerak dunianya sebagai `s+(window.__dt||0)*laju`, render biasa, lalu `python3 -I pipeline/blur.py $W <nomor shot> 4` (±10 frame/menit) dan `render.py $W full` untuk menyatukan ulang. Taruh kamera di sisi DALAM tiang supaya tiang tidak menutup layar penuh.
+- Pilih laju dunia supaya pola berulang (bantalan 0,625 m, panel 2,5 m) TIDAK bergeser ±setengah jaraknya per frame: laju/30/jarak jangan mendekati x,5. 55-62 m/dtk aman untuk set `luar`; 27 dan 37 m/dtk gagal. `flik.py` di contoh menunjukkan ubin mana yang berkedip.
+- Berkas > 60 MB: `ZL_CRF=27 python3 -I pipeline/cover.py ...` (terlihat sama).
+- Benda panas (cakram rem) = pijar berbentuk cincin lewat `emissiveMap`, bukan seluruh permukaan menyala rata (terlihat seperti dicat).
+- Loop dengan dunia bergerak: shot penutup memakai `u-.4` supaya frame terakhir = frame pembuka.
+- Dunia digulung cepat (tiang tiap 50 m): atur fase supaya tiang tidak menutup objek di frame pertama.
 - Orang bertopi di ruangan: tambah isian lembut dari arah kamera, kalau tidak matanya gelap.
 
 **Kecepatan**: ±2,5-3 detik per frame (2 CPU) → video 105 detik ±2-2,5 jam. Mulai render paling lambat 3 jam sebelum tenggat. Kuda latar pakai `lod:1`. `render.py $W viol` dengan kit/real.js cuma ±40 detik (tidak menggambar), jadi jalankan SEBELUM render penuh juga. Sampul: `cover.py` otomatis memakai crf 25 (crf 19 = 80+ MB, batas GitHub 100 MB).

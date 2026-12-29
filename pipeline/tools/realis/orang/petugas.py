@@ -111,3 +111,26 @@ def sipil(nama,P,rambut,kulit,kuku,a,b,yh=.50,bow=6,n=30,lengan=None):
     bk.Pack.save=sv;k0(nama,sn,a,b);bk.Pack.save=o_
 if 'Wdiri' in which: sipil('w_diri',person(0,.53,.45,.44,.47),bob,(.45,.295,.215),(.55,.38,.32),(.055,.30,.31),(.050,.27,.28))
 if 'Mbaring' in which: sipil('m_baring',person(1,.58,.48,.47,.50),cepak,(.40,.255,.18),(.50,.34,.28),(.42,.52,.60),(.40,.49,.57),bow=0)
+# ---- duduk: paha mendatar, betis turun, telapak kaki di y=0 (kursi tinggi dudukan +-0,43 m)
+def duduk(ch,a=84,b=82,buka=7,sandar=-6):
+    c=ch.c;c.root=np.zeros(3)
+    for q in 'LR':
+        m=1 if q=='L' else -1;c.rot(f'upperleg01.{q}',[0,1,0],m*buka);c.rot(f'upperleg01.{q}',[1,0,0],-a);c.rot(f'lowerleg01.{q}',[1,0,0],b)
+    c.rot('root',[1,0,0],0)
+    for b_ in('spine05','spine04','spine03'): c.rot(b_,[1,0,0],sandar/3)
+    c.fk();y=min(c.pos(f'foot.{q}')[1] for q in 'LR');y0=c.H[c.i['foot.L']][1];r=np.array([0,y0-y,0.]);c.root=r;c.fk();return r
+if 'Pmasinis' in which:
+    if not any(w in which for w in('Pdiri','Plambai')): pass
+    c.L=[np.eye(3) for _ in B.order];r=duduk(g,sandar=4);S=c.pos('upperarm01.L');th=c.pos('lowerleg01.L');print('bahu duduk',S,'lutut',th,'root',r)
+    c.rot('neck01',[1,0,0],4);c.rot('head',[1,0,0],3)
+    c.arm('L',[.16,th[1]+.135,th[2]-.13],[.6,-.4,-.6],[-.10,-.25,1],[.05,-1,-.25],clav=-3);c.relax('L',.45)
+    mid=np.array([-.17,th[1]+.34,th[2]+.02]);d=u([.0,-.92,.38]);rr_=.012;s=kapsul(mid-d*.055,mid+d*.12,rr_)
+    cubit(c,g,cp(c),mid,d,rr_,s,clav=0);L=cp(c);cl=fresh(g);go(g,cl,L,root=r);GL.pack('p_masinis',[GL.snap(cl)],dict(tengah=mid.tolist(),arah=d.tolist(),sendi=sendi(c)))
+if 'Mduduk' in which:
+    w=Civil(person(1,.52,.46,.47,.50),yh=.50);rt=duduk(w,sandar=-9);c=w.c
+    c.rot('neck01',[1,0,0],5);c.rot('head',[1,0,0],4);th=c.pos('lowerleg01.L')
+    for q in 'LR': m=1 if q=='L' else -1;c.arm(q,[m*.135,th[1]+.125,th[2]-.16],[m*.7,-.3,-.6],[-m*.18,-.22,1],[m*.05,-1,-.2],clav=-3);c.relax(q,.5)
+    Lp=cp(c);c.L=[np.eye(3) for _ in B.order];c.root=np.zeros(3);c.fk();lk=CivLook(w,hem=.10,hair=cepak,base=(.42,.27,.19),nail=(.52,.35,.29),lvl=2,dark=0)
+    c.L=[np.eye(3) for _ in B.order];c.root=np.zeros(3);cl=w.cloths();go(w,cl,Lp,root=rt,n=34,settle=30,it=26,g=2.6);sn=lk.snap(cl);c.fk();sd=sendi(c);k0=lk.packc;import bake as bk;o_=bk.Pack.save
+    def sv(p): p.meta['sendi']=sd;o_(p)
+    bk.Pack.save=sv;k0('m_duduk',sn,(.62,.60,.55),(.10,.11,.14));bk.Pack.save=o_

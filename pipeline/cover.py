@@ -43,6 +43,6 @@ real = "kit/real.js" in open(f"{W}/scene.html").read()  # tekstur realistis pada
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", "30", "-t", str(COVER_SEC), "-i", f"{W}/cover.png", "-i", VIN,
     "-filter_complex", f"[0:v]scale=1080:1920,setsar=1,fps=30,format=yuv420p[c];[1:v]fps=30,setsar=1,format=yuv420p[v];"
     f"[c][v]concat=n=2:v=1:a=0[vo];[1:a]adelay={ms}|{ms}[ao]",
-    "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium" if real else "veryfast", "-crf", "25" if real else "19", "-profile:v", "high", "-level", "4.2",
+    "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-preset", "medium" if real else "veryfast", "-crf", os.environ.get("ZL_CRF") or ("25" if real else "19"), "-profile:v", "high", "-level", "4.2",
     "-g", "60", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", VOUT], check=True)
 print(f"{W}/cover.png\n{VOUT}")
