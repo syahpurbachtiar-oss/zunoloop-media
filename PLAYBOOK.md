@@ -247,6 +247,7 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 - Orang: `kit/orang.js` (p_diri, p_suntik, p_perah, p_lambai, m_baring, p_masinis = duduk memegang tuas, m_duduk = penumpang duduk). Pose baru lewat `pipeline/tools/realis/orang/petugas.py`; pegangan benda dihitung `cubit()` (ibu jari lawan telunjuk+tengah), target tembus <2 mm.
 - Ular: fungsi `ular()` di contoh (kepala menyatu dengan badan, sisik prosedural).
 - Pemandangan luar, langit, kereta, jembatan, peta relief, laut, kolam, gardu listrik: ambil dari `examples/kereta-rem-gempa/` (README-nya memuat daftar fungsi). Jangan menulis langit/bukit/laut dari nol lagi.
+- Pesawat, awan badai, petir, kabin, hanggar, lautan awan, benda kecil di meja uji: ambil dari `examples/pesawat-kena-petir/`.
 - Sentuhan orang-hewan: tentukan titik sentuh di kulit hewan dulu, lalu tempatkan ORANG dari titik itu. Daftarkan `COL.hewan` + `COL.orang`, baca angkanya di `window.__hidup`.
 
 **Jebakan yang sudah pernah kejadian**
@@ -271,6 +272,11 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 - Benda panas (cakram rem) = pijar berbentuk cincin lewat `emissiveMap`, bukan seluruh permukaan menyala rata (terlihat seperti dicat).
 - Loop dengan dunia bergerak: shot penutup memakai `u-.4` supaya frame terakhir = frame pembuka.
 - Dunia digulung cepat (tiang tiap 50 m): atur fase supaya tiang tidak menutup objek di frame pertama.
+- Sudut membulat di kanvas tekstur yang pikselnya tidak persegi: `rr()` dengan jari-jari lebih besar dari setengah sisi pendek jadi bentuk pusaran; pakai `oval()` (contoh pesawat).
+- Tulisan/lambang di benda tipis dua sisi (ekor pesawat): satu tekstur untuk dua sisi = huruf terbalik di satu sisi; bagi tekstur jadi dua paruh.
+- Benda berulang yang bergerak (baling-baling, deretan jendela, butir arus): langkah per frame jangan 0,4–0,6 jarak antar benda, karena terlihat kedap-kedip di tempat. Hitung `kecepatan/30/jarak`; aman ≤ 0,33. Kipas 30 bilah: 7,3 rad/s, bukan 9,7.
+- Sebelum render penuh cek `df -h /`; sisa minimal 8 GB. Kalau kurang, hapus `frames/` video lama yang sudah terbit di repo.
+- Kilat: maksimal 2 kedipan terang per detik, meredup halus (`denyut`), supaya aman buat mata dan lolos cek kedap-kedip.
 - Orang bertopi di ruangan: tambah isian lembut dari arah kamera, kalau tidak matanya gelap.
 
 **Kecepatan**: ±2,5-3 detik per frame (2 CPU) → video 105 detik ±2-2,5 jam. Mulai render paling lambat 3 jam sebelum tenggat. Kuda latar pakai `lod:1`. `render.py $W viol` dengan kit/real.js cuma ±40 detik (tidak menggambar), jadi jalankan SEBELUM render penuh juga. Sampul: `cover.py` otomatis memakai crf 25 (crf 19 = 80+ MB, batas GitHub 100 MB).
