@@ -325,6 +325,7 @@ git add -A && git commit -m "Video: $SLUG" && git push
 
 ## 7. Buffer (19:30 WIB = 12:30 UTC; akun Buffer zona America/Chicago)
 `dueAt` = hari ini `T12:30:00Z` dikonversi ke offset Chicago (CST −06:00 → `T06:30:00-06:00`; CDT −05:00 → `T07:30:00-05:00`). Kalau jam itu sudah lewat, pakai besok. `mode=customScheduled`, `schedulingType=automatic`. Asset: YouTube `{video:{url}}`; TikTok & Instagram `{video:{url, metadata:{thumbnailOffset:0}}}` (sampul = frame pertama).
+- **YouTube: JANGAN lewat Buffer lagi sejak 31 Des 2026**, lihat `youtube/CARA.md`. Format lama untuk arsip:
 - YouTube `6ac1643bea19ca0bde68cfb1`: metadata.youtube `{type:"short", title:"<judul> #shorts", categoryId:"27", privacy:"public", madeForKids:false, isAiGenerated:true}` (sejak 25 Nov 2026 Buffer menolak post YT tanpa `type`).
 - TikTok `6ac15e0eea19ca0bde687599`: metadata.tiktok `{title:"<judul>", isAiGenerated:true}`.
 - Instagram `6ae9be9de29c69a17148c2fc`: metadata.instagram `{type:"reel", shouldShareToFeed:true, isAiGenerated:true}`.
@@ -353,4 +354,5 @@ Jangan pernah posting video yang belum dicek visual. Jika langkah apa pun gagal 
 - Suara baru (markas) Gemini Puck; narasi segmen memakai mp3 Short yang sudah ada.
 - Rakit: `python3 pipeline/assemble_long.py OUT spec.json` (potongan markas ↔ segmen, fade audio 0,12 s).
 - **DIHENTIKAN Ari 24 Des 2026:** format gabungan Short tidak dibuat atau dijadwalkan lagi (lihat `long-ditahan.md`). Format pengganti: satu video satu topik, menunggu persetujuan Ari.
+- **YouTube sejak 31 Des 2026: lewat YouTube Studio, bukan Buffer** (`youtube/CARA.md`, aturan di atas antre-buffer.md). Baris Buffer YouTube di bawah ini hanya sejarah.
 - **Posting (permintaan Ari 8 Des 2026):** video panjang dijadwalkan lewat Buffer ke **YouTube saja**, tiap 3 hari pukul 19:30 WIB (dulu 17:00; ditolak karena jeda antar-posting YouTube wajib ±24 jam, 24 Des 2026), lewat baris `long-*` di antre-buffer.md (aturan di atas tabelnya). Aset: `videos/long-<slug>.mp4` (≤95 MB supaya muat di repo; yang lebih besar dikompres ulang H.264 ±1 Mbps) dengan **frame pertama = thumbnail.png** (1 frame, 1/30 detik) + thumbnailOffset 0, karena Buffer API tidak punya unggah thumbnail khusus. Siapkan dengan `exp/longprep.sh`. Long hanya boleh tayang setelah semua Short isinya tayang.

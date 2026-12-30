@@ -1,3 +1,5 @@
+> **31 Des 2026:** YouTube sekarang dijadwalkan di YouTube Studio, bukan Buffer (55 video s.d. 6 Feb 2027, `youtube/jadwal.json`). Post YouTube baru TIDAK muncul di Buffer: itu bukan gagal posting. Angka YouTube ambil dari Supermetrics YT2 (gratis).
+
 # Ringkasan analitik kumulatif — ZunoLoop
 
 _Diperbarui 30 Des 2026 (review mingguan #7 = 28 Des; berikutnya Senin 4 Jan)._
