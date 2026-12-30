@@ -1,11 +1,11 @@
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 29 Des 2026 (review mingguan #7 = 28 Des; berikutnya Senin 4 Jan)._
+_Diperbarui 30 Des 2026 (review mingguan #7 = 28 Des; berikutnya Senin 4 Jan)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini (28 Des): TT 651 (following 968; 24 Des 654, 8 Des 658 → −7 dari ±6.600 views) · YT 56 (nilai 26 Des; 15–26 Des 0,73 sub kotor/1.000 views kanal) · IG 14 (7 Des 6).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini (28 Des): TT 651 (following 968; 24 Des 654, 8 Des 658 → −7 dari ±6.600 views) · YT 56 (nilai 27 Des; 16–27 Des 0,73 sub kotor/1.000 views kanal) · IG 14 (7 Des 6).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -63,10 +63,11 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 23 Des | kontainer-pelabuhan → TT ±44 j | | 213 / 19% | 1.343 (24 Des, ±29 j) | 1.228 / 64% |
 | 24 Des | paket-sortir (P2) | 69,0 s | 200 / 20% (±43 j) | 1.222 (25 Des, ±34 j) | 233 / 26% (±49 j) |
 | 25 Des | etoll-tanpa-baterai (P2) | 69,4 s | 397 / 22% (±65 j) | 1.292 (27 Des, ±15 j) | 281 / 29% (±50 j) |
-| 26 Des | etle-plat (P2) | 65,6 s | 147 / 13% (±41 j) | YT 29 Des | 131 / 22% (±49 j) |
-| 26 Des | maps-macet (YT lebih dulu; TT/IG 29 Des) | 58,7 s | – | 1.183 (±39 j) | – |
-| 27 Des | xray-bandara (P2) | 62,2 s | 265 / 26% (±17 j) | YT 30 Des | 132 / 32% (±25 j) |
-| 28 Des | parabola-satelit (P2) | 70,0 s | belum terupdate | YT 31 Des | 145 / 37% (±1,4 j) |
+| 26 Des | etle-plat (P2) | 65,6 s | 147 / 13% (±64 j) | **ERROR 29 Des (YT)** | 134 / 23% (±73 j) |
+| 26 Des | maps-macet (YT lebih dulu; TT/IG 29 Des) | 58,7 s | – | 1.247 (±68 j) | – |
+| 27 Des | xray-bandara (P2) | 62,2 s | 370 / 25% (±40 j) | YT 30 Des | 135 / 32% (±49 j) |
+| 28 Des | parabola-satelit (P2) | 70,0 s | 307 / **30%** (±16 j) | YT 31 Des | **1.339 / 57%** (±25 j; 3 save) |
+| 29 Des | maps-macet (TT/IG) | 58,7 s | belum terupdate | (YT 26 Des) | 125 / 27% (±1,5 j) |
 | 22 Des | long-teknologi (YT panjang) | – | – | **ERROR (jeda < 24 j, sesuai prediksi)** | – |
 
 ## Pola
@@ -92,9 +93,11 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 - **27 Des: etoll TT 305 di ±19 j** = video sistem tertinggi pada umur itu (paket 162, kontainer 175) → prediksi "8 sistem" terancam; prediksi "taruhan bahaya" selesai 4/5 (kontainer 225 ±67 j). Minggu 19–25 Des: retensi TT 22,3% (+6 poin) tetapi views TT −3%; IG terbelah retensi (≥ 48% → 1.227–1.247; < 35%/loop → 233–281). YT sub/1.000 turun ke 0,73 (13–24 Des). Prediksi baru "TT dini ±20 j".
 - **28 Des (review #7): IG pulih, TT tertahan** — 5 Short matang 21–25 Des vs 14–18 Des: IG +54% (median 394 → 1.229; 3/5 ≥ 1.000; save 2 → 15), TT −4% walau retensi TT 14,8% → 22,0%, YT/Short −5%. Kabin/tubuh (MRT 3.214 total, flush 3.007) vs sistem tak terlihat (paket 1.664; etle TT 88 di ±18 j = hari-1 terendah seri P2). **Konversi follow per 1.000 views: YT 0,80 · IG ±0,5 (6 → 14) · TT −1,1 (658 → 651)** → views TT tidak menjadi followers. Buffer 28 Des–4 Jan = 8 sistem beruntun. P1 `[ ]` habis setelah ludah-kelelawar → 6 usulan Part 2.
 - **29 Des: YouTube = sumber views & sub, hari tanpa Short ≈ nol** — 15–26 Des: 9 hari ber-Short ±1.351 views/hari & +9 sub; 3 hari tanpa Short 54–114 views & 0 sub (0,73 sub kotor/1.000). Produksi menjadwalkan 12 long YT 3–28 Jan (permintaan Ari) dan menunda Short YT sampai long terjadwal; 2 long sebelumnya 32 & 2 views. Perkiraan bila pola sama: −±20.000 views & −±15 sub di Jan; uji long-ginjal 3 Jan (≥ 300 views/72 j). Seri sistem TT: etoll 397, etle 147, xray 265 (0/3 ≥ 400).
+- **30 Des: YouTube etle-plat 29 Des ERROR** ("daily posting limit"); produksi: Buffer gratis kini menolak posting otomatis YouTube ("not available on the Free plan right now") → long-ginjal & 5 Short YT tak bisa dijadwalkan; 4 post YT tersisa (30 Des–2 Jan) berisiko. YT = ±90% views harian (16–27 Des: hari ber-Short 1.339 views & +1 sub vs tanpa Short 54–114 & 0). **Retensi IG dini 5/5** (parabola sistem 37% di ±1,4 j → 1.339 / ret. 57%; 4 lainnya 24–33% → 134–285). TT video sistem ±300–400 (etoll 398, xray 370, parabola 307 ±16 j), bukan < 250.
 - **Komentar hampir nol** sejak 22 Nov (22 Des: YT eskalator 2) (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 30 Des: 7 Short 23–29 Des TT 281 / median 275 (5,4×; 6 video, maps belum) · YT 6 Short 23–28 Des 1.280 (9,4×) + 1 error · IG 499 / median 235 (13,9×; 2/7 ≥ 1.000); ret. TT 21,3%.
 - 29 Des: 7 Short 21–27 Des TT 333 / median 265 (6,4×; xray hari-1) · YT 6 Short 1.301 (9,6×) · IG 642 / median 283 (17,8×; 3/7 ≥ 1.000).
 - **Review #7 (5 Short matang 21–25 Des vs 14–18 Des):** TT 381 / median 396 vs 396 / 472 (−4%; 7,3×) · YT/Short 1.291 vs 1.354 (−5%; 9,5×) · IG 845 / median 1.229 vs 547 / 394 (+54%; 23,5×; 3/5 vs 1/5 ≥ 1.000); ret. TT 22,0% vs 14,8%. Sub YT 0,73/1.000 (19–25 Des) vs 0,87 (14–18 Des). Terbaik: mrt-presisi (3.214); terburuk matang: paket-sortir (1.664).
 - 27 Des: 7 Short 19–25 Des TT 404 / median 486 (7,8×; 4/7 ≥ 400) · YT 5 Short 1.292 (9,5×; total −19%) · IG 679 / median 281 (18,9×; 3/7 ≥ 1.000); ret. TT 22,3%. vs 12–18 Des: TT −3%, YT/Short −3%, IG −9% (median −51%). Sub YT 0,73/1.000 (13–24 Des).
