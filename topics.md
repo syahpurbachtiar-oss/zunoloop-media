@@ -88,7 +88,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P2] pesawat-kena-petir — Pesawat tersambar petir tapi penumpang aman (badan logam = sangkar Faraday) | Pesawat ini disambar petir… dan penumpangnya nggak kenapa-kenapa.
 - [x] [P1] penisilin-jamur-roti — Penisilin berawal dari jamur yang mengotori cawan bakteri (Fleming, 1928) | Obat yang menyelamatkan ratusan juta orang… berawal dari jamur kotor di cawan.
 - [x] [P1] ludah-kelelawar-vampir — Enzim penghancur gumpalan darah dari ludah kelelawar vampir (desmoteplase, uji stroke) | Ludah kelelawar penghisap darah ini… diteliti buat obat stroke.
-- [ ] [P1] anjing-endus-kanker — Anjing dilatih mengendus kanker dari sampel kencing/napas (Medical Detection Dogs, Inggris) | Anjing ini cuma mencium sampel kencing… dan bisa menebak ada kanker.
+- [x] [P1] anjing-endus-kanker — Anjing dilatih mengendus kanker dari sampel kencing/napas (Medical Detection Dogs, Inggris) | Anjing ini cuma mencium sampel kencing… dan bisa menebak ada kanker.
 - [ ] [P2] airbag-30-milidetik — Kantong udara mobil mengembang dalam ±30 milidetik (sensor + ledakan kimia kecil) | Saat mobil tabrakan, kantong ini mengembang… lebih cepat dari kedipan matamu.
 - [ ] [P1] kotoran-panda-tisu — Tisu & kertas dari serat bambu sisa kotoran panda (Sichuan, 2020) | Tisu di tanganmu ini… dibuat dari kotoran panda.
 - [ ] [P2] kursi-lontar-pilot — Kursi lontar pesawat tempur: roket melontarkan pilot keluar dalam sepersekian detik | Dalam sekejap, pilot ini dilempar keluar dari pesawat… pakai roket di bawah kursinya.
