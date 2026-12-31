@@ -42,6 +42,8 @@ Catatan: tiga P1 medis mengisi kekosongan P1 (tinggal transplantasi-feses). Tiga
 
 ## Usulan tambahan 28 Des 2026 (review #7)
 
+**31 Des 2026: disetujui Ari** → keenam topik masuk `topics.md` di posisi 1–7 `[ ]`, P1/P2 berselang: anjing-endus-kanker, (airbag), kotoran-panda-tisu, kursi-lontar-pilot, cacing-tambang-alergi, rem-magnet-roller-coaster, lendir-hagfish-benang.
+
 Alasan: setelah `ludah-kelelawar-vampir` (produksi malam ini) tidak ada lagi baris [P1] `[ ]`; sisa 11 baris `[ ]` habis ±8 Jan. Data Buffer 21–27 Des: kabin berpenumpang/tubuh (MRT, flush) = TT 513–552 + IG 1.229–1.247; sistem tak terlihat = TT 88–396 + IG 131–281. Makhluk/medis: belatung IG 3.224, 20 share, 23 save; kertas-gajah (kotoran hewan jadi benda) TT 410.
 Status: **usulan, belum masuk topics.md** (analitik hanya boleh mengurutkan). Fakta tiap topik wajib dicek web oleh produksi (PLAYBOOK).
 
