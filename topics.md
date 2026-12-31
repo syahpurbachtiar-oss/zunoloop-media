@@ -92,6 +92,7 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [ ] [P2] kambing-pemadam — Kambing disewa untuk mencegah kebakaran hutan (California) | Pemadam kebakaran ini… kambing.
 - [ ] [P2] dinding-es-fukushima — Dinding tanah beku 1,5 km di PLTN Fukushima Daiichi | Di Fukushima, tanahnya sengaja dibekukan… jadi tembok es sepanjang 1,5 kilometer.
 - [x] [P1] sapi-berjendela — Sapi berlubang (fistula rumen) untuk riset & cangkok mikroba perut | Sapi ini punya jendela di perutnya… dan dokter hewan bisa masukin tangan.
+- [ ] [P2] pulau-sampah-semakau — Pulau Semakau Singapura: tempat buang sampah yang jadi pulau berhutan bakau | Pulau hijau ini… sebenarnya tumpukan abu sampah Singapura.
 - [ ] [P2] ice-stupa — Gletser buatan "ice stupa" di Ladakh menyimpan air untuk musim tanam | Di Himalaya, warga bikin gunung es sendiri… buat nyiram ladang.
 - [x] [P1] lendir-siput-skincare — Lendir siput (snail mucin) dipanen jadi skincare | Krim wajah mahal ini isinya… lendir siput.
 - [x] [P1] transplantasi-feses — Transplantasi mikrobiota feses untuk infeksi usus C. difficile | Dokter memasukkan kotoran orang sehat ke usus pasien… dan pasiennya sembuh.
@@ -102,4 +103,3 @@ P1 = "Dari Jijik Jadi Berguna" · P2 = "Di Balik Hal Biasa". Urutan: 30 topik P1
 - [x] [P1] madu-luka — Madu manuka steril jadi perban luka di rumah sakit | Luka yang susah sembuh ini… diobati pakai madu.
 - [ ] [P2] yakhchal — Yakhchal: kulkas kuno Persia yang bikin es di tengah gurun | Ratusan tahun sebelum ada kulkas… orang Persia bikin es di gurun.
 - [x] [P1] ambergris — Ambergris dari usus paus sperma jadi bahan parfum mahal | Parfum mahal ini pakai bahan… dari usus paus.
-- [ ] [P2] pulau-sampah-semakau — Pulau Semakau Singapura: tempat buang sampah yang jadi pulau berhutan bakau | Pulau hijau ini… sebenarnya tumpukan abu sampah Singapura.
