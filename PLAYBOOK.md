@@ -244,6 +244,12 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 ```
 **Model**
 - Hewan utama: dipahat dari anatomi (SDF elipsoid + tabung, `pipeline/tools/realis/`), bukan rakitan tabung/kotak. Kuda siap pakai: `kit/horse.js`. Hewan baru: tulis otot & tulang di berkas seperti `horse.py`, lihat `look.py` dari 3 sisi, baru `export.py`.
+- Mobil hatchback siap pakai: `kit/mobil.js` (`MB=await loadMobil(THREE,RL,U,'kit/')`; `c=MB.mobil({cat:0xe39a12})`, `c.remuk(0..1)` = depan ringsek, `c.jalan(m)`, `MB.kursi({kosong})`, `MB.setir(C,N,U)` + `.userData.buka(0..1)`, `MB.pita(titik,normal)` = sabuk/pita). Garis pintu, lampu, dan kaca dipotong tepat (`clip()` di `tools/realis/mobil.py`), jadi tepinya tidak bergerigi.
+- Kantong udara: `kit/airbag.js` (`AB.make(bahan).set(ms)`, pose boneka `BNT.set(AB.pose(ms))`). Hasil simulasi kain + tekanan gas `tools/realis/airbag.py`; varian `airbag_b` tanpa orang.
+- Orang duduk menyetir: `m_sopir` (tangan menggenggam lingkar setir, sepatu). Boneka uji tabrak: `m_boneka` (8 pose, badan maju). Contoh: `examples/airbag-30-milidetik/`.
+- Cara cepat: bahas benda besar (mobil, kursi) dengan SDF numpy + `marching_cubes`, lalu POTONG mesh dengan bidang skalar untuk celah/jendela. Selesai hitungan detik, tepi licin di resolusi berapa pun.
+- Sabuk di atas baju berlipat: ambil puncak kain di bawah pita lalu luruskan (`sabukTegang`), jangan menempel verteks satu-satu (pitanya tenggelam di lipatan).
+- Kursi yang dicetak dari badan orang terlihat rusak kalau kosong; pakai versi `kosong`.
 - Anjing labrador siap pakai: `kit/dog.js` (`DK=await loadDog(THREE,RL,U,'kit/')`; `DK.make()`, `DK.pose(d,t,{jalan,neck,pitch,yaw,ekor,endus})`, `DK.jarak` untuk `COL.hewan`). Contoh: `examples/anjing-endus-kanker/` (fungsi `cium()` menaruh ujung hidung tepat di titik target, `keliling()`, `tatap()`, kamera relatif hidung `KT/KK`).
 - Bulu pendek = lapisan helai (`RL.mat('bulu')`, 12 lapis, panjang per titik di atribut `aFur`), bukan `coat`. `coat` di benda kecil terlihat seperti kayu ukir. Biaya: ±4 dtk/frame saat anjing memenuhi layar.
 - Penampang kepala anjing: `kit/potong.*` (contoh `MB` di `_makro.js`).
