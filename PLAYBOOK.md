@@ -244,6 +244,9 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 ```
 **Model**
 - Hewan utama: dipahat dari anatomi (SDF elipsoid + tabung, `pipeline/tools/realis/`), bukan rakitan tabung/kotak. Kuda siap pakai: `kit/horse.js`. Hewan baru: tulis otot & tulang di berkas seperti `horse.py`, lihat `look.py` dari 3 sisi, baru `export.py`.
+- Anjing labrador siap pakai: `kit/dog.js` (`DK=await loadDog(THREE,RL,U,'kit/')`; `DK.make()`, `DK.pose(d,t,{jalan,neck,pitch,yaw,ekor,endus})`, `DK.jarak` untuk `COL.hewan`). Contoh: `examples/anjing-endus-kanker/` (fungsi `cium()` menaruh ujung hidung tepat di titik target, `keliling()`, `tatap()`, kamera relatif hidung `KT/KK`).
+- Bulu pendek = lapisan helai (`RL.mat('bulu')`, 12 lapis, panjang per titik di atribut `aFur`), bukan `coat`. `coat` di benda kecil terlihat seperti kayu ukir. Biaya: ±4 dtk/frame saat anjing memenuhi layar.
+- Penampang kepala anjing: `kit/potong.*` (contoh `MB` di `_makro.js`).
 - Orang: `kit/orang.js` (p_diri, p_suntik, p_perah, p_lambai, m_baring, p_masinis = duduk memegang tuas, m_duduk = penumpang duduk). Pose baru lewat `pipeline/tools/realis/orang/petugas.py`; pegangan benda dihitung `cubit()` (ibu jari lawan telunjuk+tengah), target tembus <2 mm.
 - Ular: fungsi `ular()` di contoh (kepala menyatu dengan badan, sisik prosedural).
 - Pemandangan luar, langit, kereta, jembatan, peta relief, laut, kolam, gardu listrik: ambil dari `examples/kereta-rem-gempa/` (README-nya memuat daftar fungsi). Jangan menulis langit/bukit/laut dari nol lagi.
@@ -275,6 +278,13 @@ RL.frame(scene,cam,{focus:jarakMeter,dof:0..1})      // pengganti R.render
 - Sudut membulat di kanvas tekstur yang pikselnya tidak persegi: `rr()` dengan jari-jari lebih besar dari setengah sisi pendek jadi bentuk pusaran; pakai `oval()` (contoh pesawat).
 - Tulisan/lambang di benda tipis dua sisi (ekor pesawat): satu tekstur untuk dua sisi = huruf terbalik di satu sisi; bagi tekstur jadi dua paruh.
 - Benda berulang yang bergerak (baling-baling, deretan jendela, butir arus): langkah per frame jangan 0,4–0,6 jarak antar benda, karena terlihat kedap-kedip di tempat. Hitung `kecepatan/30/jarak`; aman ≤ 0,33. Kipas 30 bilah: 7,3 rad/s, bukan 9,7.
+- Aliran butiran (bau, udara, gas): pergeseran per frame = jumlah × kecepatan ÷ 30; kalau > 1 jarak antarbutir dan sudutnya berpola, berkedip (qc 1c). Pakai sudut acak per butir + kecepatan pelan. Jalurnya keluar lewat mulut wadah, jangan menembus dinding kaca.
+- Benda jatuh ke wadah: benda itu sendiri yang mendarat dan diam; jangan ditukar kembaran (viol `hilang-…`). Cek mata apakah bendanya benar-benar terlihat di frame.
+- `out.mp4` baru utuh setelah baris terakhir render.log berisi jalurnya; keberadaan berkas saja belum cukup.
+- Panel lampu langit-langit: muka lampu harus ≥5 mm lebih rendah dari bingkainya, kalau sama tinggi berkedip (`zfight.py` menangkapnya).
+- Rangka jendela jangan melempar bayangan ke tembok (`castShadow=false`), muncul bercak segitiga di tembok.
+- Bagian mesh yang dipotong mengikuti gambar (penampang): pakai peta alpha halus + `alphaTest`, jangan mengandalkan tepi kisi (bergerigi).
+- `clippingPlanes` butuh `R.localClippingEnabled=true` dan bahan milik sendiri per hewan (`make()` baru).
 - Sebelum render penuh cek `df -h /`; sisa minimal 8 GB. Kalau kurang, hapus `frames/` video lama yang sudah terbit di repo.
 - Kilat: maksimal 2 kedipan terang per detik, meredup halus (`denyut`), supaya aman buat mata dan lolos cek kedap-kedip.
 - Orang bertopi di ruangan: tambah isian lembut dari arah kamera, kalau tidak matanya gelap.

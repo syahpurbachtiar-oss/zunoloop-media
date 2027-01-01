@@ -134,3 +134,15 @@ if 'Mduduk' in which:
     c.L=[np.eye(3) for _ in B.order];c.root=np.zeros(3);cl=w.cloths();go(w,cl,Lp,root=rt,n=34,settle=30,it=26,g=2.6);sn=lk.snap(cl);c.fk();sd=sendi(c);k0=lk.packc;import bake as bk;o_=bk.Pack.save
     def sv(p): p.meta['sendi']=sd;o_(p)
     bk.Pack.save=sv;k0('m_duduk',sn,(.62,.60,.55),(.10,.11,.14));bk.Pack.save=o_
+if 'Pklik' in which: # berdiri, clicker latihan anjing di tangan kanan setinggi perut; kepala menunduk sedikit
+    muka(g,SENYUM);c.L=[x.copy() for x in S0]
+    for b,a in(('neck01',4),('neck02',4),('head',5)): c.rot(b,[1,0,0],a)
+    c.fk();santai(c,'L',sh);mid=np.array([-.155,1.12,.375]);d=u([.30,.22,1]);r=.0105;s=kapsul(mid-d*.024,mid+d*.024,r)
+    cubit(c,g,cp(c),mid,d,r,s,clav=0);L=cp(c);cl=fresh(g);go(g,cl,L);GL.pack('p_klik',[GL.snap(cl)],dict(tengah=mid.tolist(),arah=d.tolist(),sendi=sendi(c)))
+if 'Pcium' in which: # mencium botol kecil kencing di depan hidung, muka meringis
+    muka(g,{'mouth-depression':.6,'nose-compression':.7,'eye-left-slit':.6,'eye-right-slit':.6,'eyebrows-left-down':.7,'eyebrows-right-down':.7});c.L=[x.copy() for x in S0]
+    for b,a in(('neck01',5),('neck02',4),('head',4)): c.rot(b,[1,0,0],a)
+    c.fk();santai(c,'L',sh);hd=c.pos('head');print('kepala',hd);mid=np.array([-.012,hd[1]+.006,hd[2]+.152]);d=u([.05,1,.10]);r=.0112;s=kapsul(mid-d*.020,mid+d*.020,r)
+    cubit(c,g,cp(c),mid,d,r,s,clav=6);L=cp(c);cl=fresh(g);go(g,cl,L);GL.pack('p_cium',[GL.snap(cl)],dict(tengah=mid.tolist(),arah=d.tolist(),sendi=sendi(c)))
+if 'Wdokter' in which: sipil('w_dokter',person(0,.53,.45,.44,.47),bob,(.45,.295,.215),(.55,.38,.32),(.80,.82,.83),(.050,.075,.14))
+if 'Mdokter' in which: sipil('m_dokter',person(1,.55,.47,.48,.50),cepak,(.45,.29,.205),(.55,.38,.32),(.80,.82,.83),(.050,.075,.14))

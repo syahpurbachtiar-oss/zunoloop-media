@@ -15,3 +15,10 @@ Hasil jadinya sudah ada di `pipeline/kit/` (`horse.*`, `orang/*`, `env/*`). Fold
 4. Pegangan benda dihitung `cubit()`; target jari menembus benda < 2 mm (dicetak di akhir).
 
 **Lisensi**: badan MakeHuman CC0; peta lingkungan `kit/env/*.exr` CC0 dari paket npm `@pmndrs/assets`.
+
+**Anjing labrador** (`dog.py`, `dog_export.py`, `potong.py`; dibuat 1 Jan 2027)
+- Salin `dog.py`, `dog_export.py`, `sdf.so` ke satu folder; `OUT=<folder kit> HH=.0019 python3 dog_export.py` → `dog.bin/json` + `dog_sdf`. Kaki bertulang (IK), ekor, telinga, cermin hidung terpisah, cakar, kumis.
+- `OUT=<folder kit> python3 potong.py` → `potong.jpg/_a.jpg/.bin/.json` = penampang tengah kepala (otak, konka, ruang bau, lidah, tulang) dari bentuk pahatan yang sama.
+- Hewan berbulu pendek lain: contoh cara mengubah daftar tulang + warna ada di dua berkas itu.
+
+**Pose orang baru** (`petugas.py`): `Pklik` (berdiri memegang clicker), `Pcium` (botol kecil di depan hidung), `Mdokter` (sipil baju putih; rambutnya jarang di tengkuk, tutup dengan topi kain seperti di contoh anjing). `Wdokter`/`bob` jangan dipakai dekat: rambut menutup muka.

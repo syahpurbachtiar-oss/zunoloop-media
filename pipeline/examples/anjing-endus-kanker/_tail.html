@@ -1,0 +1,26 @@
+function coverPose(){covAnjing();cam.position.copy(Cm(2.75,1.05,2.15));cam.lookAt(Cm(.24,.36,0));cam.fov=34;cam.near=m(.05);cam.far=m(60);cam.updateProjectionMatrix()}
+/* ================= render(t) ================= */
+SH.forEach(s=>{s.t0=s.f?ST[s.i]+s.f*DUR[s.i]:(s.i===0?0:ST[s.i])});SH.forEach((s,k)=>{s.t1=k<SH.length-1?SH[k+1].t0:TOTAL});
+const lineAt=t=>{for(let i=N-1;i>=0;i--)if(t>=ST[i]-.03)return i;return 0};
+function render(t){t=cl(t,0,TOTAL-1e-3);
+ let k=SH.findIndex(s=>t>=s.t0&&t<s.t1);if(k<0)k=SH.length-1;const sh=SH[k],T=sh.t1-sh.t0;let u=t-sh.t0;if(sh.loop)u=.4-(T-u);
+ const sc=SETS[sh.set];
+ if(sh.st)sh.st(u,T,t);
+ let [pos,tg,fov]=sh.cam(u,T);cam.position.copy(pos);cam.fov=fov||40;cam.near=m(.002);cam.updateProjectionMatrix();cam.lookAt(tg);autoNear(cam,tg,U);cam.far=m(sh.far||{klm:900,gud:200}[sh.set]||60);if(sh.near)cam.near=m(sh.near);cam.updateProjectionMatrix();/* shot makro: objek lebih dekat dari batas near bawaan */
+ LQ.update(t);
+ if(window.__cover){coverPose();RL.frame(cov,cam);FX.begin();FX.end();return}
+ RL.frame(sc,cam,{focus:pos.distanceTo(tg)/U,...(sh.dof!==undefined?{dof:sh.dof}:{})});
+ FX.begin();
+ checkCast(THREE,C,sc,GR[sh.set],{U,t,shot:k});
+ COL.check(sc,cam,{t,shot:k,ground:GR[sh.set]});
+ /* wajah + emblem orang tidak boleh tertutup teks */
+ for(const [k_,o] of Object.entries(ORG)){if(!o.g.visible||o.g.parent!==sc)continue;const hc=KPL(o),cr=V(1,0,0).applyQuaternion(cam.quaternion),cu=V(0,1,0).applyQuaternion(cam.quaternion);if(hc.clone().sub(cam.position).dot(cam.getWorldDirection(V(0,0,0)))<m(.15))continue;
+  FX.avoidPts([hc.clone().addScaledVector(cr,-m(.10)),hc.clone().addScaledVector(cr,m(.10)),hc.clone().addScaledVector(cu,m(.15)),hc.clone().addScaledVector(cu,-m(.12))],14,true);if(k_!=='pasien')FX.avoidPts([[.05,1.30],[.12,1.23]].map(q=>o.g.localToWorld(Cm(q[0],q[1],.15))),6,true)}
+ if(sh.protect)FX.avoidPts(sh.protect(),10,true);
+ const li=lineAt(t),lu=t-ST[li];
+ FX.stage(D.problems[li],li===0?D.hook:D.chips[li],li===0?'*':D.stageKeys[li],lu,DUR[li]+.3);
+ FX.karaoke(L[li],D.keys[li],cl(lu/DUR[li],0,1));
+ if(sh.fx)sh.fx(u,T);
+ FX.flash(u,k>0?.18:0);FX.end()}
+window.__dbg={A,C,U};window.__T={SH,cam,R,V,Cm,m,U,render,gw,FX,PI,SETS,cov,coverPose,reset,THREE,RL,COL,ORG,DK,FL,cium,tatap,keliling,potW};window.__thumb=(code)=>new Function('T',code)(window.__T);window.__COL=COL;window.__C=C;{/* siapkan semua shader & bayangan di awal */}window.__SH=SH.map(s=>[s.t0,s.t1,s.i,s.set]);window.__render=render;window.__TOTAL=TOTAL;render(0);window.__ready=1;
+</script></body></html>
