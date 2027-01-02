@@ -1,13 +1,13 @@
-> **31 Des 2026:** YouTube sekarang dijadwalkan di YouTube Studio, bukan Buffer (55 video s.d. 6 Feb 2027, `youtube/jadwal.json`). Post YouTube baru TIDAK muncul di Buffer: itu bukan gagal posting. Angka YouTube ambil dari Supermetrics YT2 (gratis).
+> **31 Des 2026:** YouTube sekarang dijadwalkan di YouTube Studio, bukan Buffer (55 video s.d. 6 Feb 2027, `youtube/jadwal.json`). **2 Jan: post Studio muncul di Buffer sebagai `via: network` lengkap dengan views** (parabola 31 Des, handover & kulkas 1 Jan) → angka YT per video tetap dari Buffer; Supermetrics YT2 untuk subscriber & views kanal.
 
 # Ringkasan analitik kumulatif — ZunoLoop
 
-_Diperbarui 31 Des 2026 (review mingguan #7 = 28 Des; berikutnya Senin 4 Jan)._
+_Diperbarui 2 Jan 2027 (review mingguan #7 = 28 Des; berikutnya Senin 4 Jan)._
 _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per hari: `analytics/YYYY-MM-DD.md`; strategi: `STRATEGY.md`._
 
 ## Baseline
 - Format lama (24 Okt–6 Nov, 60 s): TT 52 · YT 136 · IG 36 views; retensi TT ±12%.
-- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 649 (31 Des; following 968; 28 Des 651, 8 Des 658 → −9 dari ±7.700 views) · YT 56 (nilai 28 Des; 17–28 Des 0,67 sub kotor/1.000 views kanal) · IG 14 (28 Des; 7 Des 6).**
+- Followers baseline 10 Nov: TT ±600, YT 17, IG 0. **Terkini: TT 649 (31 Des; following 968; 28 Des 651, 8 Des 658 → −9 dari ±7.700 views) · YT 59 (nilai 30 Des; deret Supermetrics direvisi +3; 19–30 Des 0,74 sub kotor/1.000 views kanal) · IG 14 (28 Des; 7 Des 6).**
 
 ## Tren (views matang; ret. = avg tonton ÷ durasi)
 | Tanggal | Video | Durasi | TT / ret. | YT | IG / ret. |
@@ -72,6 +72,10 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 | 28 Des | parabola-satelit → ±48 j | | **421 / 30%** | Studio 31 Des | 1.339 / 57% |
 | 29 Des | maps-macet (TT/IG) | 58,7 s | 153 / 23% (±24 j) | (YT 26 Des) | 150 / 26% (±25 j) |
 | 30 Des | jam-hp-atom (TT/IG) | 59,2 s | 7 (±0,4 j) | **ERROR xray 30 Des** (YT → Studio) | 42 / 31% (±1,4 j) |
+| 28 Des | parabola-satelit → matang | | 435 / 30% | **1.290 (Studio 31 Des, ±9 j)** | 1.340 / 57% |
+| 30 Des | jam-hp-atom → ±37–49 j | | **78** / 15% | Studio 2 Jan | 184 / 39% |
+| 31 Des | magiccom-magnet | 60,7 s | **63** / 17% (±13 j) | Studio | 138 / 25% (±25 j) |
+| 1 Jan | kulkas-pindah-panas | 56,2 s | belum diperbarui | 1 Jan 19:30 Studio (+ handover 12:00) | 49 / 18% (±1,4 j) |
 | 22 Des | long-teknologi (YT panjang) | – | – | **ERROR (jeda < 24 j, sesuai prediksi)** | – |
 
 ## Pola
@@ -99,9 +103,11 @@ _Dipadatkan 8 Des; versi lengkap ada di git history (commit f611d48). Detail per
 - **29 Des: YouTube = sumber views & sub, hari tanpa Short ≈ nol** — 15–26 Des: 9 hari ber-Short ±1.351 views/hari & +9 sub; 3 hari tanpa Short 54–114 views & 0 sub (0,73 sub kotor/1.000). Produksi menjadwalkan 12 long YT 3–28 Jan (permintaan Ari) dan menunda Short YT sampai long terjadwal; 2 long sebelumnya 32 & 2 views. Perkiraan bila pola sama: −±20.000 views & −±15 sub di Jan; uji long-ginjal 3 Jan (≥ 300 views/72 j). Seri sistem TT: etoll 397, etle 147, xray 265 (0/3 ≥ 400).
 - **30 Des: YouTube etle-plat 29 Des ERROR** ("daily posting limit"); produksi: Buffer gratis kini menolak posting otomatis YouTube ("not available on the Free plan right now") → long-ginjal & 5 Short YT tak bisa dijadwalkan; 4 post YT tersisa (30 Des–2 Jan) berisiko. YT = ±90% views harian (16–27 Des: hari ber-Short 1.339 views & +1 sub vs tanpa Short 54–114 & 0). **Retensi IG dini 5/5** (parabola sistem 37% di ±1,4 j → 1.339 / ret. 57%; 4 lainnya 24–33% → 134–285). TT video sistem ±300–400 (etoll 398, xray 370, parabola 307 ±16 j), bukan < 250.
 - **31 Des: YouTube pindah ke YouTube Studio** — xray YT 30 Des error walau 48 j setelah posting sukses → Buffer gratis memblokir YouTube (bukan jeda 24 j). YT 2 malam tanpa Short (29–30 Des). Studio: 55 video s.d. 6 Feb; 2 Short/hari pada 1, 2, 4, 6, 8 Jan (uji alami frekuensi). Angka YT per video tidak lagi ada di Buffer; hanya total kanal Supermetrics. TT 649 (−2 dari ±1.100 views sejak 28 Des, likes +34). parabola = satu-satunya ≥ 400 TT & ≥ 1.000 IG dari 6 Short 24–29 Des (retensi IG 57%, TT 30%).
+- **2 Jan: TT turun 2 minggu beruntun pada seri sistem/rumah tangga** — 7 Short 24–30 Des TT 266 / median 258 (−42% vs 17–23 Des), jam-hp 78 & magiccom 63 = terendah seri P2, walau retensi TT naik (20,9% vs 15,7%); IG 352 / median 184 (−50%). YT via Studio pulih (parabola 1.290 dalam ±9 j; 29–30 Des tanpa Short 57 & 23 views). Prediksi baru: medis/makhluk 5–11 Jan vs sistem 2–9 Jan.
 - **Komentar hampir nol** sejak 22 Nov (22 Des: YT eskalator 2) (IG belatung 2); first comment Buffer berbayar.
 
 ## Platform (rata-rata terkini)
+- 2 Jan: 7 Short matang 24–30 Des TT 266 / median 258 (5,1×; 1/7 ≥ 400) · YT ±1.300/Short (9,6×; 6 terkirim 24–31 Des, 2 error) · IG 352 / median 184 (9,8×; 1/7 ≥ 1.000); ret. TT 20,9%, IG 33,2%; vs 17–23 Des TT −42%, IG −50%.
 - 31 Des: 6 Short matang 24–29 Des TT 291 / median 311 (5,6×; 1/6 ≥ 400) · YT 6 Short 23–28 Des 1.285 (9,4×) · IG 380 / median 193 (10,6×; 1/6 ≥ 1.000); ret. TT 22,0%, IG 32,4%.
 - 30 Des: 7 Short 23–29 Des TT 281 / median 275 (5,4×; 6 video, maps belum) · YT 6 Short 23–28 Des 1.280 (9,4×) + 1 error · IG 499 / median 235 (13,9×; 2/7 ≥ 1.000); ret. TT 21,3%.
 - 29 Des: 7 Short 21–27 Des TT 333 / median 265 (6,4×; xray hari-1) · YT 6 Short 1.301 (9,6×) · IG 642 / median 283 (17,8×; 3/7 ≥ 1.000).
